@@ -15,7 +15,8 @@ on a single 16 GB GPU.
 Test accuracy over 3 seeds on one T4: full fine-tuning 93.01, LoRA r=8 91.56,
 head-only 21.41. LoRA is 1.45 points behind (95% interval [−2.13, −0.79]) while
 using 2.6× less peak memory and a 129× smaller checkpoint, but it trains only
-about 1.2× faster. Details: [docs/banking77.md](docs/banking77.md).
+about 1.2× faster. At inference, merged LoRA is as fast as full fine-tuning
+(11.2 vs 10.8 ms per 128-token call on a T4); unmerged it is about 1.6× slower. Details: [docs/banking77.md](docs/banking77.md).
 
 ## BillSum progress
 
