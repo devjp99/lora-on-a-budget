@@ -1,8 +1,82 @@
 # BillSum Week 3: learning-rate selection
 
-Status: implementation prepared; no Week 3 GPU results or selected learning rates yet.
-The existing Week 2 reports remain evidence of the four short compatibility checks.
-This implementation must pass fresh Kaggle debug and resume checks before full trials.
+Status: eight fresh Vast.ai seed-42 trials and learning-rate selection completed.
+The results below cover BillSum only. Week 2 reports remain separate evidence.
+
+## Completed Vast.ai results — 29 November 2026
+
+All eight seed-42 trials completed on one Tesla T4. Each trial processed 3,000
+training examples per epoch for three epochs (564 successful optimizer updates),
+with generation on the same 500 tuning examples after every epoch. The final
+test subset was not used for learning-rate selection.
+
+| Method | Learning rate | Best epoch | Tuning ROUGE-L | Decision |
+|---|---:|---:|---:|---|
+| Full FT | 1e-05 | 3 | 36.6412 | Candidate |
+| Full FT | 3e-05 | 3 | 36.9800 | Selected |
+| LoRA | 0.0001 | 3 | 35.6046 | Candidate |
+| LoRA | 0.0003 | 3 | 35.8734 | Selected |
+| DoRA | 0.0001 | 3 | 35.8657 | Candidate |
+| DoRA | 0.0003 | 3 | 35.9603 | Selected |
+| QLoRA | 0.0001 | 3 | 35.2525 | Candidate |
+| QLoRA | 0.0003 | 3 | 36.0180 | Selected |
+
+Scores are rounded here for readability. Selection uses the original unrounded
+ROUGE-L values, then earlier epoch, then smaller LR to break ties. One winner is
+retained per method. Full FT has the highest tuning score in this seed-42 search;
+this is not a final test result or a multi-seed superiority claim.
+
+### Evidence and validation
+
+- [Selected learning rates](../results/billsum/week3/vast-fresh-s42/selected_lr.json)
+- [Eight final reports, attempt records and tuning predictions](../results/billsum/week3/vast-fresh-s42/training/)
+- [Debug and resume evidence](../results/billsum/week3/vast-fresh-s42/debug/)
+- [Execution and selection logs](../results/billsum/week3/vast-fresh-s42/logs/)
+- [Completed queue status](../results/billsum/week3/vast-fresh-s42/queue_status.json)
+
+All eight final reports record completed status, 564 successful optimizer steps,
+passed checkpoint reload checks and passed frozen-integrity checks. The recorded
+source hashes, manifest hashes, code commit, environment and comparison key match
+across the eight trials. All 24 full-trial tuning prediction files contain 500
+examples. Recomputing the selection from the eight reports reproduces all four
+selected runs. These checks audit recorded evidence; they do not replace an
+independent rerun or a fresh restore of the downloaded checkpoint archive.
+
+Training code commit: `8e3ffdbbdff1431ffb199f8c3f55aa364a32c2a6`.
+Model: `Qwen/Qwen2.5-0.5B`, revision
+`060db6499f32faf8b98477b0a26969ef7d8b9987`.
+Comparison key: `ffa7cdd8923bdbb6bb23ec4b39aff2c683058c4a70c8deb9acd2a4c0a1425ebb`.
+
+The actual fresh-run environment records Python 3.13.16, PyTorch 2.11.0+cu130,
+Transformers 5.20.2, PEFT 0.21.2, bitsandbytes 0.50.2 and rouge-score 0.1.2.
+It also records NumPy 2.5.5 and NLTK 3.10.4. Use the environment and full
+`pip_freeze` fields in the run reports for the executed stack; earlier setup
+screenshots from other environments are not the provenance of these trials.
+
+Summed recorded training time was 20.20 hours and evaluation time was 72.93 hours.
+These are separate instrumented totals, not total billed instance time: loading,
+checkpoint writing and other overhead are outside those measurements.
+
+### Selected checkpoints and backup
+
+Every selected checkpoint is `best_epoch_3`. The exact relative paths are stored
+in `selected_lr.json`. Checkpoint weights are kept outside the Git repository.
+The server created `Week3_selected_checkpoints_20261129_211306.tar` (1.94 GiB)
+with the four selected checkpoint directories and the selection JSON, plus a
+SHA-256 sidecar. This is an inference-checkpoint backup, not a full optimizer and
+scheduler resume archive. Verify the downloaded TAR against its sidecar before
+removing the server copy; that Mac-side verification is not recorded here.
+
+The separate `Week3_results_20261129_210756.zip` contains reports and logs, not
+model weights. Its SHA-256 matched its supplied sidecar and its ZIP CRC check
+passed. The uploaded GitHub evidence excludes the temporary `gpu0.lock` file.
+
+### Handoff
+
+Freeze these selected learning rates for confirmation: Full FT `3e-5`; LoRA,
+DoRA and QLoRA `3e-4`. Retain the selected seed-42 results and checkpoints. The
+planned seed-43/44 confirmation runs, final held-out test evaluation and E4
+profiling are later work and are not claimed complete by this Week 3 summary.
 
 ## Fixed experiment
 
@@ -43,7 +117,7 @@ record this implementation choice in the final methods section. Sources:
 https://github.com/google-research/google-research/tree/master/rouge
 https://github.com/huggingface/evaluate/blob/main/metrics/rouge/rouge.py
 
-## First execution: debug only
+## Debug procedure (reference for future fresh executions)
 
 Use notebooks/week3_billsum_lr_selection.ipynb. Run cells individually.
 First run the unit tests and reverify existing manifests.
@@ -59,9 +133,9 @@ python scripts/train_billsum.py --config configs/billsum/lora.yaml --lr 1e-4 --p
 ```
 
 Check the completed debug report and reload tolerance. Do not claim these are
-full-trial results. The new trainer has not yet been validated on a T4.
+full-trial results. The completed Vast.ai debug evidence is linked above.
 
-## Full trials after review
+## Full-trial procedure (reference)
 
 ```bash
 python scripts/train_billsum.py --config configs/billsum/full_ft.yaml --lr 1e-5 --phase lr_search --run-id lr-full-ft-1e-5-s42
@@ -121,3 +195,4 @@ are not included in train_seconds. It is not the full E4 profiling tool: total
 device/process memory, deployment storage, fixed-workload inference latency,
 merged/unmerged equivalence and final quality analysis still remain separate.
 No new final-test evaluation is implemented in this Week 3 package.
+
