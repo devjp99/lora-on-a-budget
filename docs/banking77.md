@@ -156,6 +156,32 @@ Mean ± sample std over seeds 42, 43, 44.
 - LoRA and full fine-tuning give the same prediction on 94.3% of test examples. Most errors
   for both are between near-duplicate intents, such as `card_arrival` vs `card_delivery_estimate`.
 
+## E4: inference profiling (proposal Sections 4.4 and 9.2)
+
+Reuses the E1 seed-42 checkpoints. No training, and the test set is not used.
+
+```bash
+python scripts/profile_banking77.py --ckpt-roots <week2 checkpoints>
+```
+
+- `scripts/profile_banking77.py`: for full FT, LoRA r=8 and head-only, it reloads the best
+  checkpoint and re-checks the tuning accuracy against the training log. Then it times one
+  fixed input (batch size 1, 128 tokens, 20 warmup runs, 100 timed runs with CUDA sync) and
+  reports the median and p95 latency plus GPU memory. Timing uses fp16 autocast, the same as
+  evaluation. Every model is timed with all weights frozen and one autocast context per call,
+  and only one model is on the GPU at a time.
+- LoRA is timed unmerged and merged (`merge_and_unload`). Before timing the merged model, it
+  checks that merged and unmerged fp32 logits match on 256 tuning examples (max absolute
+  difference at most 1e-3).
+- Storage: the task checkpoint, the weight files alone, the frozen base encoder saved as fp32
+  safetensors, and the total for deploying one task (base + task weights for LoRA and
+  head-only, the full checkpoint for full FT).
+- Outputs: `results/profile/banking77_inference.csv`, `banking77_inference_raw.json` (every
+  timed run), `banking77_merge_check.json`.
+- Notebook: `notebooks/week5_banking77_e4_profile.ipynb` (attach the Week 2 notebook output).
+- `results/profile/superseded_run1/`: the first run, kept for the record. Its latency numbers
+  are not comparable across setups (see the NOTE.md there); the merge check and storage are valid.
+
 ## Model revision
 
 All runs loaded `FacebookAI/roberta-base` at revision `main`. That branch points to commit

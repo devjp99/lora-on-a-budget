@@ -1,0 +1,17 @@
+{
+ "run_id": "lr_search-lora_r8-lr3e-4-s42",
+ "examples": 256,
+ "precision": "fp32",
+ "max_abs_logit_diff": 1.049041748046875e-05,
+ "tolerance": 0.001,
+ "prediction_agreement_pct": 100.0,
+ "passed": true,
+ "unmerged_tune_accuracy": 90.455,
+ "merged_tune_accuracy": 90.455,
+ "commit": "eb71b3270825bd33a357267e7d0f0122f31fdfec",
+ "device": "Tesla T4",
+ "torch": "2.11.0+cu130",
+ "transformers": "5.22.1",
+ "peft": "0.21.2",
+ "notes": ""
+}

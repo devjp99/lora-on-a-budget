@@ -40,10 +40,13 @@ def test_merged_lora_matches_unmerged():
     assert (before - after).abs().max() < 1e-4
 
 
-def test_time_forward_runs_on_cpu():
-    model = build_model("head_only", seed=0, offline_random_init=True)
+def test_time_forward_runs_on_cpu_and_freezes_all_weights():
+    # Every setup must be timed with all weights frozen; otherwise autocast caches fp16 copies of
+    # trainable weights and full fine-tuning looks faster than the same network frozen.
+    model = build_model("full_ft", seed=0, offline_random_init=True)
     times, mem = prof.time_forward(model, prof.fixed_input(16), "cpu", use_amp=False, warmup=1, reps=3)
     assert len(times) == 3 and all(t > 0 for t in times) and mem == {}
+    assert not any(p.requires_grad for p in model.parameters())
 
 
 def test_dir_bytes_weights_only(tmp_path):

@@ -15,8 +15,12 @@ LoRA is timed twice: unmerged (adapter kept separate) and merged (BA folded into
 merge_and_unload). Before merging we check that merged and unmerged give the same outputs:
 fp32 logits on --check-examples tuning examples, max absolute difference must be <= --merge-tol.
 
-Timing uses the same precision as evaluation (fp16 autocast on CUDA). The merge check uses fp32
-so the comparison is not hidden by fp16 rounding.
+Timing uses the same precision as evaluation (fp16 autocast on CUDA). Every parameter is frozen
+before timing and each forward call gets its own autocast context, like a served request. This
+matters: inside one autocast context PyTorch caches the fp16 copies of weights that require grad,
+so timing many calls in one context makes a model with trainable weights (full FT) look faster
+than the same network with frozen weights. The merge check uses fp32 so the comparison is not
+hidden by fp16 rounding.
 
 Outputs (refuses to overwrite unless --force):
   results/profile/banking77_inference.csv        one row per setup
@@ -30,6 +34,7 @@ Run from the repo root (Kaggle, one T4):
 from __future__ import annotations
 
 import argparse
+import gc
 import importlib.util
 import json
 import sys
@@ -87,30 +92,45 @@ def summarize_times(ms: list[float]) -> dict:
             "min_ms": round(float(a.min()), 3), "max_ms": round(float(a.max()), 3), "n": int(len(a))}
 
 
+def free_gpu() -> None:
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
+
 @torch.no_grad()
 def time_forward(model, x: dict, device: str, use_amp: bool, warmup: int, reps: int) -> tuple[list[float], dict]:
-    """Untimed warmup, then reps synced timings in ms. Also peak inference memory on CUDA."""
+    """Untimed warmup, then reps synced timings in ms, plus GPU memory on CUDA.
+    All parameters are frozen and every call opens its own autocast context (see module docstring)."""
     model.eval()
+    for p in model.parameters():
+        p.requires_grad_(False)
     x = {k: v.to(device) for k, v in x.items()}
     cuda = device == "cuda"
     sync = torch.cuda.synchronize if cuda else (lambda: None)
+
+    def forward():
+        with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
+            model(**x)
+
     if cuda:
-        torch.cuda.empty_cache()
+        free_gpu()
         torch.cuda.reset_peak_memory_stats()
-    with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
-        for _ in range(warmup):
-            model(**x)
+        resident = torch.cuda.memory_allocated()
+    for _ in range(warmup):
+        forward()
+    sync()
+    times = []
+    for _ in range(reps):
         sync()
-        times = []
-        for _ in range(reps):
-            sync()
-            t0 = time.perf_counter()
-            model(**x)
-            sync()
-            times.append((time.perf_counter() - t0) * 1000)
+        t0 = time.perf_counter()
+        forward()
+        sync()
+        times.append((time.perf_counter() - t0) * 1000)
     mem = {}
     if cuda:
-        mem = {"infer_peak_alloc_mb": mb(torch.cuda.max_memory_allocated()),
+        mem = {"resident_alloc_mb": mb(resident),
+               "infer_peak_alloc_mb": mb(torch.cuda.max_memory_allocated()),
                "infer_peak_reserved_mb": mb(torch.cuda.max_memory_reserved())}
     return times, mem
 
@@ -194,6 +214,9 @@ def main() -> None:
                     "logged_tune_accuracy": rep["ledger_row"]["tune_accuracy"], "commit": commit,
                     "timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), **env, "notes": note}
             print(f"\n== {setup} ({run_id})")
+            model = merged = m = None
+            variants = []
+            free_gpu()  # only this setup's model is on the GPU while it is measured
             try:
                 best_dir = ev.find_best_dir(run_id, args.ckpt_roots)
                 if best_dir is None:
@@ -257,12 +280,13 @@ def main() -> None:
                                  **summarize_times(times), **mem, **storage, "status": "completed"})
                     raw[f"{setup}-{label}"] = [round(t, 4) for t in times]
                     print(f"{label}: median {rows[-1]['median_ms']} ms, p95 {rows[-1]['p95_ms']} ms")
-                del model
-                if device == "cuda":
-                    torch.cuda.empty_cache()
             except Exception as e:  # recorded, never silently dropped
                 rows.append({**base, "status": "failed", "notes": (note + f" {type(e).__name__}: {e}")[:300].strip()})
                 print("FAILED:", rows[-1]["notes"])
+            finally:
+                model = merged = m = None
+                variants = []
+                free_gpu()
 
     df = pd.DataFrame(rows)
     df.to_csv(csv_path, index=False)
