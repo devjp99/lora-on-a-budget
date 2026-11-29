@@ -182,6 +182,23 @@ python scripts/profile_banking77.py --ckpt-roots <week2 checkpoints>
 - `results/profile/superseded_run1/`: the first run, kept for the record. Its latency numbers
   are not comparable across setups (see the NOTE.md there); the merge check and storage are valid.
 
+### E4 results (one T4, commit e83ceca)
+
+| Setup | Median ms | p95 ms | Peak inference alloc MB | Task weights MB | Deploy one task MB |
+|---|---|---|---|---|---|
+| Full fine-tuning | 10.78 | 11.69 | 493 | 475.8 | 475.8 |
+| LoRA r=8, unmerged | 17.37 | 19.17 | 497 | 3.6 | 476.9 |
+| LoRA r=8, merged | 11.17 | 12.03 | 494 | 3.6 | 476.9 |
+| Head-only | 10.84 | 11.57 | 494 | 2.5 | 475.7 |
+
+- Merged LoRA runs as fast as full fine-tuning (within 0.4 ms); they are the same network.
+  Kept unmerged, LoRA is about 1.6x slower per call.
+- Merge check passed: max |logit diff| 1.0e-5 on 256 tuning examples (fp32), 100% of
+  predictions match, and tuning accuracy stays 90.455.
+- The frozen base encoder is 473.3 MB. One task costs about the same to deploy with any method;
+  N tasks cost about N x 475.8 MB with full fine-tuning vs 473.3 + N x 3.6 MB with LoRA.
+- Inference memory is about the same for every setup, so LoRA's memory saving is a training saving.
+
 ## Model revision
 
 All runs loaded `FacebookAI/roberta-base` at revision `main`. That branch points to commit
