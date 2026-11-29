@@ -196,3 +196,49 @@ device/process memory, deployment storage, fixed-workload inference latency,
 merged/unmerged equivalence and final quality analysis still remain separate.
 No new final-test evaluation is implemented in this Week 3 package.
 
+## Resource review before Week 4 confirmation
+
+This review completes the Week 3 memory and step-time review required
+by Table 7 of the proposal. Measurements below come from the selected
+seed-42 runs on one Tesla T4.
+
+| Method | Selected LR | Mean training seconds/update | Peak allocated GiB | Peak reserved GiB | Training + tuning hours/run |
+|---|---:|---:|---:|---:|---:|
+| Full FT | 3e-5 | 10.72 | 10.28 | 11.40 | 6.05 |
+| LoRA | 3e-4 | 13.28 | 3.24 | 9.42 | 9.44 |
+| DoRA | 3e-4 | 23.50 | 3.25 | 9.49 | 18.99 |
+| QLoRA | 3e-4 | 16.70 | 3.30 | 9.46 | 12.07 |
+
+Mean training seconds/update is recorded train_seconds divided by
+564 successful optimizer updates. It is a run average, not an isolated
+steady-state benchmark. Memory values are per-attempt PyTorch peaks;
+they are not total device memory or the complete E4 profiling results.
+
+All four selected configurations completed on the T4 with the fixed
+sequence limits and batch settings. No memory fallback was required
+for these completed trials.
+
+### Confirmation budget
+
+Week 4 adds seeds 43 and 44 for each of the four methods: eight new
+runs. The four selected seed-42 runs are reused.
+
+Repeating the selected runs twice at their observed speed gives
+approximately 93.1 hours of training plus tuning evaluation on one T4.
+Loading, checkpoint writing and other overhead add time. This is a
+planning estimate, not a completion guarantee; generation lengths,
+host performance and interruptions can change the duration.
+
+The observed runtime exceeds the proposal's preliminary 40–50-hour
+estimate for the entire project. Evaluation is a major cost:
+the eight Week 3 trials recorded 20.20 training hours and 72.93
+evaluation hours. Future scheduling must use the measured budget.
+
+Retain the selected learning rates, three epochs, fixed data manifests,
+sequence limits and evaluation settings for confirmation. Do not
+silently shorten the core protocol. Any feasibility-driven change
+must be documented before final test evaluation.
+
+Week 3 learning-rate selection and the pre-confirmation resource
+review are complete. Week 4 confirmation, final test evaluation and
+detailed profiling remain separate work.
