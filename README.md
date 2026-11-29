@@ -36,9 +36,12 @@ It links to the notebook, JSON reports, and logs.
 These short checks establish compatibility for the tested configuration.
 They do not establish summary quality or select a learning rate.
 
-Agreement on a shared environment with Kunj, a clean execution workflow,
-and Week 3 learning-rate selection remain pending.
+Week 3 learning-rate selection and the resource review are complete.
+All eight seed-42 trials finished, and learning rates were selected
+for all four methods. See [Week 3 report](docs/billsum_week3.md).
 
+Agreement on a shared environment with Kunj and a clean execution
+workflow remain pending. Week 4 confirmation runs are in progress.
 ## License
 
 Project code: MIT (see [LICENSE](LICENSE)). Datasets, models, and libraries keep
