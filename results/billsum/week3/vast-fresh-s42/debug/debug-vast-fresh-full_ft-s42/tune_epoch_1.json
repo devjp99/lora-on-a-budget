@@ -1,0 +1,20 @@
+[
+  {
+    "id": "train-00078",
+    "prediction": "    The bill amends the Federal Aviation Administration (FAA) to require the FAA to provide a grant to a State to establish a flexible transportation fund (FTF) to be used for the purchase of aircraft, aircraft parts, and other aircraft-related equipment. The bill also requires the FAA to provide a grant to a State to establish a flexible transportation fund (FTF) to be used for the purchase of aircraft, aircraft parts, and other aircraft-related equipment.",
+    "reference": "Directs the Secretary of Transportation to establish a flexibility incentive grant pilot program to encourage states to establish new sources of revenue for public transportation projects and services and to reward states for creating more flexibility in the use of their existing transportation funds.\n\nRequires the Secretary to make a grant for FY2008-FY2011 to: (1) each state whose increase in expenditures for public transportation projects and services over the preceding fiscal year was 10% or more and aggregate expenditures for such projects and services was $1 billion or less; (2) each large state whose increase in expenditures for such projects and services over the preceding fiscal year was 1% or more and aggregate expenditures for such projects and services was more than $1 billion; (3) each state that established in the first preceding fiscal year a dedicated source of revenue (i.e., state motor fuels tax, sales tax, or other specified sources of revenue) for carrying out public transportation projects and services that was not in effect in the second preceding fiscal year and which will result in a 10% increase of state funds expended for such projects and services within two years after such implementation; and (4) each state that in the preceding fiscal year amended state law or the state constitution to allow restricted highway funds to also be used for public transportation projects and services. Sets forth certain grant eligibility requirements.\n\nDirects the Secretary to conduct, and report to Congress on, a study to evaluate the pilot program.",
+    "generated_tokens": 94,
+    "rouge1": 28.65853658536586,
+    "rouge2": 6.134969325153374,
+    "rougeL": 18.292682926829265
+  },
+  {
+    "id": "train-00108",
+    "prediction": "Family Self-Sufficiency Act of 2009 - Amends the United States Housing Act of 1937 to require the Secretary of Housing and Urban Development to establish a fee under section 8(q) for the costs incurred in administering the self-sufficiency program under this Act to assist families receiving voucher assistance through section 8(o).",
+    "reference": "Family Self-Sufficiency Act of 2009 - Amends the United States Housing Act of 1937 to revise requirements for the administrative fee payable to public housing agencies to cover the costs of administering family self-sufficiency programs in connection with the housing choice voucher program of the Department of Housing and Urban Development.\n\nPrescribes: (1) a base fee for a public housing agency serving 25 or more program participants equal to the costs of employing one full-time family self-sufficiency coordinator (prorated for an agency serving fewer than 25 such participants); and (2) an additional fee for an agency meeting minimum performance standards to cover the costs of employing a second coordinator if the agency has 75 or more participating families, and a third coordinator if it has 125 or more participating families.\n\n Permits the Secretary to reserve certain amounts to provide support to or reward family self-sufficiency programs that are particularly innovative or highly successful in achieving program goals.",
+    "generated_tokens": 73,
+    "rouge1": 35.348837209302324,
+    "rouge2": 21.5962441314554,
+    "rougeL": 28.837209302325583
+  }
+]

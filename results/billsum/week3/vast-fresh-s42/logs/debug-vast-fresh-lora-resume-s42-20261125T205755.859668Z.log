@@ -1,0 +1,14 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  80%|████████  | 232/290 [00:00<00:00, 2316.31it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2317.07it/s]
+Epoch 1/1 update 1/2 loss=1.56449
+Recorded results/billsum/week3/vast-fresh-s42/debug/debug-vast-fresh-lora-resume-s42.json
+Traceback (most recent call last):
+  File "/workspace/billsum-week3-Soc2eP/project/scripts/train_billsum.py", line 324, in <module>
+    main()
+    ~~~~^^
+  File "/workspace/billsum-week3-Soc2eP/project/scripts/train_billsum.py", line 252, in main
+    raise KeyboardInterrupt('Controlled debug interruption; rerun with --resume and omit --stop-after-updates')
+KeyboardInterrupt: Controlled debug interruption; rerun with --resume and omit --stop-after-updates

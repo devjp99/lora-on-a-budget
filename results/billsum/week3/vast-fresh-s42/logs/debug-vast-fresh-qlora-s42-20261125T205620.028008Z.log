@@ -1,0 +1,30 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/290 [00:00<00:31,  9.10it/s]
+Loading weights:   5%|▌         | 15/290 [00:00<00:03, 81.40it/s]
+Loading weights:  13%|█▎        | 39/290 [00:00<00:01, 151.40it/s]
+Loading weights:  23%|██▎       | 67/290 [00:00<00:01, 201.14it/s]
+Loading weights:  35%|███▍      | 101/290 [00:00<00:00, 250.17it/s]
+Loading weights:  49%|████▊     | 141/290 [00:00<00:00, 299.95it/s]
+Loading weights:  62%|██████▏   | 179/290 [00:00<00:00, 324.83it/s]
+Loading weights:  76%|███████▌  | 219/290 [00:00<00:00, 346.78it/s]
+Loading weights:  88%|████████▊ | 256/290 [00:00<00:00, 353.65it/s]
+Loading weights: 100%|██████████| 290/290 [00:01<00:00, 286.69it/s]
+Epoch 1/1 update 1/2 loss=1.66625
+Epoch 1/1 update 2/2 loss=1.70129
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{"epoch": 1, "rouge1": 39.265382685890025, "rouge2": 15.297121634168988, "rougeL": 25.57419242262307, "generated_tokens": 117.0, "eval_seconds": 29.765300397062674, "train_loss": 1.6837705329526216}
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/290 [00:00<00:34,  8.38it/s]
+Loading weights:  14%|█▍        | 41/290 [00:00<00:01, 196.08it/s]
+Loading weights:  26%|██▌       | 76/290 [00:00<00:00, 255.10it/s]
+Loading weights:  39%|███▊      | 112/290 [00:00<00:00, 291.34it/s]
+Loading weights:  51%|█████     | 147/290 [00:00<00:00, 310.79it/s]
+Loading weights:  63%|██████▎   | 184/290 [00:00<00:00, 329.18it/s]
+Loading weights:  76%|███████▌  | 221/290 [00:00<00:00, 342.09it/s]
+Loading weights:  91%|█████████ | 263/290 [00:00<00:00, 365.45it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 327.21it/s]
+Recorded results/billsum/week3/vast-fresh-s42/debug/debug-vast-fresh-qlora-s42.json
