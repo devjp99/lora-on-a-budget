@@ -1,0 +1,44 @@
+{
+  "selection_rule": "highest tuning ROUGE-L; earlier epoch; smaller LR",
+  "comparison_key": "ffa7cdd8923bdbb6bb23ec4b39aff2c683058c4a70c8deb9acd2a4c0a1425ebb",
+  "selected": {
+    "full_ft": {
+      "run_id": "lr-vast-fresh-full_ft-3e-5-s42",
+      "lr": 3e-05,
+      "best_epoch": 3,
+      "best_rougeL": 36.979969934114415,
+      "best_checkpoint": "checkpoints/billsum/training/vast-fresh-s42/training/lr-vast-fresh-full_ft-3e-5-s42/best_epoch_3"
+    },
+    "lora": {
+      "run_id": "lr-vast-fresh-lora-3e-4-s42",
+      "lr": 0.0003,
+      "best_epoch": 3,
+      "best_rougeL": 35.87338023039226,
+      "best_checkpoint": "checkpoints/billsum/training/vast-fresh-s42/training/lr-vast-fresh-lora-3e-4-s42/best_epoch_3"
+    },
+    "dora": {
+      "run_id": "lr-vast-fresh-dora-3e-4-s42",
+      "lr": 0.0003,
+      "best_epoch": 3,
+      "best_rougeL": 35.96027361378342,
+      "best_checkpoint": "checkpoints/billsum/training/vast-fresh-s42/training/lr-vast-fresh-dora-3e-4-s42/best_epoch_3"
+    },
+    "qlora": {
+      "run_id": "lr-vast-fresh-qlora-3e-4-s42",
+      "lr": 0.0003,
+      "best_epoch": 3,
+      "best_rougeL": 36.01800501994629,
+      "best_checkpoint": "checkpoints/billsum/training/vast-fresh-s42/training/lr-vast-fresh-qlora-3e-4-s42/best_epoch_3"
+    }
+  },
+  "source_reports": [
+    "results/billsum/week3/vast-fresh-s42/training/lr-vast-fresh-dora-1e-4-s42.json",
+    "results/billsum/week3/vast-fresh-s42/training/lr-vast-fresh-dora-3e-4-s42.json",
+    "results/billsum/week3/vast-fresh-s42/training/lr-vast-fresh-full_ft-1e-5-s42.json",
+    "results/billsum/week3/vast-fresh-s42/training/lr-vast-fresh-full_ft-3e-5-s42.json",
+    "results/billsum/week3/vast-fresh-s42/training/lr-vast-fresh-lora-1e-4-s42.json",
+    "results/billsum/week3/vast-fresh-s42/training/lr-vast-fresh-lora-3e-4-s42.json",
+    "results/billsum/week3/vast-fresh-s42/training/lr-vast-fresh-qlora-1e-4-s42.json",
+    "results/billsum/week3/vast-fresh-s42/training/lr-vast-fresh-qlora-3e-4-s42.json"
+  ]
+}

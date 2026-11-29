@@ -1,0 +1,15 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  84%|████████▍ | 244/290 [00:00<00:00, 2437.63it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2443.61it/s]
+Resumed: epoch 1, next group 1
+Epoch 1/1 update 2/2 loss=1.60901
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{"epoch": 1, "rouge1": 39.214031566462914, "rouge2": 24.70833333333333, "rougeL": 31.472949548398873, "generated_tokens": 155.5, "eval_seconds": 30.25065919617191, "train_loss": 1.586754521355033}
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  78%|███████▊  | 227/290 [00:00<00:00, 2259.90it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2321.02it/s]
+Recorded results/billsum/week3/vast-fresh-s42/debug/debug-vast-fresh-lora-resume-s42.json

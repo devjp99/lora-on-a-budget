@@ -1,0 +1,639 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  80%|███████▉  | 231/290 [00:00<00:00, 2308.66it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2337.09it/s]
+Epoch 1/3 update 1/188 loss=1.59304
+Epoch 1/3 update 2/188 loss=1.81330
+Epoch 1/3 update 3/188 loss=1.78508
+Epoch 1/3 update 4/188 loss=1.72628
+Epoch 1/3 update 5/188 loss=1.66421
+Epoch 1/3 update 6/188 loss=1.90692
+Epoch 1/3 update 7/188 loss=1.55396
+Epoch 1/3 update 8/188 loss=1.45295
+Epoch 1/3 update 9/188 loss=1.72381
+Epoch 1/3 update 10/188 loss=1.62000
+Epoch 1/3 update 11/188 loss=1.49073
+Epoch 1/3 update 12/188 loss=1.58075
+Epoch 1/3 update 13/188 loss=1.62987
+Epoch 1/3 update 14/188 loss=1.36779
+Epoch 1/3 update 15/188 loss=1.40055
+Epoch 1/3 update 16/188 loss=1.41166
+Epoch 1/3 update 17/188 loss=1.55731
+Epoch 1/3 update 18/188 loss=1.51006
+Epoch 1/3 update 19/188 loss=1.73497
+Epoch 1/3 update 20/188 loss=1.58442
+Epoch 1/3 update 21/188 loss=1.42883
+Epoch 1/3 update 22/188 loss=1.44699
+Epoch 1/3 update 23/188 loss=1.32536
+Epoch 1/3 update 24/188 loss=1.45934
+Epoch 1/3 update 25/188 loss=1.43844
+Epoch 1/3 update 26/188 loss=1.50911
+Epoch 1/3 update 27/188 loss=1.55773
+Epoch 1/3 update 28/188 loss=1.29886
+Epoch 1/3 update 29/188 loss=1.67101
+Epoch 1/3 update 30/188 loss=1.58410
+Epoch 1/3 update 31/188 loss=1.45285
+Epoch 1/3 update 32/188 loss=1.28214
+Epoch 1/3 update 33/188 loss=1.21016
+Epoch 1/3 update 34/188 loss=1.33922
+Epoch 1/3 update 35/188 loss=1.55218
+Epoch 1/3 update 36/188 loss=1.23554
+Epoch 1/3 update 37/188 loss=1.33957
+Epoch 1/3 update 38/188 loss=1.14417
+Epoch 1/3 update 39/188 loss=1.37343
+Epoch 1/3 update 40/188 loss=1.16934
+Epoch 1/3 update 41/188 loss=1.51597
+Epoch 1/3 update 42/188 loss=1.46803
+Epoch 1/3 update 43/188 loss=1.42462
+Epoch 1/3 update 44/188 loss=1.07622
+Epoch 1/3 update 45/188 loss=1.41457
+Epoch 1/3 update 46/188 loss=1.22263
+Epoch 1/3 update 47/188 loss=1.43198
+Epoch 1/3 update 48/188 loss=1.38716
+Epoch 1/3 update 49/188 loss=1.64451
+Epoch 1/3 update 50/188 loss=1.47502
+Epoch 1/3 update 51/188 loss=1.37569
+Epoch 1/3 update 52/188 loss=1.49130
+Epoch 1/3 update 53/188 loss=1.51544
+Epoch 1/3 update 54/188 loss=1.47695
+Epoch 1/3 update 55/188 loss=1.63847
+Epoch 1/3 update 56/188 loss=1.26475
+Epoch 1/3 update 57/188 loss=1.45917
+Epoch 1/3 update 58/188 loss=1.45457
+Epoch 1/3 update 59/188 loss=1.34436
+Epoch 1/3 update 60/188 loss=1.39404
+Epoch 1/3 update 61/188 loss=1.60759
+Epoch 1/3 update 62/188 loss=1.34091
+Epoch 1/3 update 63/188 loss=1.40585
+Epoch 1/3 update 64/188 loss=1.29366
+Epoch 1/3 update 65/188 loss=1.27402
+Epoch 1/3 update 66/188 loss=1.55795
+Epoch 1/3 update 67/188 loss=1.53114
+Epoch 1/3 update 68/188 loss=1.26164
+Epoch 1/3 update 69/188 loss=1.39285
+Epoch 1/3 update 70/188 loss=1.21888
+Epoch 1/3 update 71/188 loss=1.17086
+Epoch 1/3 update 72/188 loss=1.19754
+Epoch 1/3 update 73/188 loss=1.54349
+Epoch 1/3 update 74/188 loss=1.44237
+Epoch 1/3 update 75/188 loss=1.28044
+Epoch 1/3 update 76/188 loss=1.17086
+Epoch 1/3 update 77/188 loss=1.36965
+Epoch 1/3 update 78/188 loss=1.30510
+Epoch 1/3 update 79/188 loss=1.33499
+Epoch 1/3 update 80/188 loss=1.02545
+Epoch 1/3 update 81/188 loss=1.45023
+Epoch 1/3 update 82/188 loss=1.16383
+Epoch 1/3 update 83/188 loss=1.24752
+Epoch 1/3 update 84/188 loss=1.35202
+Epoch 1/3 update 85/188 loss=1.46626
+Epoch 1/3 update 86/188 loss=1.58816
+Epoch 1/3 update 87/188 loss=1.20010
+Epoch 1/3 update 88/188 loss=1.33153
+Epoch 1/3 update 89/188 loss=1.43258
+Epoch 1/3 update 90/188 loss=1.29403
+Epoch 1/3 update 91/188 loss=1.29366
+Epoch 1/3 update 92/188 loss=1.40302
+Epoch 1/3 update 93/188 loss=1.39089
+Epoch 1/3 update 94/188 loss=1.66238
+Epoch 1/3 update 95/188 loss=1.50268
+Epoch 1/3 update 96/188 loss=1.41168
+Epoch 1/3 update 97/188 loss=1.45383
+Epoch 1/3 update 98/188 loss=1.38089
+Epoch 1/3 update 99/188 loss=1.36163
+Epoch 1/3 update 100/188 loss=1.31238
+Epoch 1/3 update 101/188 loss=1.19065
+Epoch 1/3 update 102/188 loss=1.41653
+Epoch 1/3 update 103/188 loss=1.32770
+Epoch 1/3 update 104/188 loss=1.37075
+Epoch 1/3 update 105/188 loss=1.55589
+Epoch 1/3 update 106/188 loss=1.23511
+Epoch 1/3 update 107/188 loss=1.45621
+Epoch 1/3 update 108/188 loss=1.26453
+Epoch 1/3 update 109/188 loss=1.48604
+Epoch 1/3 update 110/188 loss=1.59617
+Epoch 1/3 update 111/188 loss=1.18743
+Epoch 1/3 update 112/188 loss=1.38506
+Epoch 1/3 update 113/188 loss=1.48102
+Epoch 1/3 update 114/188 loss=1.60098
+Epoch 1/3 update 115/188 loss=1.38382
+Epoch 1/3 update 116/188 loss=1.30249
+Epoch 1/3 update 117/188 loss=1.29940
+Epoch 1/3 update 118/188 loss=1.34928
+Epoch 1/3 update 119/188 loss=0.98822
+Epoch 1/3 update 120/188 loss=1.56917
+Epoch 1/3 update 121/188 loss=1.18916
+Epoch 1/3 update 122/188 loss=1.46721
+Epoch 1/3 update 123/188 loss=1.21155
+Epoch 1/3 update 124/188 loss=1.26723
+Epoch 1/3 update 125/188 loss=1.51650
+Epoch 1/3 update 126/188 loss=1.43634
+Epoch 1/3 update 127/188 loss=1.27827
+Epoch 1/3 update 128/188 loss=1.17748
+Epoch 1/3 update 129/188 loss=1.34926
+Epoch 1/3 update 130/188 loss=1.22422
+Epoch 1/3 update 131/188 loss=1.38320
+Epoch 1/3 update 132/188 loss=1.33753
+Epoch 1/3 update 133/188 loss=1.45937
+Epoch 1/3 update 134/188 loss=1.22260
+Epoch 1/3 update 135/188 loss=1.16826
+Epoch 1/3 update 136/188 loss=1.25146
+Epoch 1/3 update 137/188 loss=1.40838
+Epoch 1/3 update 138/188 loss=1.40138
+Epoch 1/3 update 139/188 loss=1.23960
+Epoch 1/3 update 140/188 loss=1.39828
+Epoch 1/3 update 141/188 loss=1.36346
+Epoch 1/3 update 142/188 loss=1.16293
+Epoch 1/3 update 143/188 loss=1.29460
+Epoch 1/3 update 144/188 loss=1.36372
+Epoch 1/3 update 145/188 loss=1.15016
+Epoch 1/3 update 146/188 loss=1.22782
+Epoch 1/3 update 147/188 loss=1.20110
+Epoch 1/3 update 148/188 loss=1.40967
+Epoch 1/3 update 149/188 loss=1.16595
+Epoch 1/3 update 150/188 loss=1.67624
+Epoch 1/3 update 151/188 loss=1.27221
+Epoch 1/3 update 152/188 loss=1.33851
+Epoch 1/3 update 153/188 loss=1.14503
+Epoch 1/3 update 154/188 loss=1.08359
+Epoch 1/3 update 155/188 loss=1.42929
+Epoch 1/3 update 156/188 loss=1.19610
+Epoch 1/3 update 157/188 loss=1.57380
+Epoch 1/3 update 158/188 loss=1.27575
+Epoch 1/3 update 159/188 loss=1.40044
+Epoch 1/3 update 160/188 loss=1.40228
+Epoch 1/3 update 161/188 loss=1.12901
+Epoch 1/3 update 162/188 loss=1.15071
+Epoch 1/3 update 163/188 loss=1.09173
+Epoch 1/3 update 164/188 loss=1.20499
+Epoch 1/3 update 165/188 loss=1.01783
+Epoch 1/3 update 166/188 loss=1.19386
+Epoch 1/3 update 167/188 loss=1.39979
+Epoch 1/3 update 168/188 loss=1.34816
+Epoch 1/3 update 169/188 loss=1.33717
+Epoch 1/3 update 170/188 loss=1.28115
+Epoch 1/3 update 171/188 loss=1.28785
+Epoch 1/3 update 172/188 loss=1.17356
+Epoch 1/3 update 173/188 loss=1.42468
+Epoch 1/3 update 174/188 loss=1.40673
+Epoch 1/3 update 175/188 loss=1.28330
+Epoch 1/3 update 176/188 loss=1.41510
+Epoch 1/3 update 177/188 loss=1.18253
+Epoch 1/3 update 178/188 loss=1.27594
+Epoch 1/3 update 179/188 loss=1.27185
+Epoch 1/3 update 180/188 loss=1.41428
+Epoch 1/3 update 181/188 loss=1.38104
+Epoch 1/3 update 182/188 loss=1.27048
+Epoch 1/3 update 183/188 loss=1.33821
+Epoch 1/3 update 184/188 loss=1.31577
+Epoch 1/3 update 185/188 loss=1.33337
+Epoch 1/3 update 186/188 loss=1.31046
+Epoch 1/3 update 187/188 loss=1.37626
+Epoch 1/3 update 188/188 loss=0.93324
+Tuning generation 25/500
+Tuning generation 50/500
+Tuning generation 75/500
+Tuning generation 100/500
+Tuning generation 125/500
+Tuning generation 150/500
+Tuning generation 175/500
+Tuning generation 200/500
+Tuning generation 225/500
+Tuning generation 250/500
+Tuning generation 275/500
+Tuning generation 300/500
+Tuning generation 325/500
+Tuning generation 350/500
+Tuning generation 375/500
+Tuning generation 400/500
+Tuning generation 425/500
+Tuning generation 450/500
+Tuning generation 475/500
+Tuning generation 500/500
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{"epoch": 1, "rouge1": 44.454010055996626, "rouge2": 24.553912394165682, "rougeL": 32.91978787420674, "generated_tokens": 235.528, "eval_seconds": 22010.935431106016, "train_loss": 1.3741569650022591}
+Epoch 2/3 update 1/188 loss=1.55418
+Epoch 2/3 update 2/188 loss=1.27517
+Epoch 2/3 update 3/188 loss=1.16462
+Epoch 2/3 update 4/188 loss=1.30576
+Epoch 2/3 update 5/188 loss=1.13988
+Epoch 2/3 update 6/188 loss=1.05706
+Epoch 2/3 update 7/188 loss=1.35684
+Epoch 2/3 update 8/188 loss=1.34386
+Epoch 2/3 update 9/188 loss=1.25801
+Epoch 2/3 update 10/188 loss=1.46032
+Epoch 2/3 update 11/188 loss=1.27891
+Epoch 2/3 update 12/188 loss=1.12245
+Epoch 2/3 update 13/188 loss=1.29849
+Epoch 2/3 update 14/188 loss=1.20253
+Epoch 2/3 update 15/188 loss=1.49450
+Epoch 2/3 update 16/188 loss=1.18406
+Epoch 2/3 update 17/188 loss=1.17907
+Epoch 2/3 update 18/188 loss=1.27489
+Epoch 2/3 update 19/188 loss=1.07986
+Epoch 2/3 update 20/188 loss=1.25241
+Epoch 2/3 update 21/188 loss=1.15953
+Epoch 2/3 update 22/188 loss=1.21805
+Epoch 2/3 update 23/188 loss=1.50549
+Epoch 2/3 update 24/188 loss=1.35866
+Epoch 2/3 update 25/188 loss=1.26348
+Epoch 2/3 update 26/188 loss=1.42507
+Epoch 2/3 update 27/188 loss=1.31638
+Epoch 2/3 update 28/188 loss=1.20640
+Epoch 2/3 update 29/188 loss=1.40023
+Epoch 2/3 update 30/188 loss=1.13592
+Epoch 2/3 update 31/188 loss=1.35371
+Epoch 2/3 update 32/188 loss=1.05000
+Epoch 2/3 update 33/188 loss=1.10693
+Epoch 2/3 update 34/188 loss=1.24683
+Epoch 2/3 update 35/188 loss=1.35464
+Epoch 2/3 update 36/188 loss=1.08532
+Epoch 2/3 update 37/188 loss=1.26154
+Epoch 2/3 update 38/188 loss=1.25824
+Epoch 2/3 update 39/188 loss=1.35337
+Epoch 2/3 update 40/188 loss=1.29726
+Epoch 2/3 update 41/188 loss=1.22105
+Epoch 2/3 update 42/188 loss=1.52820
+Epoch 2/3 update 43/188 loss=1.13791
+Epoch 2/3 update 44/188 loss=1.30147
+Epoch 2/3 update 45/188 loss=1.23349
+Epoch 2/3 update 46/188 loss=1.23622
+Epoch 2/3 update 47/188 loss=1.30508
+Epoch 2/3 update 48/188 loss=1.15973
+Epoch 2/3 update 49/188 loss=1.42827
+Epoch 2/3 update 50/188 loss=1.43569
+Epoch 2/3 update 51/188 loss=1.20347
+Epoch 2/3 update 52/188 loss=1.35140
+Epoch 2/3 update 53/188 loss=1.32328
+Epoch 2/3 update 54/188 loss=1.53236
+Epoch 2/3 update 55/188 loss=1.14611
+Epoch 2/3 update 56/188 loss=1.42926
+Epoch 2/3 update 57/188 loss=1.48178
+Epoch 2/3 update 58/188 loss=1.21846
+Epoch 2/3 update 59/188 loss=1.36254
+Epoch 2/3 update 60/188 loss=1.31639
+Epoch 2/3 update 61/188 loss=1.33074
+Epoch 2/3 update 62/188 loss=1.45175
+Epoch 2/3 update 63/188 loss=1.10599
+Epoch 2/3 update 64/188 loss=1.42173
+Epoch 2/3 update 65/188 loss=1.19693
+Epoch 2/3 update 66/188 loss=1.19626
+Epoch 2/3 update 67/188 loss=1.22122
+Epoch 2/3 update 68/188 loss=1.14442
+Epoch 2/3 update 69/188 loss=1.25791
+Epoch 2/3 update 70/188 loss=1.29724
+Epoch 2/3 update 71/188 loss=1.27120
+Epoch 2/3 update 72/188 loss=1.26140
+Epoch 2/3 update 73/188 loss=1.39313
+Epoch 2/3 update 74/188 loss=1.11106
+Epoch 2/3 update 75/188 loss=1.25352
+Epoch 2/3 update 76/188 loss=1.35618
+Epoch 2/3 update 77/188 loss=1.22181
+Epoch 2/3 update 78/188 loss=1.09088
+Epoch 2/3 update 79/188 loss=1.31671
+Epoch 2/3 update 80/188 loss=1.12157
+Epoch 2/3 update 81/188 loss=1.15464
+Epoch 2/3 update 82/188 loss=1.15317
+Epoch 2/3 update 83/188 loss=1.38177
+Epoch 2/3 update 84/188 loss=1.27151
+Epoch 2/3 update 85/188 loss=1.24169
+Epoch 2/3 update 86/188 loss=1.05387
+Epoch 2/3 update 87/188 loss=1.06457
+Epoch 2/3 update 88/188 loss=1.29771
+Epoch 2/3 update 89/188 loss=1.20664
+Epoch 2/3 update 90/188 loss=1.39876
+Epoch 2/3 update 91/188 loss=1.24987
+Epoch 2/3 update 92/188 loss=1.16685
+Epoch 2/3 update 93/188 loss=1.27297
+Epoch 2/3 update 94/188 loss=1.43254
+Epoch 2/3 update 95/188 loss=0.90665
+Epoch 2/3 update 96/188 loss=1.39876
+Epoch 2/3 update 97/188 loss=1.08850
+Epoch 2/3 update 98/188 loss=1.29838
+Epoch 2/3 update 99/188 loss=0.90482
+Epoch 2/3 update 100/188 loss=1.17208
+Epoch 2/3 update 101/188 loss=1.25382
+Epoch 2/3 update 102/188 loss=1.04141
+Epoch 2/3 update 103/188 loss=1.28778
+Epoch 2/3 update 104/188 loss=1.34515
+Epoch 2/3 update 105/188 loss=1.39225
+Epoch 2/3 update 106/188 loss=1.13626
+Epoch 2/3 update 107/188 loss=1.05107
+Epoch 2/3 update 108/188 loss=1.17136
+Epoch 2/3 update 109/188 loss=1.46589
+Epoch 2/3 update 110/188 loss=1.10473
+Epoch 2/3 update 111/188 loss=1.15301
+Epoch 2/3 update 112/188 loss=0.95972
+Epoch 2/3 update 113/188 loss=1.12329
+Epoch 2/3 update 114/188 loss=1.18186
+Epoch 2/3 update 115/188 loss=1.14894
+Epoch 2/3 update 116/188 loss=1.22513
+Epoch 2/3 update 117/188 loss=1.17042
+Epoch 2/3 update 118/188 loss=1.33591
+Epoch 2/3 update 119/188 loss=1.12957
+Epoch 2/3 update 120/188 loss=1.16749
+Epoch 2/3 update 121/188 loss=1.21128
+Epoch 2/3 update 122/188 loss=1.35816
+Epoch 2/3 update 123/188 loss=1.15831
+Epoch 2/3 update 124/188 loss=1.15850
+Epoch 2/3 update 125/188 loss=1.01555
+Epoch 2/3 update 126/188 loss=1.10648
+Epoch 2/3 update 127/188 loss=1.33638
+Epoch 2/3 update 128/188 loss=1.37650
+Epoch 2/3 update 129/188 loss=1.23597
+Epoch 2/3 update 130/188 loss=1.19394
+Epoch 2/3 update 131/188 loss=1.40158
+Epoch 2/3 update 132/188 loss=1.13895
+Epoch 2/3 update 133/188 loss=1.49237
+Epoch 2/3 update 134/188 loss=1.31875
+Epoch 2/3 update 135/188 loss=1.37722
+Epoch 2/3 update 136/188 loss=0.99972
+Epoch 2/3 update 137/188 loss=1.29418
+Epoch 2/3 update 138/188 loss=1.19474
+Epoch 2/3 update 139/188 loss=1.07559
+Epoch 2/3 update 140/188 loss=1.25240
+Epoch 2/3 update 141/188 loss=1.08933
+Epoch 2/3 update 142/188 loss=1.40078
+Epoch 2/3 update 143/188 loss=1.33026
+Epoch 2/3 update 144/188 loss=1.21520
+Epoch 2/3 update 145/188 loss=1.28858
+Epoch 2/3 update 146/188 loss=1.02978
+Epoch 2/3 update 147/188 loss=1.19017
+Epoch 2/3 update 148/188 loss=1.33394
+Epoch 2/3 update 149/188 loss=1.17836
+Epoch 2/3 update 150/188 loss=1.24681
+Epoch 2/3 update 151/188 loss=1.09866
+Epoch 2/3 update 152/188 loss=1.33921
+Epoch 2/3 update 153/188 loss=1.38818
+Epoch 2/3 update 154/188 loss=1.11095
+Epoch 2/3 update 155/188 loss=1.14638
+Epoch 2/3 update 156/188 loss=1.18311
+Epoch 2/3 update 157/188 loss=1.21661
+Epoch 2/3 update 158/188 loss=1.48145
+Epoch 2/3 update 159/188 loss=0.97201
+Epoch 2/3 update 160/188 loss=0.90775
+Epoch 2/3 update 161/188 loss=1.15644
+Epoch 2/3 update 162/188 loss=1.19599
+Epoch 2/3 update 163/188 loss=1.23328
+Epoch 2/3 update 164/188 loss=0.96009
+Epoch 2/3 update 165/188 loss=1.06789
+Epoch 2/3 update 166/188 loss=1.36855
+Epoch 2/3 update 167/188 loss=1.34387
+Epoch 2/3 update 168/188 loss=1.21888
+Epoch 2/3 update 169/188 loss=1.31135
+Epoch 2/3 update 170/188 loss=1.14278
+Epoch 2/3 update 171/188 loss=1.16240
+Epoch 2/3 update 172/188 loss=1.20787
+Epoch 2/3 update 173/188 loss=1.30427
+Epoch 2/3 update 174/188 loss=1.03790
+Epoch 2/3 update 175/188 loss=1.24259
+Epoch 2/3 update 176/188 loss=1.14341
+Epoch 2/3 update 177/188 loss=1.18823
+Epoch 2/3 update 178/188 loss=1.43038
+Epoch 2/3 update 179/188 loss=1.31188
+Epoch 2/3 update 180/188 loss=0.83500
+Epoch 2/3 update 181/188 loss=1.27000
+Epoch 2/3 update 182/188 loss=1.26451
+Epoch 2/3 update 183/188 loss=0.99646
+Epoch 2/3 update 184/188 loss=1.41766
+Epoch 2/3 update 185/188 loss=1.10191
+Epoch 2/3 update 186/188 loss=1.36710
+Epoch 2/3 update 187/188 loss=1.12004
+Epoch 2/3 update 188/188 loss=1.33525
+Tuning generation 25/500
+Tuning generation 50/500
+Tuning generation 75/500
+Tuning generation 100/500
+Tuning generation 125/500
+Tuning generation 150/500
+Tuning generation 175/500
+Tuning generation 200/500
+Tuning generation 225/500
+Tuning generation 250/500
+Tuning generation 275/500
+Tuning generation 300/500
+Tuning generation 325/500
+Tuning generation 350/500
+Tuning generation 375/500
+Tuning generation 400/500
+Tuning generation 425/500
+Tuning generation 450/500
+Tuning generation 475/500
+Tuning generation 500/500
+{"epoch": 2, "rouge1": 45.51892909988692, "rouge2": 27.292692049356308, "rougeL": 35.19326280674062, "generated_tokens": 182.128, "eval_seconds": 16234.778169195866, "train_loss": 1.2369929003724927}
+Epoch 3/3 update 1/188 loss=1.12710
+Epoch 3/3 update 2/188 loss=1.52885
+Epoch 3/3 update 3/188 loss=1.34672
+Epoch 3/3 update 4/188 loss=1.16305
+Epoch 3/3 update 5/188 loss=1.37748
+Epoch 3/3 update 6/188 loss=1.36238
+Epoch 3/3 update 7/188 loss=1.21428
+Epoch 3/3 update 8/188 loss=1.06473
+Epoch 3/3 update 9/188 loss=1.28117
+Epoch 3/3 update 10/188 loss=1.28557
+Epoch 3/3 update 11/188 loss=1.20218
+Epoch 3/3 update 12/188 loss=1.29723
+Epoch 3/3 update 13/188 loss=0.92019
+Epoch 3/3 update 14/188 loss=1.14014
+Epoch 3/3 update 15/188 loss=1.15928
+Epoch 3/3 update 16/188 loss=1.21735
+Epoch 3/3 update 17/188 loss=1.35212
+Epoch 3/3 update 18/188 loss=1.01289
+Epoch 3/3 update 19/188 loss=1.32518
+Epoch 3/3 update 20/188 loss=1.33612
+Epoch 3/3 update 21/188 loss=1.28632
+Epoch 3/3 update 22/188 loss=1.31798
+Epoch 3/3 update 23/188 loss=1.13590
+Epoch 3/3 update 24/188 loss=1.15462
+Epoch 3/3 update 25/188 loss=1.29797
+Epoch 3/3 update 26/188 loss=1.28790
+Epoch 3/3 update 27/188 loss=1.20644
+Epoch 3/3 update 28/188 loss=1.01395
+Epoch 3/3 update 29/188 loss=1.21597
+Epoch 3/3 update 30/188 loss=1.07411
+Epoch 3/3 update 31/188 loss=1.14624
+Epoch 3/3 update 32/188 loss=1.21457
+Epoch 3/3 update 33/188 loss=0.84519
+Epoch 3/3 update 34/188 loss=0.97423
+Epoch 3/3 update 35/188 loss=1.24240
+Epoch 3/3 update 36/188 loss=1.22540
+Epoch 3/3 update 37/188 loss=1.16902
+Epoch 3/3 update 38/188 loss=1.31948
+Epoch 3/3 update 39/188 loss=1.13745
+Epoch 3/3 update 40/188 loss=1.24748
+Epoch 3/3 update 41/188 loss=1.12656
+Epoch 3/3 update 42/188 loss=1.39385
+Epoch 3/3 update 43/188 loss=1.09678
+Epoch 3/3 update 44/188 loss=1.15988
+Epoch 3/3 update 45/188 loss=1.26939
+Epoch 3/3 update 46/188 loss=1.04632
+Epoch 3/3 update 47/188 loss=1.29942
+Epoch 3/3 update 48/188 loss=1.07601
+Epoch 3/3 update 49/188 loss=1.08634
+Epoch 3/3 update 50/188 loss=1.17634
+Epoch 3/3 update 51/188 loss=1.11050
+Epoch 3/3 update 52/188 loss=1.20136
+Epoch 3/3 update 53/188 loss=1.24438
+Epoch 3/3 update 54/188 loss=1.24550
+Epoch 3/3 update 55/188 loss=1.16797
+Epoch 3/3 update 56/188 loss=1.42267
+Epoch 3/3 update 57/188 loss=1.16431
+Epoch 3/3 update 58/188 loss=1.52030
+Epoch 3/3 update 59/188 loss=1.16231
+Epoch 3/3 update 60/188 loss=1.07347
+Epoch 3/3 update 61/188 loss=1.24647
+Epoch 3/3 update 62/188 loss=0.88012
+Epoch 3/3 update 63/188 loss=1.18638
+Epoch 3/3 update 64/188 loss=1.25391
+Epoch 3/3 update 65/188 loss=1.17484
+Epoch 3/3 update 66/188 loss=1.05994
+Epoch 3/3 update 67/188 loss=1.23413
+Epoch 3/3 update 68/188 loss=1.34994
+Epoch 3/3 update 69/188 loss=1.10986
+Epoch 3/3 update 70/188 loss=1.10322
+Epoch 3/3 update 71/188 loss=1.30074
+Epoch 3/3 update 72/188 loss=1.16124
+Epoch 3/3 update 73/188 loss=1.30147
+Epoch 3/3 update 74/188 loss=1.21451
+Epoch 3/3 update 75/188 loss=1.18927
+Epoch 3/3 update 76/188 loss=1.25990
+Epoch 3/3 update 77/188 loss=1.11859
+Epoch 3/3 update 78/188 loss=1.22077
+Epoch 3/3 update 79/188 loss=1.19439
+Epoch 3/3 update 80/188 loss=1.21141
+Epoch 3/3 update 81/188 loss=1.17064
+Epoch 3/3 update 82/188 loss=1.24945
+Epoch 3/3 update 83/188 loss=1.14989
+Epoch 3/3 update 84/188 loss=1.11779
+Epoch 3/3 update 85/188 loss=1.33180
+Epoch 3/3 update 86/188 loss=1.11363
+Epoch 3/3 update 87/188 loss=0.99618
+Epoch 3/3 update 88/188 loss=1.09246
+Epoch 3/3 update 89/188 loss=1.07447
+Epoch 3/3 update 90/188 loss=1.17496
+Epoch 3/3 update 91/188 loss=1.08765
+Epoch 3/3 update 92/188 loss=1.38605
+Epoch 3/3 update 93/188 loss=1.28413
+Epoch 3/3 update 94/188 loss=1.01379
+Epoch 3/3 update 95/188 loss=1.31402
+Epoch 3/3 update 96/188 loss=1.06591
+Epoch 3/3 update 97/188 loss=0.88349
+Epoch 3/3 update 98/188 loss=1.24469
+Epoch 3/3 update 99/188 loss=1.15149
+Epoch 3/3 update 100/188 loss=1.07577
+Epoch 3/3 update 101/188 loss=0.96207
+Epoch 3/3 update 102/188 loss=1.05077
+Epoch 3/3 update 103/188 loss=0.91603
+Epoch 3/3 update 104/188 loss=0.91088
+Epoch 3/3 update 105/188 loss=1.35828
+Epoch 3/3 update 106/188 loss=1.29360
+Epoch 3/3 update 107/188 loss=1.12079
+Epoch 3/3 update 108/188 loss=0.81035
+Epoch 3/3 update 109/188 loss=1.20569
+Epoch 3/3 update 110/188 loss=1.13117
+Epoch 3/3 update 111/188 loss=1.07664
+Epoch 3/3 update 112/188 loss=1.32130
+Epoch 3/3 update 113/188 loss=1.03216
+Epoch 3/3 update 114/188 loss=1.18516
+Epoch 3/3 update 115/188 loss=1.21305
+Epoch 3/3 update 116/188 loss=1.16381
+Epoch 3/3 update 117/188 loss=1.08292
+Epoch 3/3 update 118/188 loss=1.20516
+Epoch 3/3 update 119/188 loss=1.37597
+Epoch 3/3 update 120/188 loss=1.22793
+Epoch 3/3 update 121/188 loss=1.28284
+Epoch 3/3 update 122/188 loss=1.15617
+Epoch 3/3 update 123/188 loss=0.97389
+Epoch 3/3 update 124/188 loss=1.25352
+Epoch 3/3 update 125/188 loss=1.15267
+Epoch 3/3 update 126/188 loss=1.16582
+Epoch 3/3 update 127/188 loss=1.27530
+Epoch 3/3 update 128/188 loss=1.32122
+Epoch 3/3 update 129/188 loss=0.76614
+Epoch 3/3 update 130/188 loss=1.20150
+Epoch 3/3 update 131/188 loss=1.27494
+Epoch 3/3 update 132/188 loss=1.30096
+Epoch 3/3 update 133/188 loss=1.00852
+Epoch 3/3 update 134/188 loss=1.13467
+Epoch 3/3 update 135/188 loss=1.11498
+Epoch 3/3 update 136/188 loss=1.23435
+Epoch 3/3 update 137/188 loss=1.61120
+Epoch 3/3 update 138/188 loss=1.14983
+Epoch 3/3 update 139/188 loss=1.14745
+Epoch 3/3 update 140/188 loss=1.11312
+Epoch 3/3 update 141/188 loss=1.17688
+Epoch 3/3 update 142/188 loss=1.31185
+Epoch 3/3 update 143/188 loss=1.31207
+Epoch 3/3 update 144/188 loss=0.85701
+Epoch 3/3 update 145/188 loss=1.14370
+Epoch 3/3 update 146/188 loss=1.33069
+Epoch 3/3 update 147/188 loss=1.18167
+Epoch 3/3 update 148/188 loss=1.39749
+Epoch 3/3 update 149/188 loss=0.89180
+Epoch 3/3 update 150/188 loss=1.19568
+Epoch 3/3 update 151/188 loss=1.15136
+Epoch 3/3 update 152/188 loss=1.12903
+Epoch 3/3 update 153/188 loss=1.00041
+Epoch 3/3 update 154/188 loss=1.13275
+Epoch 3/3 update 155/188 loss=0.92830
+Epoch 3/3 update 156/188 loss=1.13093
+Epoch 3/3 update 157/188 loss=1.20673
+Epoch 3/3 update 158/188 loss=1.11363
+Epoch 3/3 update 159/188 loss=1.23265
+Epoch 3/3 update 160/188 loss=1.15203
+Epoch 3/3 update 161/188 loss=1.19135
+Epoch 3/3 update 162/188 loss=1.15299
+Epoch 3/3 update 163/188 loss=1.15870
+Epoch 3/3 update 164/188 loss=1.16722
+Epoch 3/3 update 165/188 loss=0.97906
+Epoch 3/3 update 166/188 loss=1.20995
+Epoch 3/3 update 167/188 loss=1.31797
+Epoch 3/3 update 168/188 loss=1.20030
+Epoch 3/3 update 169/188 loss=1.21990
+Epoch 3/3 update 170/188 loss=1.18458
+Epoch 3/3 update 171/188 loss=1.09684
+Epoch 3/3 update 172/188 loss=1.03151
+Epoch 3/3 update 173/188 loss=1.15300
+Epoch 3/3 update 174/188 loss=1.16816
+Epoch 3/3 update 175/188 loss=1.25744
+Epoch 3/3 update 176/188 loss=1.20942
+Epoch 3/3 update 177/188 loss=1.10946
+Epoch 3/3 update 178/188 loss=1.14374
+Epoch 3/3 update 179/188 loss=1.13906
+Epoch 3/3 update 180/188 loss=1.22388
+Epoch 3/3 update 181/188 loss=1.23921
+Epoch 3/3 update 182/188 loss=1.36479
+Epoch 3/3 update 183/188 loss=1.22565
+Epoch 3/3 update 184/188 loss=1.19880
+Epoch 3/3 update 185/188 loss=1.04860
+Epoch 3/3 update 186/188 loss=1.14397
+Epoch 3/3 update 187/188 loss=0.90766
+Epoch 3/3 update 188/188 loss=1.08536
+Tuning generation 25/500
+Tuning generation 50/500
+Tuning generation 75/500
+Tuning generation 100/500
+Tuning generation 125/500
+Tuning generation 150/500
+Tuning generation 175/500
+Tuning generation 200/500
+Tuning generation 225/500
+Tuning generation 250/500
+Tuning generation 275/500
+Tuning generation 300/500
+Tuning generation 325/500
+Tuning generation 350/500
+Tuning generation 375/500
+Tuning generation 400/500
+Tuning generation 425/500
+Tuning generation 450/500
+Tuning generation 475/500
+Tuning generation 500/500
+{"epoch": 3, "rouge1": 47.05906427938683, "rouge2": 28.248014700823642, "rougeL": 35.86566854155809, "generated_tokens": 182.57, "eval_seconds": 17027.541525957873, "train_loss": 1.1745090263683913}
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  51%|█████▏    | 149/290 [00:00<00:00, 1487.80it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1659.60it/s]
+Recorded results/billsum/week3/vast-fresh-s42/training/lr-vast-fresh-dora-1e-4-s42.json
