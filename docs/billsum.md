@@ -1,7 +1,7 @@
 # BillSum / Qwen2.5-0.5B — Jainish Patel
-Scope: Weeks 1–3 preparation, GPU checks, and learning-rate selection
+Scope: Weeks 1–4 preparation, GPU checks, and learning-rate selection
 for BillSum. Week 3 experiments and resource review are complete.
-See [Week 3 report](billsum_week3.md).
+All eight Week 4 confirmation runs completed.
 
 ## Reports and notebooks
 
@@ -12,6 +12,7 @@ See [Week 3 report](billsum_week3.md).
 - [Week 2 notebook](../notebooks/week2_billsum_pilots.ipynb)
 - [Week 2 logs and setup records](../results/billsum/week2/)
 - [Week 3 report](billsum_week3.md)
+- [Week 4 confirmation report](billsum_week4.md)
 
 ## Week 1 — preparation and CPU verification
 
@@ -271,9 +272,7 @@ applied consistently across all four methods.
 
 - Agree on the shared environment and resolved configurations with Kunj.
 - Prepare a clean execution sequence for future training.
-- Complete Week 4 confirmation: seeds 43 and 44 for full FT, LoRA,
-  DoRA, and QLoRA, using the selected learning rates from Week 3.
-- Run longer experiments and evaluate summary quality separately.
+- Evaluate the selected checkpoints on the final BillSum test set and complete E4 profiling.
 
 ## Historical teammate-work review
 
