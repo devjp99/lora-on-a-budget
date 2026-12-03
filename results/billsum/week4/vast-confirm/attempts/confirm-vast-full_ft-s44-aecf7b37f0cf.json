@@ -1,0 +1,119 @@
+{
+  "run_id": "confirm-vast-full_ft-s44",
+  "attempt_id": "aecf7b37f0cf",
+  "phase": "confirm",
+  "seed": 44,
+  "lr": 3e-05,
+  "metric": {
+    "package": "rouge-score",
+    "version": "0.1.2",
+    "use_stemmer": true,
+    "aggregation": "mean_per_example_f1_times_100",
+    "primary": "rougeL",
+    "secondary": [
+      "rouge1",
+      "rouge2"
+    ]
+  },
+  "status": "failed_code_or_data",
+  "started_utc": "2026-11-29T23:28:53.977757+00:00",
+  "resumed": false,
+  "method": "full_ft",
+  "config": {
+    "experiment": "E2",
+    "task": "billsum",
+    "owner": "Jainish Patel",
+    "method": "full_ft",
+    "model": {
+      "name": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987"
+    },
+    "data": {
+      "raw_dir": "data/raw/billsum",
+      "manifest_dir": "manifests/billsum",
+      "max_prompt": 1024,
+      "max_target": 256,
+      "subset_seed": 2026
+    },
+    "train": {
+      "epochs": 3,
+      "micro_batch": 1,
+      "grad_accum": 16,
+      "learning_rates": [
+        1e-05,
+        3e-05
+      ],
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.06,
+      "scheduler": "linear",
+      "max_grad_norm": 1.0,
+      "precision": "fp16",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "gradient_checkpointing": true,
+      "use_cache": false
+    },
+    "lora": {
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "eval": {
+      "select_by": "tune_rougeL",
+      "do_sample": false,
+      "num_beams": 1,
+      "max_new_tokens": 256
+    }
+  },
+  "environment": {
+    "python": "3.13.16",
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2",
+      "peft": "0.21.2",
+      "accelerate": "1.15.0",
+      "bitsandbytes": "0.50.2",
+      "rouge-score": "0.1.2",
+      "huggingface-hub": "1.33.0",
+      "pandas": "2.3.3",
+      "pyarrow": "23.0.1",
+      "PyYAML": "6.0.3",
+      "numpy": "2.5.5",
+      "nltk": "3.10.4",
+      "tokenizers": "0.23.3",
+      "safetensors": "0.8.0",
+      "sentencepiece": null
+    },
+    "gpu": "Tesla T4",
+    "cuda": "13.0"
+  },
+  "comparison_key": "ffa7cdd8923bdbb6bb23ec4b39aff2c683058c4a70c8deb9acd2a4c0a1425ebb",
+  "identity": "cf7056377e8761dd76889c5855f7be65592ae04df3e8b9ebf02d5751cb5e6230",
+  "source_sha256": {
+    "src/lora_budget/billsum_protocol.py": "e6d2d5019bef85f92fafb8ee7bce63f9faeb435ece9dcf70234862c64a330773",
+    "src/lora_budget/billsum_training.py": "4d0d7f0090e48df4102fb1bda0bddd8f506f251b03a140f758d0e9592e70908c",
+    "src/lora_budget/data/billsum.py": "270bb433d84aa1705e1dfe64e801d57d2ce2845fff7b6514dc3fc25c8fd36d68",
+    "src/lora_budget/data/hashing.py": "c8a81c8e2d4a2f6eb46f0bf3b28247a602c67f78cfe6a33819de2916129861ce",
+    "src/lora_budget/models/qwen.py": "a36688927129ab1373f4f27c7aa076fbb8275b8eb1382cd91dffb405ffb32f3e",
+    "scripts/train_billsum.py": "94b49b3c481237a93f97fd89690dd0d91e1862e22f360a0f77c45ad8c49809d1"
+  },
+  "manifest_sha256": {
+    "meta.json": "5cdc6fa9aeeca0e0253fe6595a1b7aaa9f53625896264e61f5204019076599bd",
+    "train.csv": "e55062eb52ec35510a64d62b764272274b2fce635d76a3f19c9a2d52dad68170",
+    "tune.csv": "6ea35142a32270cbb1f553d6acc379080addbca81cd3a429b6da2ff7d9154ecc"
+  },
+  "error": "CalledProcessError: Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128.",
+  "finished_utc": "2026-11-29T23:28:57.308745+00:00"
+}
