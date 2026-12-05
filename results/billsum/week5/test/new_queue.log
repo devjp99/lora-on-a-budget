@@ -1,0 +1,126 @@
+Launching full_ft:44
+START full_ft 44 on 500 test bills
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  71%|███████   | 206/290 [00:00<00:00, 2036.22it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2192.01it/s]
+Tuning generation 25/500
+Tuning generation 50/500
+Tuning generation 75/500
+Tuning generation 100/500
+Tuning generation 125/500
+Tuning generation 150/500
+Tuning generation 175/500
+Tuning generation 200/500
+Tuning generation 225/500
+Tuning generation 250/500
+Tuning generation 275/500
+Tuning generation 300/500
+Tuning generation 325/500
+Tuning generation 350/500
+Tuning generation 375/500
+Tuning generation 400/500
+Tuning generation 425/500
+Tuning generation 450/500
+Tuning generation 475/500
+Tuning generation 500/500
+SAVED /workspace/week4-transfer/project/results/billsum/week5/test/full_ft-s44.json
+Launching lora:44
+START lora 44 on 500 test bills
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  30%|███       | 88/290 [00:00<00:00, 825.17it/s]Loading weights:  84%|████████▍ | 243/290 [00:00<00:00, 1214.08it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1273.20it/s]
+Tuning generation 25/500
+Tuning generation 50/500
+Tuning generation 75/500
+Tuning generation 100/500
+Tuning generation 125/500
+Tuning generation 150/500
+Tuning generation 175/500
+Tuning generation 200/500
+Tuning generation 225/500
+Tuning generation 250/500
+Tuning generation 275/500
+Tuning generation 300/500
+Tuning generation 325/500
+Tuning generation 350/500
+Tuning generation 375/500
+Tuning generation 400/500
+Tuning generation 425/500
+Tuning generation 450/500
+Tuning generation 475/500
+Tuning generation 500/500
+SAVED /workspace/week4-transfer/project/results/billsum/week5/test/lora-s44.json
+Launching dora:44
+START dora 44 on 500 test bills
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  39%|███▊      | 112/290 [00:00<00:00, 1096.90it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1548.97it/s]
+Tuning generation 25/500
+Tuning generation 50/500
+Tuning generation 75/500
+Tuning generation 100/500
+Tuning generation 125/500
+Tuning generation 150/500
+Tuning generation 175/500
+Tuning generation 200/500
+Tuning generation 225/500
+Tuning generation 250/500
+Tuning generation 275/500
+Tuning generation 300/500
+Tuning generation 325/500
+Tuning generation 350/500
+Tuning generation 375/500
+Tuning generation 400/500
+Tuning generation 425/500
+Tuning generation 450/500
+Tuning generation 475/500
+Tuning generation 500/500
+SAVED /workspace/week4-transfer/project/results/billsum/week5/test/dora-s44.json
+Launching qlora:44
+START qlora 44 on 500 test bills
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:36,  7.96it/s]Loading weights:   6%|▌         | 16/290 [00:00<00:03, 82.40it/s]Loading weights:  32%|███▏      | 93/290 [00:00<00:00, 375.40it/s]Loading weights:  53%|█████▎    | 154/290 [00:00<00:00, 464.06it/s]Loading weights:  76%|███████▌  | 219/290 [00:00<00:00, 524.71it/s]Loading weights:  96%|█████████▌| 279/290 [00:00<00:00, 548.63it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 451.89it/s]
+Tuning generation 25/500
+Tuning generation 50/500
+Tuning generation 75/500
+Tuning generation 100/500
+Tuning generation 125/500
+Tuning generation 150/500
+Tuning generation 175/500
+Tuning generation 200/500
+Tuning generation 225/500
+Tuning generation 250/500
+Tuning generation 275/500
+Tuning generation 300/500
+Tuning generation 325/500
+Tuning generation 350/500
+Tuning generation 375/500
+Tuning generation 400/500
+Tuning generation 425/500
+Tuning generation 450/500
+Tuning generation 475/500
+Tuning generation 500/500
+SAVED /workspace/week4-transfer/project/results/billsum/week5/test/qlora-s44.json
+Launching qlora:43
+START qlora 43 on 500 test bills
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:37,  7.61it/s]Loading weights:   6%|▌         | 16/290 [00:00<00:03, 81.65it/s]Loading weights:  31%|███       | 89/290 [00:00<00:00, 335.73it/s]Loading weights:  51%|█████     | 147/290 [00:00<00:00, 422.14it/s]Loading weights:  67%|██████▋   | 195/290 [00:00<00:00, 436.44it/s]Loading weights:  84%|████████▍ | 245/290 [00:00<00:00, 455.86it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 415.46it/s]
+Tuning generation 25/500
+Tuning generation 50/500
+Tuning generation 75/500
+Tuning generation 100/500
+Tuning generation 125/500
+Tuning generation 150/500
+Tuning generation 175/500
+Tuning generation 200/500
+Tuning generation 225/500
+Tuning generation 250/500
+Tuning generation 275/500
+Tuning generation 300/500
+Tuning generation 325/500
+Tuning generation 350/500
+Tuning generation 375/500
+Tuning generation 400/500
+Tuning generation 425/500
+Tuning generation 450/500
+Tuning generation 475/500
+Tuning generation 500/500
+SAVED /workspace/week4-transfer/project/results/billsum/week5/test/qlora-s43.json
+QUEUE COMPLETE
