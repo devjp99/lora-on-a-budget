@@ -13,6 +13,7 @@ All eight Week 4 confirmation runs completed.
 - [Week 2 logs and setup records](../results/billsum/week2/)
 - [Week 3 report](billsum_week3.md)
 - [Week 4 confirmation report](billsum_week4.md)
+- [Week 5 test evaluation and profiling](billsum_week5.md)
 
 ## Week 1 — preparation and CPU verification
 

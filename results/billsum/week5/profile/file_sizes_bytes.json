@@ -1,0 +1,47 @@
+{
+  "full_ft": {
+    "chat_template.jinja": 2427,
+    "config.json": 1306,
+    "generation_config.json": 139,
+    "model.safetensors": 1976163472,
+    "reload_probe.pt": 609356,
+    "tokenizer.json": 11421892,
+    "tokenizer_config.json": 697
+  },
+  "lora": {
+    "README.md": 5188,
+    "adapter_config.json": 1172,
+    "adapter_model.safetensors": 17640136,
+    "chat_template.jinja": 2427,
+    "reload_probe.pt": 609356,
+    "tokenizer.json": 11421892,
+    "tokenizer_config.json": 697
+  },
+  "dora": {
+    "README.md": 5188,
+    "adapter_config.json": 1171,
+    "adapter_model.safetensors": 18879552,
+    "chat_template.jinja": 2427,
+    "reload_probe.pt": 609356,
+    "tokenizer.json": 11421892,
+    "tokenizer_config.json": 697
+  },
+  "qlora": {
+    "README.md": 5188,
+    "adapter_config.json": 1172,
+    "adapter_model.safetensors": 17640136,
+    "chat_template.jinja": 2427,
+    "reload_probe.pt": 609356,
+    "tokenizer.json": 11421892,
+    "tokenizer_config.json": 697
+  },
+  "cached_base_snapshot": {
+    "config.json": 681,
+    "generation_config.json": 138,
+    "merges.txt": 1671839,
+    "model.safetensors": 988097824,
+    "tokenizer.json": 7031645,
+    "tokenizer_config.json": 7228,
+    "vocab.json": 2776833
+  }
+}
