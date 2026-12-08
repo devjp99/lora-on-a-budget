@@ -1,0 +1,41 @@
+{
+ "setup": "BANKING77, RoBERTa-base, LoRA r=8, alpha 16, lr 3e-4, seed 42, 5 epochs, one T4",
+ "original_run": "lr_search-lora_r8-lr3e-4-s42",
+ "rerun": "repro-lora_r8-lr3e-4-s42",
+ "original_best_tune_accuracy": 90.455,
+ "rerun_best_tune_accuracy": 90.455,
+ "best_tune_accuracy_diff": 0.0,
+ "original_best_epoch": 5,
+ "rerun_best_epoch": 5,
+ "per_epoch_tune_accuracy": {
+  "original": [
+   80.76,
+   87.106,
+   89.205,
+   89.955,
+   90.455
+  ],
+  "rerun": [
+   80.76,
+   87.106,
+   89.205,
+   89.955,
+   90.455
+  ]
+ },
+ "max_abs_epoch_diff": 0.0,
+ "original_env": {
+  "device": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.22.1",
+  "peft": "0.21.2"
+ },
+ "rerun_env": {
+  "device": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.22.1",
+  "peft": "0.21.2"
+ },
+ "rerun_peak_alloc_mb": 929.4,
+ "rerun_train_s": 201.3
+}
