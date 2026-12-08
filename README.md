@@ -40,8 +40,26 @@ Week 3 learning-rate selection and the resource review are complete.
 All eight seed-42 trials finished, and learning rates were selected
 for all four methods. See [Week 3 report](docs/billsum_week3.md).
 
-Agreement on a shared environment with Kunj and a clean execution
-workflow remain pending. All eight [Week 4 confirmation runs](docs/billsum_week4.md) completed. [Week 5 test evaluation and profiling](docs/billsum_week5.md) are complete.
+All eight [Week 4 confirmation runs](docs/billsum_week4.md) completed. [Week 5 test evaluation and profiling](docs/billsum_week5.md) are complete.
+
+The blinded summary review (proposal Section 9.3) uses `scripts/billsum_review_packet.py` to build the packet
+and `scripts/billsum_review_score.py` to unblind it and measure agreement between the two reviewers.
+
+## Environments
+
+Each task keeps its own pinned environment. We agreed on this instead of one shared lock file.
+Every comparison in this project is within one task (BANKING77 methods against each other,
+BillSum methods against each other), so no result compares runs from different environments.
+Both tasks ran on one Tesla T4 with PyTorch 2.11.0+cu130 (BANKING77 on Kaggle, BillSum on Vast.ai).
+
+| Task | Requirements file | Key versions used for all reported runs |
+|---|---|---|
+| BANKING77 / RoBERTa | `requirements.txt` | Transformers 5.22.1, PEFT 0.21.2 |
+| BillSum / Qwen | `requirements-billsum-week3.txt` | Python 3.13, Transformers 5.20.2, PEFT 0.21.2, bitsandbytes 0.50.2, rouge-score 0.1.2 |
+
+`requirements-billsum.txt` is an earlier CPU-only candidate and was not used for any reported result.
+Each run's exact versions are also saved in its run ledger or environment record.
+
 ## License
 
 Project code: MIT (see [LICENSE](LICENSE)). Datasets, models, and libraries keep
