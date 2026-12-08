@@ -199,6 +199,21 @@ python scripts/profile_banking77.py --ckpt-roots <week2 checkpoints>
   N tasks cost about N x 475.8 MB with full fine-tuning vs 473.3 + N x 3.6 MB with LoRA.
 - Inference memory is about the same for every setup, so LoRA's memory saving is a training saving.
 
+## Week 8: reproduction check
+
+To check that the repository works from scratch, we rerun one representative setup from a fresh clone:
+LoRA r=8, learning rate 3e-4, seed 42, with phase `repro` so the original run is not overwritten.
+
+```bash
+python scripts/make_banking77_manifest.py          # rebuilds identical manifests
+python scripts/train_banking77.py --config configs/banking77/lora_r8.yaml --lr 3e-4 --seed 42 --phase repro
+```
+
+- Notebook: `notebooks/week8_banking77_repro.ipynb` (one T4).
+- Output: `results/runs/repro-lora_r8-lr3e-4-s42.json` and `results/repro/banking77_repro_check.json`, which
+  compares every epoch's tuning accuracy with the original run `lr_search-lora_r8-lr3e-4-s42`.
+- The test set is not used.
+
 ## Model revision
 
 All runs loaded `FacebookAI/roberta-base` at revision `main`. That branch points to commit
