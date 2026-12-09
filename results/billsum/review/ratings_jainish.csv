@@ -1,121 +1,121 @@
 example_id,summary,unsupported_claim,missing_key_point,readability,notes
-test-00001,A,,,,
-test-00001,B,,,,
-test-00001,C,,,,
-test-00001,D,,,,
-test-00319,A,,,,
-test-00319,B,,,,
-test-00319,C,,,,
-test-00319,D,,,,
-test-00371,A,,,,
-test-00371,B,,,,
-test-00371,C,,,,
-test-00371,D,,,,
-test-00741,A,,,,
-test-00741,B,,,,
-test-00741,C,,,,
-test-00741,D,,,,
-test-00811,A,,,,
-test-00811,B,,,,
-test-00811,C,,,,
-test-00811,D,,,,
-test-01080,A,,,,
-test-01080,B,,,,
-test-01080,C,,,,
-test-01080,D,,,,
-test-01332,A,,,,
-test-01332,B,,,,
-test-01332,C,,,,
-test-01332,D,,,,
-test-01403,A,,,,
-test-01403,B,,,,
-test-01403,C,,,,
-test-01403,D,,,,
-test-01565,A,,,,
-test-01565,B,,,,
-test-01565,C,,,,
-test-01565,D,,,,
-test-01592,A,,,,
-test-01592,B,,,,
-test-01592,C,,,,
-test-01592,D,,,,
-test-01632,A,,,,
-test-01632,B,,,,
-test-01632,C,,,,
-test-01632,D,,,,
-test-01786,A,,,,
-test-01786,B,,,,
-test-01786,C,,,,
-test-01786,D,,,,
-test-01825,A,,,,
-test-01825,B,,,,
-test-01825,C,,,,
-test-01825,D,,,,
-test-01879,A,,,,
-test-01879,B,,,,
-test-01879,C,,,,
-test-01879,D,,,,
-test-01920,A,,,,
-test-01920,B,,,,
-test-01920,C,,,,
-test-01920,D,,,,
-test-01962,A,,,,
-test-01962,B,,,,
-test-01962,C,,,,
-test-01962,D,,,,
-test-01992,A,,,,
-test-01992,B,,,,
-test-01992,C,,,,
-test-01992,D,,,,
-test-02037,A,,,,
-test-02037,B,,,,
-test-02037,C,,,,
-test-02037,D,,,,
-test-02101,A,,,,
-test-02101,B,,,,
-test-02101,C,,,,
-test-02101,D,,,,
-test-02388,A,,,,
-test-02388,B,,,,
-test-02388,C,,,,
-test-02388,D,,,,
-test-02493,A,,,,
-test-02493,B,,,,
-test-02493,C,,,,
-test-02493,D,,,,
-test-02557,A,,,,
-test-02557,B,,,,
-test-02557,C,,,,
-test-02557,D,,,,
-test-02573,A,,,,
-test-02573,B,,,,
-test-02573,C,,,,
-test-02573,D,,,,
-test-02600,A,,,,
-test-02600,B,,,,
-test-02600,C,,,,
-test-02600,D,,,,
-test-02653,A,,,,
-test-02653,B,,,,
-test-02653,C,,,,
-test-02653,D,,,,
-test-02842,A,,,,
-test-02842,B,,,,
-test-02842,C,,,,
-test-02842,D,,,,
-test-02909,A,,,,
-test-02909,B,,,,
-test-02909,C,,,,
-test-02909,D,,,,
-test-02987,A,,,,
-test-02987,B,,,,
-test-02987,C,,,,
-test-02987,D,,,,
-test-03015,A,,,,
-test-03015,B,,,,
-test-03015,C,,,,
-test-03015,D,,,,
-test-03194,A,,,,
-test-03194,B,,,,
-test-03194,C,,,,
-test-03194,D,,,,
+test-00001,A,no,yes,3,Accurate law list but cut off; never mentions the fee schedule
+test-00001,B,yes,no,3,Invents Taylor Grazing Act Amendments of 1986 and Interior fee authority detail
+test-00001,C,yes,yes,2,Fabricated fee schedules/animal unit tiers and dates; omits applicable-laws section; repetitive
+test-00001,D,yes,no,3,Invents Taylor Grazing Act Amendments of 1988; fee details not in visible text
+test-00319,A,no,yes,3,Covers indexing and down payment ceiling loosely; omits hired labor limits
+test-00319,B,no,yes,1,Same sentence repeated; omits down payment and hired labor provisions
+test-00319,C,yes,yes,2,Invents loan limits for equipment/machinery; garbled numbering; misses >2 employee rule
+test-00319,D,no,yes,1,Same sentence repeated; omits down payment and hired labor provisions
+test-00371,A,yes,no,4,Good coverage but invents recommendations to Secretary of Commerce
+test-00371,B,yes,no,2,Puts curriculum skills under the center; invents repeated center training duties
+test-00371,C,yes,no,3,Misattributes curriculum to center; invents mentoring/financial assistance duties
+test-00371,D,yes,no,2,Puts curriculum skills under the center; invents repeated center training duties
+test-00741,A,no,yes,3,Vague but not wrong; omits Wagner removal and good-faith rulemaking
+test-00741,B,yes,no,3,Says funeral honors ensured for such persons (reversed); invents Army duty
+test-00741,C,yes,yes,4,Reverses Wagner removal (says prohibits removal); omits rulemaking
+test-00741,D,yes,yes,4,Reverses funeral honors denial and Wagner removal; omits rulemaking
+test-00811,A,yes,yes,2,Reverses budget publication and quota rule; omits ESAF termination
+test-00811,B,yes,yes,1,Garbled 'requires Secretary to fail to submit'; repetitive; omits requirements
+test-00811,C,yes,yes,1,Garbled; misstates consequences as Fund being barred; incoherent
+test-00811,D,no,yes,3,"Mostly accurate requirements; omits ESAF, quota/private borrowing and penalties"
+test-01080,A,yes,yes,3,Says earnings/forfeitures allocated (they are excluded); omits contribution rules and 102% cap
+test-01080,B,yes,yes,1,Misdefines continued participation; invents repeated accrual limits; omits period and contributions
+test-01080,C,no,yes,3,"Accurate on election, service, exclusions and period; omits contribution requirements"
+test-01080,D,yes,yes,1,Misdefines continued participation; invents repeated accrual limits; omits period and contributions
+test-01332,A,no,no,4,Brief but correct gist of the hiring tax break; slightly awkward wording
+test-01332,B,yes,no,3,Covers definitions but wrongly says government employees excluded from qualified individual; FY dates
+test-01332,C,yes,no,2,Reverses inclusion of public colleges as qualified employers; garbled exclusion paragraph
+test-01332,D,yes,no,3,Good definitions but item (5) misdescribes the section 51(i)(1) exclusion
+test-01403,A,yes,no,3,Core provisions right; invents repeated State/nongovernmental certification processes
+test-01403,B,no,no,3,Accurate core provisions; ends by repeating the program description
+test-01403,C,yes,no,3,Garbles the 3-year compliance review rule; invents public disclosure programs incl. motor homes
+test-01403,D,yes,no,3,Invents 50% requirement for State DOT employees and State certification program
+test-01565,A,yes,no,3,Good start but invents claim categories and a 15-day deadline
+test-01565,B,yes,no,4,Says claims must be filed with county officers and adds a veteran/dependent condition
+test-01565,C,yes,no,4,Says claims must be filed with county officers and adds a veteran/dependent condition
+test-01565,D,yes,yes,2,Invents named benefit programs/statute; omits county filing and personal contact; repetitive
+test-01592,A,no,yes,5,Correct but bare; omits employer and self-employment credit details
+test-01592,B,yes,no,2,Confuses who claims the credit (employers vs employees) and garbles self-employment credit
+test-01592,C,no,yes,5,Correct but bare; omits employer and self-employment credit details
+test-01592,D,no,yes,5,Correct but bare; omits employer and self-employment credit details
+test-01632,A,no,no,3,"Covers grants, LA/MS split and uses; awkward numbering and repetition"
+test-01632,B,yes,yes,4,Invents FY2008 timing and an SBA grant authorization; omits dollar amounts
+test-01632,C,yes,yes,4,Invents FY2008 timing; omits funding amounts and allowed uses
+test-01632,D,yes,yes,3,Says 'before or after' the hurricanes (text says prior); omits funding amounts; repetitive
+test-01786,A,no,yes,4,"Vague gist of exemption; omits IRA source and $10,000 cap"
+test-01786,B,no,yes,5,"Correct core idea; omits $10,000 cap and family-member coverage"
+test-01786,C,yes,yes,5,Wrongly describes a tax deduction; omits IRA equity mechanism
+test-01786,D,yes,yes,4,Wrongly describes a 'tax-exempt deduction'; omits IRA equity mechanism
+test-01825,A,yes,no,4,Good coverage but cites a nonexistent 'MSPB Act of 1952'
+test-01825,B,no,no,3,Accurate and thorough; one broken clause ('authorizes the Board to: early intervention')
+test-01825,C,yes,yes,3,Wrongly lets agencies invoke ADR/select cases post-appeal; omits mandatory 3-agency program
+test-01825,D,yes,no,4,Good coverage but cites a nonexistent 'MSPB Act of 1952'
+test-01879,A,yes,yes,2,Implies civil action only if within 30 days; repetitive; omits release/sentence condition
+test-01879,B,yes,yes,2,Invents State-provided civil actions; omits release/sentence condition
+test-01879,C,yes,yes,2,Invents rule that pre-election violations are not violations; omits applicability
+test-01879,D,no,no,3,"Covers core right, applicability, notice and AG; some awkward wording, cut off"
+test-01920,A,no,no,5,Accurate and concise
+test-01920,B,yes,no,4,Adds a separate Asian Development Bank instruction and 'major' qualifier not in text
+test-01920,C,no,no,5,Accurate and concise
+test-01920,D,no,no,5,Accurate and concise
+test-01962,A,yes,no,4,Lists optional activities as required; adds a report to Congress not in text
+test-01962,B,no,no,4,Accurate required activities; slight repetition of grant purpose
+test-01962,C,no,no,3,Accurate content but repetitive 'Requires each such institution' sentences
+test-01962,D,no,yes,5,Clear but stops at grant purpose; omits Center of Excellence and required activities
+test-01992,A,yes,yes,2,Invents 'used for a medical purpose' exemption; says HHS staff; repetitive; omits 60-day decision
+test-01992,B,no,yes,3,"Accurate on requests, training, class I/II lists; omits 60-day determination and rationale"
+test-01992,C,no,yes,3,"Accurate on requests, training, class I/II lists; omits 60-day determination and rationale"
+test-01992,D,yes,yes,3,Invents publishing standards for non-premarket devices; omits training and 60-day decision
+test-02037,A,yes,yes,3,"Volume as $500 million, invents SEC trading plan, reverses cap rule; omits price limits/opt-out"
+test-02037,B,yes,no,4,Reverses sub-$1 price rule and attaches 2-year ineligibility to opt-out
+test-02037,C,yes,no,4,Invents $2-or-more bar and states volume cap in dollars
+test-02037,D,no,no,3,Mostly accurate incl. trading rules; garbled list grammar; cut off
+test-02101,A,yes,no,3,Invents report items on position status; long nested list
+test-02101,B,yes,no,5,Clear; but invents an 'Assistant Secretary for International Women's Rights' title
+test-02101,C,yes,no,5,Clear; but invents an 'Assistant Secretary for International Women's Rights' title
+test-02101,D,yes,no,5,Wrong office (Assistant Secretary for International Development); CEDAW item loosely stated
+test-02388,A,no,no,4,"Accurate sense, fee waiver and forbearance; minor Board/bank wording"
+test-02388,B,no,no,4,Accurate incl. 18-month forbearance period
+test-02388,C,yes,no,4,Makes mandatory fee waiver merely authorized
+test-02388,D,yes,no,4,Turns forbearance into a requirement to take action; fee waiver made optional
+test-02493,A,yes,no,3,Wrong code (judicial vs bankruptcy); reverses verification condition; invents negotiation findings
+test-02493,B,yes,yes,3,Wrongly says Internal Revenue Code; invents reemployment plans; omits union presumption and CBA rules
+test-02493,C,yes,yes,2,Wrongly says Internal Revenue Code; invents Labor Secretary plans/reports; repetitive
+test-02493,D,yes,yes,1,Wrongly says Internal Revenue Code; invents a register; same item repeated a dozen times
+test-02557,A,yes,yes,3,"Invents penalties, data reporting and poultry tracking; omits 'inspected and passed' enforcement"
+test-02557,B,no,no,3,"Accurate standards, enforcement and traceback; repetitive and wordy"
+test-02557,C,yes,no,3,Accurate overall but makes discretionary entry restriction mandatory; wordy
+test-02557,D,yes,no,3,Reverses records provision (says Secretary prohibited from requiring records)
+test-02573,A,no,yes,5,"Accurate one-sentence gist; omits $300M funding, evaluation and grant uses"
+test-02573,B,no,yes,5,"Accurate one-sentence gist; omits $300M funding, evaluation and grant uses"
+test-02573,C,no,yes,5,"Accurate one-sentence gist; omits $300M funding, evaluation and grant uses"
+test-02573,D,no,yes,5,"Accurate one-sentence gist; omits $300M funding, evaluation and grant uses"
+test-02600,A,no,yes,4,Accurate but omits community-of-color designation criterion and grant uses
+test-02600,B,no,no,3,Covers criteria and territory grant; repeats territory grant clumsily
+test-02600,C,no,yes,5,Clear but 'specified communities' hides designation criteria; omits territory grant and uses
+test-02600,D,no,no,4,Accurate with application requirements; cut off mid-list
+test-02653,A,no,no,3,Covers documentation and settlement; redundant closing sentence
+test-02653,B,yes,yes,2,Garbled documentation rule comparing to hospitals; repeated sentence; settlement vague
+test-02653,C,no,no,3,Covers documentation and settlement; redundant closing sentence
+test-02653,D,yes,no,3,Wrongly conditions use of agency records on facility admission; settlement point fine
+test-02842,A,yes,no,3,Invents 'national model' plan items; repeats executive committee
+test-02842,B,yes,yes,1,Invents a looping list of health information plans; omits executive committee
+test-02842,C,yes,no,5,Clear and accurate on elements and committee; invents an interagency working group
+test-02842,D,yes,yes,1,Invents a looping list of health information plans; omits executive committee
+test-02909,A,yes,no,4,Good coverage but makes mandatory procedures merely authorized; extra report invented
+test-02909,B,yes,no,3,Accurate core duties; invents Clinger-Cohen consistency plan; cut off
+test-02909,C,yes,no,2,Wrongly says it amends Clinger-Cohen Act; repeated invented reports
+test-02909,D,yes,no,4,Accurate core duties; recasts compatibility requirement as an invented plan
+test-02987,A,no,yes,3,"Only the conforming repeal, confusingly worded; omits limiting online disclosure to top officials"
+test-02987,B,no,yes,3,"Only the conforming repeal, confusingly worded; omits limiting online disclosure to top officials"
+test-02987,C,yes,yes,2,Invents 'Stock Exchange Act of 1936'; nonsensical 'prohibit the effective date'
+test-02987,D,yes,no,3,Reverses who remains subject to disclosure; invents OMB rulemaking
+test-03015,A,no,yes,3,Says 'allow distributions' but never mentions the early-withdrawal penalty waiver
+test-03015,B,no,yes,4,"Never mentions the penalty waiver, the bill's main point; otherwise clear"
+test-03015,C,no,yes,3,Never mentions the penalty waiver; catch-up wording awkward
+test-03015,D,no,yes,3,Never mentions the penalty waiver; 'catch-up contributions to such distributions' awkward
+test-03194,A,no,yes,4,Generic; never says the program is for rural community service
+test-03194,B,no,yes,4,Generic; never says the program is for rural community service
+test-03194,C,no,yes,4,Generic; never says the program is for rural community service
+test-03194,D,no,no,4,Captures rural focus and authorized activities; slightly awkward ending
