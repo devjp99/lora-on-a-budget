@@ -1,0 +1,9 @@
+reviewer,method,n,unsupported_claim_pct,missing_key_point_pct,readability_mean
+kunj,full_ft,30,70.0,86.7,3.8
+kunj,lora,30,53.3,83.3,3.53
+kunj,dora,30,56.7,83.3,3.57
+kunj,qlora,30,60.0,90.0,3.7
+jainish,full_ft,30,63.3,50.0,3.33
+jainish,lora,30,56.7,46.7,3.2
+jainish,dora,30,56.7,53.3,3.23
+jainish,qlora,30,60.0,53.3,3.3
