@@ -1,0 +1,193 @@
+{
+ "sample_seed": 2026,
+ "training_seed": 42,
+ "methods": [
+  "full_ft",
+  "lora",
+  "dora",
+  "qlora"
+ ],
+ "pred_dir": "results/billsum/week5/test",
+ "key": {
+  "test-00001": {
+   "A": "qlora",
+   "B": "lora",
+   "C": "full_ft",
+   "D": "dora"
+  },
+  "test-00319": {
+   "A": "full_ft",
+   "B": "dora",
+   "C": "qlora",
+   "D": "lora"
+  },
+  "test-00371": {
+   "A": "full_ft",
+   "B": "dora",
+   "C": "qlora",
+   "D": "lora"
+  },
+  "test-00741": {
+   "A": "full_ft",
+   "B": "lora",
+   "C": "dora",
+   "D": "qlora"
+  },
+  "test-00811": {
+   "A": "qlora",
+   "B": "dora",
+   "C": "lora",
+   "D": "full_ft"
+  },
+  "test-01080": {
+   "A": "full_ft",
+   "B": "lora",
+   "C": "qlora",
+   "D": "dora"
+  },
+  "test-01332": {
+   "A": "full_ft",
+   "B": "lora",
+   "C": "dora",
+   "D": "qlora"
+  },
+  "test-01403": {
+   "A": "dora",
+   "B": "lora",
+   "C": "full_ft",
+   "D": "qlora"
+  },
+  "test-01565": {
+   "A": "full_ft",
+   "B": "dora",
+   "C": "lora",
+   "D": "qlora"
+  },
+  "test-01592": {
+   "A": "dora",
+   "B": "full_ft",
+   "C": "qlora",
+   "D": "lora"
+  },
+  "test-01632": {
+   "A": "lora",
+   "B": "qlora",
+   "C": "dora",
+   "D": "full_ft"
+  },
+  "test-01786": {
+   "A": "full_ft",
+   "B": "qlora",
+   "C": "dora",
+   "D": "lora"
+  },
+  "test-01825": {
+   "A": "lora",
+   "B": "qlora",
+   "C": "full_ft",
+   "D": "dora"
+  },
+  "test-01879": {
+   "A": "dora",
+   "B": "qlora",
+   "C": "lora",
+   "D": "full_ft"
+  },
+  "test-01920": {
+   "A": "qlora",
+   "B": "full_ft",
+   "C": "dora",
+   "D": "lora"
+  },
+  "test-01962": {
+   "A": "full_ft",
+   "B": "qlora",
+   "C": "dora",
+   "D": "lora"
+  },
+  "test-01992": {
+   "A": "full_ft",
+   "B": "dora",
+   "C": "lora",
+   "D": "qlora"
+  },
+  "test-02037": {
+   "A": "full_ft",
+   "B": "qlora",
+   "C": "lora",
+   "D": "dora"
+  },
+  "test-02101": {
+   "A": "full_ft",
+   "B": "dora",
+   "C": "lora",
+   "D": "qlora"
+  },
+  "test-02388": {
+   "A": "dora",
+   "B": "full_ft",
+   "C": "lora",
+   "D": "qlora"
+  },
+  "test-02493": {
+   "A": "full_ft",
+   "B": "dora",
+   "C": "qlora",
+   "D": "lora"
+  },
+  "test-02557": {
+   "A": "full_ft",
+   "B": "qlora",
+   "C": "lora",
+   "D": "dora"
+  },
+  "test-02573": {
+   "A": "full_ft",
+   "B": "lora",
+   "C": "dora",
+   "D": "qlora"
+  },
+  "test-02600": {
+   "A": "dora",
+   "B": "qlora",
+   "C": "full_ft",
+   "D": "lora"
+  },
+  "test-02653": {
+   "A": "lora",
+   "B": "full_ft",
+   "C": "dora",
+   "D": "qlora"
+  },
+  "test-02842": {
+   "A": "qlora",
+   "B": "lora",
+   "C": "full_ft",
+   "D": "dora"
+  },
+  "test-02909": {
+   "A": "full_ft",
+   "B": "dora",
+   "C": "qlora",
+   "D": "lora"
+  },
+  "test-02987": {
+   "A": "dora",
+   "B": "lora",
+   "C": "qlora",
+   "D": "full_ft"
+  },
+  "test-03015": {
+   "A": "qlora",
+   "B": "dora",
+   "C": "full_ft",
+   "D": "lora"
+  },
+  "test-03194": {
+   "A": "dora",
+   "B": "qlora",
+   "C": "lora",
+   "D": "full_ft"
+  }
+ }
+}
