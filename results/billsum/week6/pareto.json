@@ -1,0 +1,54 @@
+{
+  "axes": [
+    [
+      "test_rougeL_mean",
+      "max"
+    ],
+    [
+      "peak_allocated_gib",
+      "min"
+    ],
+    [
+      "peak_reserved_gib",
+      "min"
+    ],
+    [
+      "train_hours_mean",
+      "min"
+    ],
+    [
+      "latency_median_ms",
+      "min"
+    ],
+    [
+      "task_checkpoint_bytes",
+      "min"
+    ],
+    [
+      "deployment_bytes",
+      "min"
+    ]
+  ],
+  "result": {
+    "full_ft": {
+      "dominated": false,
+      "dominated_by": []
+    },
+    "lora": {
+      "dominated": false,
+      "dominated_by": []
+    },
+    "dora": {
+      "dominated": true,
+      "dominated_by": [
+        "lora"
+      ]
+    },
+    "qlora": {
+      "dominated": true,
+      "dominated_by": [
+        "lora"
+      ]
+    }
+  }
+}

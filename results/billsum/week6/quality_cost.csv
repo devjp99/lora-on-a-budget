@@ -1,0 +1,5 @@
+method,test_rougeL_mean,test_rougeL_sd,trainable_params,peak_allocated_gib,peak_reserved_gib,train_hours_mean,train_hours_sd,input_target_tokens_per_s,supervised_tokens_per_s,latency_median_ms,latency_p95_ms,task_checkpoint_bytes,deployment_bytes
+full_ft,37.69,0.31,494032768,10.28,11.76,1.69,0.02,1782.6,273.0,1756.2,1765.2,1987589933,1987589933
+lora,37.11,0.33,4399104,3.24,9.42,1.99,0.22,1532.3,234.7,3745.0,3756.2,29071512,1017227496
+dora,36.91,0.3,4703232,3.25,9.49,3.46,0.33,878.2,134.5,7615.9,7676.4,30310927,1018466911
+qlora,36.41,0.27,4399104,3.3,9.46,2.2,0.36,1393.3,213.4,4172.4,4313.6,29071512,1017227496
