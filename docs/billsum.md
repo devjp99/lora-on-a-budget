@@ -1,7 +1,8 @@
 # BillSum / Qwen2.5-0.5B — Jainish Patel
-Scope: Weeks 1–4 preparation, GPU checks, and learning-rate selection
-for BillSum. Week 3 experiments and resource review are complete.
-All eight Week 4 confirmation runs completed.
+
+The four methods used the same 500 held-out bills and seeds 42, 43 and 44.
+The analysis compares quality, memory, training time, latency and storage.
+The separate summary review covers 30 bills from seed 42, with four summaries per bill.
 
 ## Reports and notebooks
 
@@ -14,6 +15,68 @@ All eight Week 4 confirmation runs completed.
 - [Week 3 report](billsum_week3.md)
 - [Week 4 confirmation report](billsum_week4.md)
 - [Week 5 test evaluation and profiling](billsum_week5.md)
+- [Week 6 analysis](../results/billsum/week6/summary.md)
+- [Week 6 summary review](../results/billsum/review/summary.md)
+
+## Reproduce the BillSum results
+
+These commands rebuild the tables and plot on a CPU from the saved predictions,
+training records, profiles and rating sheets. The original training runs used
+one Tesla T4 per run. The steps below reuse their recorded measurements.
+
+### Set up the analysis environment
+
+Start in a fresh directory on macOS or Linux with Git and Python 3.12.
+The commit below contains the Week 6 inputs, scripts and published outputs.
+
+```bash
+git clone https://github.com/devjp99/lora-on-a-budget.git
+cd lora-on-a-budget
+git switch --detach cb9c3900a0e6ac3344b10674cbd7c5e49431c8c8
+python3.12 -m venv .venv-analysis
+source .venv-analysis/bin/activate
+python -m pip install numpy==2.3.5 matplotlib==3.10.8
+```
+
+### Rebuild the analysis and score the review
+
+Run both blocks in the same terminal from the repository root. A temporary
+directory keeps the regenerated files separate from the published results.
+
+```bash
+check_dir=$(mktemp -d)
+PYTHONPATH=src python scripts/analyze_billsum.py --out "$check_dir/week6"
+mkdir -p "$check_dir/review"
+cp results/billsum/review/key.json results/billsum/review/ratings_jainish.csv results/billsum/review/ratings_kunj.csv "$check_dir/review/"
+python scripts/billsum_review_score.py --dir "$check_dir/review"
+```
+
+The analysis pairs scores by seed and bill across 12 runs. It uses 10,000
+bootstrap resamples with random seed 2026. The review scorer matches the
+two sets of 120 ratings to the published answer key. The existing
+[packet](../results/billsum/review/packet.html) shows the excerpts and summaries.
+
+### Check the outputs
+
+```bash
+diff -u results/billsum/week6/summary.md "$check_dir/week6/summary.md"
+diff -u results/billsum/review/summary.md "$check_dir/review/summary.md"
+```
+
+Each command prints any differences from the published report. An empty
+result means the reports match. The new plot is at `$check_dir/week6/fig_quality_cost.png`.
+
+| Check | Expected result |
+|---|---|
+| Mean test ROUGE-L | Full FT 37.69, LoRA 37.11, DoRA 36.91, QLoRA 36.41 |
+| LoRA minus full FT | −0.58 points, 95% interval [−1.58, +0.36], inconclusive at −1 |
+| Peak allocated training memory | Full FT 10.28 GiB, LoRA 3.24 GiB |
+| Exact agreement across 120 summaries | Unsupported claims 82.5%, missing key points 51.7%, readability 65.0% |
+
+The [disagreement table](../results/billsum/review/disagreements.csv) lists 121
+differences across three rating fields. One summary can contribute several rows.
+The low agreement on missing key points limits how confidently we can compare
+methods on that measure.
 
 ## Week 1 — preparation and CPU verification
 
@@ -171,9 +234,10 @@ The runs used base commit 483f0fe with the local QLoRA bias fix.
 `requirements-billsum.txt` still describes the earlier Python 3.12
 candidate environment. It is not the environment used for these GPU runs.
 
-The package freeze records the observed environment; it is not yet
-an agreed shared installation lock. Review the environment and resolved
-configurations with Kunj before longer experiments.
+The package freeze records the Week 2 environment. For the BillSum training
+runs, see the [BillSum dependencies](../requirements-billsum-week3.txt)
+and the [Week 3 environment notes](billsum_week3.md#environment-and-prerequisite-review).
+BANKING77 uses its own environment.
 
 ## Commands used for verification
 
@@ -268,12 +332,6 @@ Full fine-tuning fit within the tested GPU configuration.
 If future settings cause an out-of-memory error, preserve that report.
 Any shorter source limit used for comparison must be documented and
 applied consistently across all four methods.
-
-## Remaining work
-
-- Agree on the shared environment and resolved configurations with Kunj.
-- Prepare a clean execution sequence for future training.
-- Evaluate the selected checkpoints on the final BillSum test set and complete E4 profiling.
 
 ## Historical teammate-work review
 
