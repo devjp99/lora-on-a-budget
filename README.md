@@ -18,32 +18,22 @@ using 2.6× less peak memory and a 129× smaller checkpoint, but it trains only
 about 1.2× faster. At inference, merged LoRA is as fast as full fine-tuning
 (11.2 vs 10.8 ms per 128-token call on a T4); unmerged it is about 1.6× slower. Details: [docs/banking77.md](docs/banking77.md).
 
-## BillSum progress
+## BillSum results
 
-Week 1 preparation checks and the CPU parameter audit were verified
-in Kaggle. All 14 BillSum tests passed. The Week 1 report links to
-the notebook, results, environment details, and failure/fix logs.
+On 500 held-out bills across three seeds, full fine-tuning averaged 37.69 ROUGE-L
+and LoRA averaged 37.11. The paired difference was −0.58 points (95% bootstrap
+interval −1.58 to +0.36). The interval crosses the −1 point threshold, so the
+evidence is inconclusive on whether LoRA stayed within one point of full fine-tuning.
 
-In Week 2, full fine-tuning, LoRA, DoRA, and 4-bit QLoRA each passed
-20 successful optimizer updates on one Tesla T4 GPU. All four runs
-passed checkpoint save/reload checks with a maximum absolute output
-difference of 0.0.
+LoRA reduced peak allocated training memory from 10.28 to 3.24 GiB. Training
+took 1.99 hours per run on average, compared with 1.69 hours for full fine-tuning.
+Merging the LoRA adapter reduced median inference latency from 3,745 to 1,820 ms
+for a 512-token prompt and 64 generated tokens. Full fine-tuning took 1,756 ms.
 
-The Week 2 report records memory and timing measurements, the QLoRA
-frozen-bias fix, the tested environment, and the session reruns.
-It links to the notebook, JSON reports, and logs.
-
-These short checks establish compatibility for the tested configuration.
-They do not establish summary quality or select a learning rate.
-
-Week 3 learning-rate selection and the resource review are complete.
-All eight seed-42 trials finished, and learning rates were selected
-for all four methods. See [Week 3 report](docs/billsum_week3.md).
-
-All eight [Week 4 confirmation runs](docs/billsum_week4.md) completed. [Week 5 test evaluation and profiling](docs/billsum_week5.md) are complete.
-
-The blinded summary review (proposal Section 9.3) uses `scripts/billsum_review_packet.py` to build the packet
-and `scripts/billsum_review_score.py` to unblind it and measure agreement between the two reviewers.
+- [Reproduce the analysis and review scores on CPU](docs/billsum.md#reproduce-the-billsum-results)
+- [Per-seed scores, bootstrap intervals and quality–cost comparisons](results/billsum/week6/summary.md)
+- [Summary ratings and agreement](results/billsum/review/summary.md)
+- [Learning-rate selection](docs/billsum_week3.md) · [Confirmation runs](docs/billsum_week4.md) · [Test evaluation and profiling](docs/billsum_week5.md)
 
 ## Environments
 
