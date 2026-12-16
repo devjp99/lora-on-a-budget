@@ -1,0 +1,3 @@
+reviewer,example_id,summary,field,original,corrected,reason,date
+kunj,test-03194,A,unsupported_claim,yes,no,"data-entry error: A and C are identical text and were meant to get the same rating; found after unblinding",2026-12-16
+kunj,test-03194,A,readability,3,2,"data-entry error: A and C are identical text and were meant to get the same rating; found after unblinding",2026-12-16
