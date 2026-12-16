@@ -1,0 +1,1 @@
+{"run_id": "reproduce-full-ft-s42", "attempt_id": "d8ecc49b6125", "phase": "lr_search", "status": "completed", "method": "full_ft", "lr": 3e-05, "seed": 42, "successful_optimizer_steps": 564, "started_utc": "2026-12-04T17:53:39.089199+00:00", "finished_utc": "2026-12-04T23:55:54.262603+00:00", "error": null}
