@@ -65,6 +65,13 @@ Python and CUDA requirements.
 `requirements-billsum.txt` is an earlier CPU-only candidate and was not used for any reported result.
 Each run's exact versions are also saved in its run ledger or environment record.
 
+PyTorch is not pinned in either requirements file. We used the CUDA build that came with each
+platform (2.11.0+cu130 for all reported runs), and every run records its exact version. On Kaggle,
+uninstall the preinstalled `torchao` 0.10.0 first (`pip uninstall -y torchao`), because PEFT 0.21.2
+rejects it. The BANKING77 notebooks uninstall it, and the BillSum runner refuses to start if it is
+present. For what the Week 1 pilots checked and what they did not, see `docs/banking77.md`
+(Environment and pilot checks) and `docs/billsum.md`.
+
 ## License
 
 Project code: MIT (see [LICENSE](LICENSE)). Datasets, models, and libraries keep

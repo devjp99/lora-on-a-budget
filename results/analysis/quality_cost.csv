@@ -1,0 +1,5 @@
+setup,test_accuracy_mean,test_accuracy_std,trainable_params,peak_alloc_mib,peak_reserved_mib,train_s_mean,train_examples_per_s,latency_median_ms,latency_p95_ms,task_checkpoint_mib,deployment_mib
+full_ft,93.01,0.15,124704845,2451.27,2711.33,264.73,150.47,10.778,11.685,475.8,475.8
+lora_r8_unmerged,91.56,0.18,944717,930.0,1142.0,216.23,184.4,17.371,19.17,3.7,476.9
+lora_r8_merged,91.56,0.18,944717,930.0,1142.0,216.23,184.4,11.166,12.031,3.7,476.9
+head_only,21.41,2.26,649805,637.4,804.0,78.63,507.03,10.838,11.573,2.5,475.7
