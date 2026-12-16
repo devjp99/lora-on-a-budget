@@ -35,17 +35,32 @@ for a 512-token prompt and 64 generated tokens. Full fine-tuning took 1,756 ms.
 - [Summary ratings and agreement](results/billsum/review/summary.md)
 - [Learning-rate selection](docs/billsum_week3.md) · [Confirmation runs](docs/billsum_week4.md) · [Test evaluation and profiling](docs/billsum_week5.md)
 
+### Week 8 reproduction
+
+The seed-42 BillSum full fine-tuning rerun matched all three original tuning
+prediction files byte for byte. Both runs peaked at 36.98 tuning ROUGE-L
+in epoch three after 564 updates. This check used the tuning set.
+
+- [BillSum setup, verification commands and profiling limits](docs/billsum_week8.md)
+- [Epoch comparison, token lengths and recorded hours](results/billsum/week8/comparison.json)
+- [BANKING77 reproduction check](docs/banking77.md#week-8-reproduction-check)
+
 ## Environments
 
-Each task keeps its own pinned environment. We agreed on this instead of one shared lock file.
+Each task uses a separate environment. The classifier requirements include version ranges.
 Every comparison in this project is within one task (BANKING77 methods against each other,
 BillSum methods against each other), so no result compares runs from different environments.
-Both tasks ran on one Tesla T4 with PyTorch 2.11.0+cu130 (BANKING77 on Kaggle, BillSum on Vast.ai).
+Each run used one Tesla T4 with PyTorch 2.11.0+cu130 (BANKING77 on Kaggle, BillSum on Vast.ai).
 
 | Task | Requirements file | Key versions used for all reported runs |
 |---|---|---|
 | BANKING77 / RoBERTa | `requirements.txt` | Transformers 5.22.1, PEFT 0.21.2 |
 | BillSum / Qwen | `requirements-billsum-week3.txt` | Python 3.13, Transformers 5.20.2, PEFT 0.21.2, bitsandbytes 0.50.2, rouge-score 0.1.2 |
+
+For BillSum, the [T4 package snapshot](requirements-billsum-t4.lock)
+records the external versions used in the core runs and rerun. See the
+[setup steps](docs/billsum_week8.md#restore-the-training-environment) for the
+Python and CUDA requirements.
 
 `requirements-billsum.txt` is an earlier CPU-only candidate and was not used for any reported result.
 Each run's exact versions are also saved in its run ledger or environment record.

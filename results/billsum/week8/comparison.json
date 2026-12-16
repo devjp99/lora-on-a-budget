@@ -1,0 +1,129 @@
+{
+  "comparison": {
+    "original": "lr-vast-fresh-full_ft-3e-5-s42",
+    "rerun": "reproduce-full-ft-s42",
+    "original_commit": "8e3ffdbbdff1431ffb199f8c3f55aa364a32c2a6",
+    "rerun_commit": "8e3ffdbbdff1431ffb199f8c3f55aa364a32c2a6",
+    "seed": 42,
+    "learning_rate": 3e-05,
+    "successful_updates": 564,
+    "reload_passed": true,
+    "best_epoch": 3,
+    "best_tuning_rougeL": 36.979969934114415,
+    "best_score_difference": 0.0,
+    "epochs": [
+      {
+        "epoch": 1,
+        "rows": 500,
+        "original_rougeL": 35.01949362285159,
+        "rerun_rougeL": 35.01949362285159,
+        "byte_identical": true,
+        "sha256": "f5017c620c821c2effc1b8b590ba27879e7bbf721beda0634c96a7beebe0d1ea"
+      },
+      {
+        "epoch": 2,
+        "rows": 500,
+        "original_rougeL": 36.73725162037754,
+        "rerun_rougeL": 36.73725162037754,
+        "byte_identical": true,
+        "sha256": "0a4c153e8e63db3cad94d0cde089b40309844b3c91a6a04ea95a96134a265a5b"
+      },
+      {
+        "epoch": 3,
+        "rows": 500,
+        "original_rougeL": 36.979969934114415,
+        "rerun_rougeL": 36.979969934114415,
+        "byte_identical": true,
+        "sha256": "742cb0f1a6abc64e6172e49b7f9bc524a133974c4cd39adae15018f7c20db5dc"
+      }
+    ]
+  },
+  "token_lengths": {
+    "train": {
+      "source": {
+        "n": 3000,
+        "limit": 1014,
+        "over_limit": 2953,
+        "percent": 98.43,
+        "minimum": 545,
+        "median": 1900.5,
+        "p95": 3672,
+        "maximum": 5540
+      },
+      "target_including_eos": {
+        "n": 3000,
+        "limit": 256,
+        "over_limit": 1099,
+        "percent": 36.63,
+        "minimum": 10,
+        "median": 204.0,
+        "p95": 490,
+        "maximum": 1148
+      }
+    },
+    "tune": {
+      "source": {
+        "n": 500,
+        "limit": 1014,
+        "over_limit": 488,
+        "percent": 97.6,
+        "minimum": 929,
+        "median": 1971.0,
+        "p95": 3702,
+        "maximum": 4284
+      },
+      "target_including_eos": {
+        "n": 500,
+        "limit": 256,
+        "over_limit": 164,
+        "percent": 32.8,
+        "minimum": 22,
+        "median": 190.0,
+        "p95": 525,
+        "maximum": 937
+      }
+    },
+    "test": {
+      "source": {
+        "n": 500,
+        "limit": 1014,
+        "over_limit": 487,
+        "percent": 97.4,
+        "minimum": 699,
+        "median": 2007.0,
+        "p95": 3746,
+        "maximum": 6212
+      },
+      "target_including_eos": {
+        "n": 500,
+        "limit": 256,
+        "over_limit": 185,
+        "percent": 37.0,
+        "minimum": 19,
+        "median": 207.5,
+        "p95": 511,
+        "maximum": 963
+      }
+    }
+  },
+  "billsum_stage_hours": {
+    "selection": {
+      "runs": 8,
+      "train": 20.200002,
+      "tune": 72.931538,
+      "combined": 93.13154
+    },
+    "confirmation": {
+      "runs": 8,
+      "train": 17.972487,
+      "tune": 52.59859,
+      "combined": 70.571077
+    },
+    "core": {
+      "runs": 16,
+      "train": 38.172489,
+      "tune": 125.530128,
+      "combined": 163.702617
+    }
+  }
+}
