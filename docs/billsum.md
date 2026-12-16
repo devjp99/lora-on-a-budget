@@ -17,6 +17,8 @@ The separate summary review covers 30 bills from seed 42, with four summaries pe
 - [Week 5 test evaluation and profiling](billsum_week5.md)
 - [Week 6 analysis](../results/billsum/week6/summary.md)
 - [Week 6 summary review](../results/billsum/review/summary.md)
+- [Week 8 reproduction, truncation and runtime](billsum_week8.md)
+- [Week 8 comparison and checksums](../results/billsum/week8/comparison.json)
 
 ## Reproduce the BillSum results
 
@@ -26,13 +28,14 @@ one Tesla T4 per run. The steps below reuse their recorded measurements.
 
 ### Set up the analysis environment
 
-Start in a fresh directory on macOS or Linux with Git and Python 3.12.
-The commit below contains the Week 6 inputs, scripts and published outputs.
+Use Bash on macOS or Linux with Git and Python 3.12. Clone into a fresh
+directory to access both Week 6 and Week 8. Record the revision used. For the original Week 6 analysis alone, the historical
+snapshot was `cb9c3900a0e6ac3344b10674cbd7c5e49431c8c8`.
 
 ```bash
 git clone https://github.com/devjp99/lora-on-a-budget.git
 cd lora-on-a-budget
-git switch --detach cb9c3900a0e6ac3344b10674cbd7c5e49431c8c8
+git rev-parse HEAD
 python3.12 -m venv .venv-analysis
 source .venv-analysis/bin/activate
 python -m pip install numpy==2.3.5 matplotlib==3.10.8
@@ -44,7 +47,10 @@ Run both blocks in the same terminal from the repository root. A temporary
 directory keeps the regenerated files separate from the published results.
 
 ```bash
+set -euo pipefail
 check_dir=$(mktemp -d)
+python scripts/verify_billsum_week8.py > "$check_dir/comparison.json"
+diff -u results/billsum/week8/comparison.json "$check_dir/comparison.json"
 PYTHONPATH=src python scripts/analyze_billsum.py --out "$check_dir/week6"
 mkdir -p "$check_dir/review"
 cp results/billsum/review/key.json results/billsum/review/ratings_jainish.csv results/billsum/review/ratings_kunj.csv "$check_dir/review/"
@@ -131,8 +137,10 @@ correspond to each successful update.
 | Training | 3,000 | 2,953 | 1,099 |
 | Tuning | 500 | 488 | 164 |
 
-Shortening may remove important information. These counts show
-how many examples exceeded the limits, not how much text was removed.
+The later [length analysis](billsum_week8.md#source-and-target-lengths)
+also covers the held-out set. Of 500 test bills, 487 exceeded the available
+source budget and 185 reference summaries exceeded the training target
+budget. ROUGE was scored against full references.
 
 ### CPU parameter audit
 
@@ -241,6 +249,9 @@ BANKING77 uses its own environment.
 
 ## Commands used for verification
 
+For a new installation, [start with the Week 8 training setup](billsum_week8.md#restore-the-training-environment).
+The examples below cover the earlier preparation and pilot checks.
+
 Run from the repository root after preparing the tested environment
 and including the QLoRA fix. Select one GPU before importing PyTorch.
 
@@ -267,8 +278,8 @@ python scripts/pilot_billsum.py --config configs/billsum/dora.yaml --steps 20 --
 python scripts/pilot_billsum.py --config configs/billsum/qlora.yaml --steps 20 --seed 42
 ```
 
-These commands are not a complete fresh-environment installation recipe.
-Use the environment records and resolve dependencies before execution.
+The [full experiment commands](billsum_week8.md#optional-full-experiment-from-new-checkpoints)
+use separate directories for new training, evaluation and profiling outputs.
 
 Do not regenerate manifests over existing ones. `--verify-existing`
 restores the locked raw release and verifies the existing manifests.
