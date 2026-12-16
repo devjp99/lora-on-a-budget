@@ -145,7 +145,8 @@ def main() -> None:
     f1_lora = np.mean([per_class_f1(gold, p) for p in p_lora], axis=0)
     pc = pd.DataFrame({"label": range(NUM_LABELS), "intent": names, "f1_full_ft": f1_full.round(2),
                        "f1_lora_r8": f1_lora.round(2), "lora_minus_full": (f1_lora - f1_full).round(2),
-                       "support": np.bincount(gold, minlength=NUM_LABELS)}).sort_values("lora_minus_full")
+                       "support": np.bincount(gold, minlength=NUM_LABELS)}).sort_values(
+                           ["lora_minus_full", "label"], kind="stable")  # same order on every machine
     pc.to_csv(out / "per_class_f1.csv", index=False)
 
     conf_rows = []
