@@ -214,6 +214,94 @@ python scripts/train_banking77.py --config configs/banking77/lora_r8.yaml --lr 3
   compares every epoch's tuning accuracy with the original run `lr_search-lora_r8-lr3e-4-s42`.
 - The test set is not used.
 
+## Training batches per epoch (incomplete final batch)
+
+Each optimizer update uses 32 examples (micro-batch 8 x gradient accumulation 4).
+The training split has 7,995 examples, which is not a multiple of 32, so the last
+update of each epoch would be incomplete. `scripts/train_banking77.py` handles this
+the same way for every method:
+
+- `steps_per_epoch = 7995 // 8 // 4 = 249` full updates per epoch (1,245 over 5 epochs).
+- The loader uses `drop_last=True`, and the loop stops after 249 x 4 = 996 micro-batches.
+- So each epoch trains on 249 x 32 = **7,968 examples and skips 27 (0.34%)**.
+  There is no smaller final update.
+- The shuffle is reseeded every epoch (`seed * 1000 + epoch`), so a different 27 are
+  skipped each time, and every method sees the same order at a given seed.
+- Replaying the shuffles with the same generator seeds shows that every training
+  example is used at least once over the 5 epochs, for seeds 42, 43 and 44.
+
+The warmup and linear schedule are computed from 1,245 total updates, so they match
+the updates that actually ran. The pilot gate (`scripts/pilot_banking77.py`) rounds up
+instead (250 updates per epoch) when it projects GPU hours. That only affects the
+pilot's time estimate, not any reported run.
+
+## Quality-cost comparison and Pareto check (proposal Section 9.3)
+
+```bash
+python scripts/banking77_quality_cost.py
+```
+
+This writes `results/analysis/quality_cost.csv` and `results/analysis/pareto.json`
+from the committed E1 summary and E4 profile. Accuracy and training cost are means
+over seeds 42-44; latency and file sizes use the seed-42 checkpoints (MiB = 2^20 bytes).
+
+| Setup | Test acc. (%) | Peak alloc (MiB) | Peak reserved (MiB) | Train (s) | Median latency (ms) | Task checkpoint (MiB) | Deployment (MiB) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Full FT | 93.01 | 2,451.3 | 2,711.3 | 264.7 | 10.78 | 475.8 | 475.8 |
+| LoRA r=8, merged | 91.56 | 930.0 | 1,142.0 | 216.2 | 11.17 | 3.7 | 476.9 |
+| LoRA r=8, unmerged | 91.56 | 930.0 | 1,142.0 | 216.2 | 17.37 | 3.7 | 476.9 |
+| Head-only | 21.41 | 637.4 | 804.0 | 78.6 | 10.84 | 2.5 | 475.7 |
+
+**Result: no setup is Pareto-dominated**, whether LoRA is served merged or unmerged.
+Each one wins on something. Full FT has the best accuracy and the lowest latency.
+Head-only is cheapest to train and store. LoRA sits between them: 1.45 points behind
+full FT for 62% less training memory, 18% less training time and a 129x smaller task
+file. So for BANKING77 the choice depends on what you care about most. That is
+different from BillSum, where LoRA dominates DoRA and QLoRA.
+
+One caution on deployment size: for one task, every setup still needs the 473.3 MiB
+base encoder, so the totals are almost the same (475.7-476.9 MiB). LoRA's storage
+advantage only shows when several tasks share one base model.
+
+## Environment and pilot checks: what they covered and what they did not
+
+**Environment.**
+
+- `requirements.txt` pins Transformers 5.22.1, PEFT 0.21.2 and the data and analysis
+  packages.
+- **PyTorch is not pinned.** We used the version preinstalled on Kaggle, which was
+  2.11.0+cu130 for every reported run. Each run records its exact torch, Transformers
+  and PEFT versions in `results/run_ledger.csv` and its run JSON.
+- **The Kaggle image ships torchao 0.10.0, which PEFT 0.21.2 rejects.** Every
+  BANKING77 notebook runs `pip uninstall -y torchao` before installing the
+  requirements. The first LoRA pilot failed with this error and is kept in
+  `results/pilots/` as a failed attempt; the rerun after removing torchao passed.
+  If you reproduce on Kaggle, remove torchao first. On a clean machine it is not
+  installed, so this does not apply.
+- The Python version came from the Kaggle image and was not pinned (`pyproject.toml`
+  only requires Python >= 3.10).
+- BANKING77 and BillSum used different environments (see README, Environments).
+  No result compares runs across them.
+
+**Pilot gate (Week 1).** `scripts/pilot_banking77.py` ran 20 optimizer updates for
+full FT, head-only and LoRA r=8 at seed 42 and the lower learning rate of each grid,
+on a Kaggle T4. All three passed every check: finite loss, gradients only on the
+intended tensors, and a checkpoint reload that reproduced a fixed evaluation batch
+exactly (maximum difference 0.0).
+
+What the pilots did **not** cover:
+
+- They are 20-update compatibility checks, not short trainings. They cannot show
+  convergence or problems that appear later in a run. Those were checked on the full
+  runs' tuning curves instead.
+- Only the three E1 configs were piloted, at one learning rate each. The higher
+  learning rates and the E3 rank-4 and rank-16 configs went straight to full runs.
+  They use the same code path, and their full runs completed normally.
+- The pilots loaded `roberta-base` from `main` before the revision was pinned to
+  `e2da8e2`. Those are the same weights (see Model revision below).
+- Pilot memory and step times are early estimates. The reported memory and time
+  numbers come from the full runs, not the pilots.
+
 ## Model revision
 
 All runs loaded `FacebookAI/roberta-base` at revision `main`. That branch points to commit

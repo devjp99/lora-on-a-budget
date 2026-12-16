@@ -1,0 +1,61 @@
+{
+ "axes": [
+  [
+   "test_accuracy_mean",
+   "max"
+  ],
+  [
+   "peak_alloc_mib",
+   "min"
+  ],
+  [
+   "peak_reserved_mib",
+   "min"
+  ],
+  [
+   "train_s_mean",
+   "min"
+  ],
+  [
+   "latency_median_ms",
+   "min"
+  ],
+  [
+   "task_checkpoint_mib",
+   "min"
+  ],
+  [
+   "deployment_mib",
+   "min"
+  ]
+ ],
+ "note": "Accuracy and training cost are means over seeds 42, 43, 44. Latency and file sizes use the seed-42 checkpoints. MiB = 2^20 bytes. Deployment includes the shared base encoder.",
+ "with_lora_merged": {
+  "full_ft": {
+   "dominated": false,
+   "dominated_by": []
+  },
+  "lora_r8_merged": {
+   "dominated": false,
+   "dominated_by": []
+  },
+  "head_only": {
+   "dominated": false,
+   "dominated_by": []
+  }
+ },
+ "with_lora_unmerged": {
+  "full_ft": {
+   "dominated": false,
+   "dominated_by": []
+  },
+  "lora_r8_unmerged": {
+   "dominated": false,
+   "dominated_by": []
+  },
+  "head_only": {
+   "dominated": false,
+   "dominated_by": []
+  }
+ }
+}

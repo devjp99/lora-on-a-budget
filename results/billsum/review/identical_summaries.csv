@@ -1,0 +1,25 @@
+example_id,letters,methods,reviewer,ratings,consistent
+test-00319,B D,dora lora,kunj,no/yes/1 | no/yes/1,yes
+test-00319,B D,dora lora,jainish,no/yes/1 | no/yes/1,yes
+test-00371,B D,dora lora,kunj,yes/yes/2 | yes/yes/2,yes
+test-00371,B D,dora lora,jainish,yes/no/2 | yes/no/2,yes
+test-01565,B C,dora lora,kunj,yes/yes/4 | yes/yes/4,yes
+test-01565,B C,dora lora,jainish,yes/no/4 | yes/no/4,yes
+test-01592,A D,dora lora,kunj,no/yes/5 | no/yes/5,yes
+test-01592,A D,dora lora,jainish,no/yes/5 | no/yes/5,yes
+test-01920,C D,dora lora,kunj,no/no/5 | no/no/5,yes
+test-01920,C D,dora lora,jainish,no/no/5 | no/no/5,yes
+test-01992,B C,dora lora,kunj,no/yes/3 | no/yes/3,yes
+test-01992,B C,dora lora,jainish,no/yes/3 | no/yes/3,yes
+test-02101,B C,dora lora,kunj,yes/yes/5 | yes/yes/5,yes
+test-02101,B C,dora lora,jainish,yes/no/5 | yes/no/5,yes
+test-02573,B C D,lora dora qlora,kunj,no/no/5 | no/no/5 | no/no/5,yes
+test-02573,B C D,lora dora qlora,jainish,no/yes/5 | no/yes/5 | no/yes/5,yes
+test-02653,A C,lora dora,kunj,no/no/4 | no/no/4,yes
+test-02653,A C,lora dora,jainish,no/no/3 | no/no/3,yes
+test-02842,B D,lora dora,kunj,yes/yes/1 | yes/yes/1,yes
+test-02842,B D,lora dora,jainish,yes/yes/1 | yes/yes/1,yes
+test-02987,A B,dora lora,kunj,no/yes/5 | no/yes/5,yes
+test-02987,A B,dora lora,jainish,no/yes/3 | no/yes/3,yes
+test-03194,A C,dora lora,kunj,yes/no/3 | no/no/2,no
+test-03194,A C,dora lora,jainish,no/yes/4 | no/yes/4,yes
