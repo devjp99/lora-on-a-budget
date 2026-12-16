@@ -1,0 +1,15 @@
+# Direct dependencies for a new BANKING77 verification environment, Linux x86_64.
+# Install the PyTorch wheel first as described in docs/reproduction.md.
+# The first three versions are in the training ledger.
+torch==2.11.0+cu130
+transformers==5.22.1
+peft==0.21.2
+# These two were pinned in the original requirements.txt.
+pandas==3.0.5
+scikit-learn==1.9.1
+# Explicit choices for the four ranges in requirements.txt, for future verification.
+# They are not a recovered historical freeze.
+PyYAML==6.0.3
+matplotlib==3.10.8
+pyarrow==23.0.1
+pytest==9.2.0

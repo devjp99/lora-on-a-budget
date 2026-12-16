@@ -1,0 +1,57 @@
+{
+  "banking77_unmerged": {
+    "full_ft": {
+      "metrics": {
+        "accuracy_pct": 93.01,
+        "allocated_mib": 2451.27,
+        "reserved_mib": 2711.33,
+        "train_s": 264.73,
+        "median_ms": 10.778,
+        "checkpoint_mib": 475.8,
+        "deployment_mib": 475.8
+      },
+      "dominated_by": []
+    },
+    "lora_r8": {
+      "metrics": {
+        "accuracy_pct": 91.56,
+        "allocated_mib": 930.0,
+        "reserved_mib": 1142.0,
+        "train_s": 216.23,
+        "median_ms": 17.371,
+        "checkpoint_mib": 3.7,
+        "deployment_mib": 476.9
+      },
+      "dominated_by": []
+    },
+    "head_only": {
+      "metrics": {
+        "accuracy_pct": 21.41,
+        "allocated_mib": 637.4,
+        "reserved_mib": 804.0,
+        "train_s": 78.63,
+        "median_ms": 10.838,
+        "checkpoint_mib": 2.5,
+        "deployment_mib": 475.7
+      },
+      "dominated_by": []
+    }
+  },
+  "hours": {
+    "BANKING77": {
+      "training": 0.740028,
+      "tuning": 0.025694,
+      "total": 0.765722
+    },
+    "BillSum": {
+      "training": 38.172489,
+      "tuning": 125.530128,
+      "total": 163.702617
+    },
+    "combined": {
+      "training": 38.912517,
+      "tuning": 125.555822,
+      "total": 164.46834
+    }
+  }
+}

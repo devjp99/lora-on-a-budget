@@ -21,15 +21,30 @@ The raw CSVs are downloaded into `data/raw/` and are not committed.
 
 ## Reproduce
 
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install torch && pip install -r requirements.txt && pip install -e .
-python scripts/make_banking77_manifest.py          # rebuilds identical manifests
-python -m pytest -q                                # offline smoke + loader tests (17)
-LORA_BUDGET_ONLINE=1 python -m pytest -q           # same tests with real roberta-base
-python scripts/param_audit_roberta.py              # checks counts vs proposal Table 1
-python scripts/pilot_banking77.py --config configs/banking77/lora_r8.yaml
-```
+Use the [CPU check](reproduction.md#verify-both-tasks) for the published tables and figures.
+For new measurements, follow the [separate T4 procedure](reproduction.md#optional-banking77-training).
+The original notebook steps below describe individual stages. Run them only in a fresh
+output directory. The trainer appends to its ledger, and the evaluator refuses to
+overwrite an existing prediction directory by default.
+
+### What one training epoch covers
+
+The [training loop](../scripts/train_banking77.py) uses eight examples per microbatch
+and accumulates four microbatches. Integer division gives 249 complete groups,
+so each epoch processes 7,968 of the 7,995 shuffled rows. The last 27 positions
+are skipped. The shuffle changes with seed and epoch and is shared by methods
+within a seed. These rows stay in the manifest. All 2,001 tuning and 3,080 test
+examples are used for evaluation.
+
+### What the pilots verified
+
+For each of the three configurations, a successful pilot logged 20 iterations,
+finite loss and zero maximum reload difference. The [pilot](../scripts/pilot_banking77.py)
+checked gradient presence and finiteness on trainable tensors and checked for
+unexpected frozen gradients on the first iteration. It did not track whether every
+trainable tensor had a nonzero gradient over the run or separately count successful
+mixed-precision updates. The issue with the first LoRA pilot was resolved before
+the successful attempt.
 
 ## Parameter counts (verified against proposal Table 1 with real weights)
 
@@ -57,10 +72,9 @@ python scripts/pilot_banking77.py --config configs/banking77/lora_r8.yaml
 Each run trains for 5 epochs, scores the tuning set (accuracy, macro-F1) after every epoch,
 and keeps the best epoch (ties go to the earlier epoch). The test set is not used.
 
-```bash
-python scripts/train_banking77.py --config configs/banking77/lora_r8.yaml --lr 1e-4 --seed 42 --phase lr_search
-python scripts/select_lr_banking77.py      # writes results/selected_lr_banking77.json
-```
+The [training recipe](reproduction.md#optional-banking77-training) runs both
+learning rates for each method before invoking the selector. Each method
+contributes one seed-42 run to the final comparison.
 
 - `results/train_ledger.csv`: one row per run (status, best epoch, tuning scores, memory, time)
 - `results/runs/<run_id>.json`: per-epoch log for each run
@@ -91,29 +105,32 @@ still going up at epoch 5.
 at 1e-3 and 3e-3 (seed 42, `--phase supplementary`), because the pre-registered grid
 (1e-4, 3e-4) left it under-trained. These runs are never used by the LR picker and are
 reported in a separate row. The pre-registered head-only pick (3e-4) stays the main E1
-result. The test set has still not been used.
+result. Selection and the extra head-only runs preceded test evaluation.
 
 ### Week 3 results (tuning set, one T4)
 
 E1, 3 seeds (seed-42 pick + seeds 43, 44), mean ± sample std:
 
-| Method | Tune accuracy | Tune macro-F1 | Peak alloc MB | Train s (5 epochs) |
+| Method | Tune accuracy | Tune macro-F1 | Peak alloc MiB | Train s (5 epochs) |
 |---|---|---|---|---|
 | Full fine-tuning | 91.89 ± 0.25 | 91.71 ± 0.22 | 2,451 | 265 |
 | LoRA r=8 | 90.34 ± 0.25 | 90.38 ± 0.25 | 930 | 216 |
 | Head-only | 22.99 ± 2.30 | 16.31 ± 2.07 | 637 | 79 |
 
 E3 (seed 42, LR 3e-4): rank 4 / 8 / 16 gave 90.01 / 90.46 / 90.66 tuning accuracy,
-with nearly the same memory (927 / 929 / 935 MB) and time (217 / 210 / 214 s).
+with nearly the same memory (927 / 929 / 935 MiB) and time (217 / 210 / 214 s).
 Supplementary head-only (seed 42): 1e-3 gave 56.17 and 3e-3 gave 71.91, still rising at epoch 5.
 
 ## Week 4: final test evaluation (run once) and analysis
 
-The analysis code below was committed **before** the test set was used. The eval script
-refuses to run on uncommitted code and refuses to overwrite earlier test predictions.
+The original analysis preceded test evaluation. The current analysis reads the
+label map directly so saved results can be checked without PyTorch. It orders
+equal confusion counts by first occurrence in seed and test order. This reproduces
+the published table under pandas 2.2.3 without changing predictions.
+The evaluation script checks tracked changes and protects earlier predictions by default.
 
 ```bash
-python scripts/eval_test_banking77.py --ckpt-roots <week2 checkpoints> <week3 checkpoints>
+python scripts/eval_test_banking77.py --ckpt-roots checkpoints
 python scripts/analyze_banking77.py
 ```
 
@@ -135,7 +152,7 @@ Test set: 3,080 examples. The evaluation and analysis code was locked at commit 
 before the test set was scored. Every reloaded checkpoint reproduced its logged tuning
 accuracy exactly. Full tables: `results/analysis/summary.md`.
 
-| Setup | Test accuracy | Test macro-F1 | Peak alloc MB | Train s | Checkpoint MB |
+| Setup | Test accuracy | Test macro-F1 | Peak alloc MiB | Train s | Checkpoint MiB |
 |---|---|---|---|---|---|
 | Full fine-tuning | 93.01 ± 0.15 | 93.00 ± 0.14 | 2,451 | 265 | 475.8 |
 | LoRA r=8 | 91.56 ± 0.18 | 91.56 ± 0.18 | 930 | 216 | 3.7 |
@@ -147,7 +164,7 @@ Mean ± sample std over seeds 42, 43, 44.
   **[−2.13, −0.79]**. The whole interval is below zero, so full fine-tuning is better.
   It crosses our pre-set −1 point limit, so under the proposal's rule it is
   **inconclusive** whether LoRA is within one point.
-- LoRA used **2.6× less peak memory**, trained **about 1.2× faster** (184 vs 150 examples/s),
+- LoRA used **62% less peak allocated memory**, trained **about 1.2× faster** (184 vs 150 examples/s),
   and saved a **129× smaller** checkpoint.
 - E3 (seed 42): rank 4 / 8 / 16 gave **91.59 / 91.59 / 92.08** test accuracy, with nearly
   the same memory and time. One seed per rank.
@@ -156,12 +173,31 @@ Mean ± sample std over seeds 42, 43, 44.
 - LoRA and full fine-tuning give the same prediction on 94.3% of test examples. Most errors
   for both are between near-duplicate intents, such as `card_arrival` vs `card_delivery_estimate`.
 
+## E1 quality and cost
+
+[The seven-axis comparison](../results/repro/quality_cost.json) maximizes mean test
+accuracy and minimizes mean peak allocated and reserved memory, mean training time,
+median inference latency, checkpoint size and one-task deployment size. Inference
+and storage use seed 42 and the unmerged adapter. None of the three setups is
+at least as good as another on every axis with a strict improvement on one.
+
+Full fine-tuning led on mean accuracy (93.01%). Head only used the least training
+memory (637 MiB) and time (78.6 seconds) but averaged 21.41% accuracy. LoRA
+averaged 91.56% with 930 MiB allocated and 216.2 seconds per run. Its small
+checkpoint is useful when several adapters share one encoder. For deployment
+of just one task, the base weights still count.
+
+The original classifier logs use the suffix `_mb` for bytes divided by 1,048,576.
+These values are MiB, including the legacy figure axis labeled MB. Peak allocation
+and reservation describe the PyTorch allocator. The saved runs do not supply a
+full process/device memory history or complete phase-by-phase timings.
+
 ## E4: inference profiling (proposal Sections 4.4 and 9.2)
 
 Reuses the E1 seed-42 checkpoints. No training, and the test set is not used.
 
 ```bash
-python scripts/profile_banking77.py --ckpt-roots <week2 checkpoints>
+python scripts/profile_banking77.py --ckpt-roots checkpoints
 ```
 
 - `scripts/profile_banking77.py`: for full FT, LoRA r=8 and head-only, it reloads the best
@@ -184,35 +220,30 @@ python scripts/profile_banking77.py --ckpt-roots <week2 checkpoints>
 
 ### E4 results (one T4, commit e83ceca)
 
-| Setup | Median ms | p95 ms | Peak inference alloc MB | Task weights MB | Deploy one task MB |
+| Setup | Median ms | p95 ms | Peak inference alloc MiB | Task weights MiB | Deploy one task MiB |
 |---|---|---|---|---|---|
 | Full fine-tuning | 10.78 | 11.69 | 493 | 475.8 | 475.8 |
 | LoRA r=8, unmerged | 17.37 | 19.17 | 497 | 3.6 | 476.9 |
 | LoRA r=8, merged | 11.17 | 12.03 | 494 | 3.6 | 476.9 |
 | Head-only | 10.84 | 11.57 | 494 | 2.5 | 475.7 |
 
-- Merged LoRA runs as fast as full fine-tuning (within 0.4 ms); they are the same network.
+- Merged LoRA took 11.17 ms at the median, 0.39 ms longer than full fine-tuning.
   Kept unmerged, LoRA is about 1.6x slower per call.
 - Merge check passed: max |logit diff| 1.0e-5 on 256 tuning examples (fp32), 100% of
   predictions match, and tuning accuracy stays 90.455.
-- The frozen base encoder is 473.3 MB. One task costs about the same to deploy with any method;
-  N tasks cost about N x 475.8 MB with full fine-tuning vs 473.3 + N x 3.6 MB with LoRA.
+- The frozen base encoder is 473.3 MiB. One task costs about the same to deploy with any method;
+  N tasks cost about N x 475.8 MiB with full fine-tuning vs 473.3 + N x 3.6 MiB with LoRA.
 - Inference memory is about the same for every setup, so LoRA's memory saving is a training saving.
 
 ## Week 8: reproduction check
 
-To check that the repository works from scratch, we rerun one representative setup from a fresh clone:
-LoRA r=8, learning rate 3e-4, seed 42, with phase `repro` so the original run is not overwritten.
-
-```bash
-python scripts/make_banking77_manifest.py          # rebuilds identical manifests
-python scripts/train_banking77.py --config configs/banking77/lora_r8.yaml --lr 3e-4 --seed 42 --phase repro
-```
-
-- Notebook: `notebooks/week8_banking77_repro.ipynb` (one T4).
-- Output: `results/runs/repro-lora_r8-lr3e-4-s42.json` and `results/repro/banking77_repro_check.json`, which
-  compares every epoch's tuning accuracy with the original run `lr_search-lora_r8-lr3e-4-s42`.
-- The test set is not used.
+The original [notebook](../notebooks/week8_banking77_repro.ipynb) checks out
+`kunj/week6-env-review`. To verify the published results on the current revision,
+use the [CPU procedure](reproduction.md#verify-both-tasks). The
+[comparison](../results/repro/banking77_repro_check.json) records matching tuning
+accuracy at all five epochs (80.760, 87.106, 89.205, 89.955 and 90.455%).
+Both runs used LoRA rank 8, alpha 16, seed 42 and learning rate 0.0003.
+The test set was not used for this reproduction.
 
 ## Training batches per epoch (incomplete final batch)
 
@@ -304,7 +335,8 @@ What the pilots did **not** cover:
 
 ## Model revision
 
-All runs loaded `FacebookAI/roberta-base` at revision `main`. That branch points to commit
-`e2da8e2f811d1448a5b465c236feacd80ffbac7b`, last changed on 2024-02-19, which is before any
-of our runs (November 2026). So every run used that exact version. The configs now pin this
-hash. Checked with `huggingface_hub.model_info` on November 9, 2026.
+The original training reports record `FacebookAI/roberta-base` at `main`.
+The project recorded the branch resolution on November 9, 2026 as
+`e2da8e2f811d1448a5b465c236feacd80ffbac7b`. The current configs and the
+December rerun explicitly pin that revision. The historical reports do not
+record a resolved hash separately for each original run.

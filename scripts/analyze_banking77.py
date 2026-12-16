@@ -24,6 +24,7 @@ Run from the repo root:
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 
@@ -31,7 +32,6 @@ import numpy as np
 import pandas as pd
 
 from lora_budget.analysis.stats import decide, hierarchical_bootstrap
-from lora_budget.data.banking77 import label_names
 
 NUM_LABELS = 77
 COST_COLS = ["trainable_params", "peak_alloc_mb", "peak_reserved_mb", "train_s",
@@ -70,7 +70,11 @@ def main() -> None:
     assert (tm["status"] == "completed").all(), "some test evaluations failed; fix those first"
     ledger = pd.read_csv(args.ledger).drop_duplicates("run_id", keep="last").set_index("run_id")
     tm = tm.join(ledger[COST_COLS], on="run_id")
-    names = label_names(args.manifest_dir)
+    # Read only the label map so saved predictions can be analyzed without torch.
+    labels = json.loads((Path(args.manifest_dir) / "label_map.json").read_text())
+    if sorted(labels.values()) != list(range(NUM_LABELS)):
+        raise ValueError("Expected label indices 0 through 76")
+    names = sorted(labels, key=labels.get)
     md = ["# BANKING77 final results (test set, 3,080 examples)", ""]
     if tm["notes"].fillna("").str.contains("TEST RUN").any():
         md += ["**TEST RUN - these numbers are not evidence.**", ""]
@@ -147,8 +151,8 @@ def main() -> None:
     conf_rows = []
     for setup, P in (("full_ft", p_full), ("lora_r8", p_lora)):
         wrong = [(g, p) for row in P for g, p in zip(gold, row) if g != p]
-        counts = pd.Series(wrong).value_counts()
-        for (g, p), c in counts.head(15).items():
+        # Counter breaks ties in first-seen order (seed, then manifest order).
+        for (g, p), c in Counter(wrong).most_common(15):
             conf_rows.append({"setup": setup, "true_intent": names[g], "predicted_intent": names[p],
                               "count_over_3_seeds": int(c)})
     conf = pd.DataFrame(conf_rows)
