@@ -300,8 +300,9 @@ advantage only shows when several tasks share one base model.
 
 - `requirements.txt` pins Transformers 5.22.1, PEFT 0.21.2 and the data and analysis
   packages.
-- **PyTorch is not pinned.** We used the version preinstalled on Kaggle, which was
-  2.11.0+cu130 for every reported run. Each run records its exact torch, Transformers
+- **The original `requirements.txt` does not pin PyTorch.** We used the version
+  preinstalled on Kaggle, which was 2.11.0+cu130 for every reported run;
+  `requirements-banking77-t4.txt` now pins it for new runs. Each run records its exact torch, Transformers
   and PEFT versions in `results/run_ledger.csv` and its run JSON.
 - **The Kaggle image ships torchao 0.10.0, which PEFT 0.21.2 rejects.** Every
   BANKING77 notebook runs `pip uninstall -y torchao` before installing the
