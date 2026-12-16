@@ -3,6 +3,16 @@
 Controlled comparison of full fine-tuning, LoRA, DoRA, and QLoRA
 on a single 16 GB GPU.
 
+## Check both tasks on CPU
+
+[Rebuild the saved analyses](docs/reproduction.md) with Python 3.12, without a GPU,
+training checkpoints or raw data. The verification covers the learning-rate selections,
+the two reproduction runs, the bootstrap intervals and the review scores.
+
+- [All 30 core jobs with per-run quality and training costs](results/repro/core_runs.csv)
+- [BANKING77 quality–cost comparison and combined runtime](results/repro/quality_cost.json)
+- [BANKING77 quality–cost figure](results/analysis/fig_quality_cost.png) · [BillSum quality–cost figure](results/billsum/week6/fig_quality_cost.png)
+
 ## Task guides
 
 - [BANKING77 / RoBERTa — Kunj](docs/banking77.md)
@@ -14,9 +24,9 @@ on a single 16 GB GPU.
 
 Test accuracy over 3 seeds on one T4: full fine-tuning 93.01, LoRA r=8 91.56,
 head-only 21.41. LoRA is 1.45 points behind (95% interval [−2.13, −0.79]) while
-using 2.6× less peak memory and a 129× smaller checkpoint, but it trains only
-about 1.2× faster. At inference, merged LoRA is as fast as full fine-tuning
-(11.2 vs 10.8 ms per 128-token call on a T4); unmerged it is about 1.6× slower. Details: [docs/banking77.md](docs/banking77.md).
+using 62% less peak allocated memory and a 129× smaller checkpoint, but it trains only
+about 1.2× faster. At inference, median latency was 11.2 ms for merged LoRA and 10.8 ms for full fine-tuning
+per 128-token call on a T4. Unmerged LoRA took 17.4 ms. Details: [docs/banking77.md](docs/banking77.md).
 
 ## BillSum results
 
