@@ -1,6 +1,7 @@
-% Joint CMPE 252 report. This file is self-contained. Compile twice with XeLaTeX.
+% !TeX program = xelatex
+% Compile twice with XeLaTeX for cross-references.
 \documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.86in,top=0.87in,bottom=0.85in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage[letterpaper,margin=1in,headheight=14pt,headsep=17pt]{geometry}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
@@ -8,143 +9,472 @@
 \else
   \usepackage{fontspec}
   \setmainfont{Latin Modern Roman}
-  \setsansfont{Latin Modern Sans}
+  \setmonofont{Latin Modern Mono}[Scale=0.95]
 \fi
-\usepackage{booktabs,tabularx,xcolor,fancyhdr,tikz}
-\definecolor{ink}{HTML}{17324A}
-\definecolor{accent}{HTML}{086765}
-\definecolor{limit}{HTML}{A34322}
-\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
-  pdftitle={LoRA on a Budget},pdfauthor={Kunj Sevak and Jainish Patel}]{hyperref}
+\usepackage{amsmath,amssymb,booktabs,graphicx,fancyhdr,caption,placeins}
+\graphicspath{{figures/}{report/figures/}}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{linkink}{HTML}{183D63}
+\usepackage[colorlinks=true,linkcolor=linkink,urlcolor=linkink,citecolor=linkink,
+    pdfauthor={Kunj Sevak and Jainish Patel},
+    pdftitle={LoRA on a Budget},
+    pdfsubject={CMPE 252 Final Project Report, San Jose State University},
+    pdfkeywords={parameter-efficient fine-tuning, LoRA, BANKING77, BillSum, T4},
+    bookmarksnumbered=true]{hyperref}
+\urlstyle{same}
+\newcommand{\repo}{https://github.com/devjp99/lora-on-a-budget}
+\newcommand{\snapshot}{9c7e51189b99ee6e4ad400582ae2fa826898ecc6}
+\newcommand{\revlink}{\href{\repo/commit/\snapshot}{\texttt{9c7e511}}}
+\newcommand{\gh}[1]{\href{https://github.com/#1}{\texttt{#1}}}
+\newcommand{\artifact}[2]{\href{\repo/blob/\snapshot/#1}{#2}}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\sffamily\small\bfseries\color{ink}CMPE 252 \quad / \quad Final project}
-\fancyhead[R]{\sffamily\small\color{ink}Single-GPU fine-tuning}
-\fancyfoot[L]{\sffamily\small\color{ink}Kunj Sevak and Jainish Patel}
-\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.14}
-\newcommand{\pageheading}[1]{{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #1\par}\vspace{2pt}}
-\newcommand{\topic}[1]{\par\addvspace{6pt}{\sffamily\bfseries\large\color{accent}#1\par}\nopagebreak}
-\newcommand{\tabletitle}[1]{\par\addvspace{5pt}\refstepcounter{table}{\sffamily\small\bfseries\color{ink}Table \thetable.\enspace #1\par}\nopagebreak}
-\newcommand{\note}[1]{{\small\itshape #1\par}}
-\newcommand{\repo}{https://github.com/devjp99/lora-on-a-budget}
-\newcommand{\evidence}[2]{\href{\repo/blob/6df595e91a1637c49d78d780deb0ff9b874da071/#1}{#2}}
+\fancyhead[L]{\small CMPE 252 \textbar{} Final Project Report}
+\fancyhead[R]{\small Sevak and Patel}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{5.2pt}
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\captionsetup[table]{position=top}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.86}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.7}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{1.4em}
+\widowpenalty=8000
+\clubpenalty=8000
 \raggedbottom
+
 \begin{document}
-{\sffamily\bfseries\color{ink}\fontsize{29}{32}\selectfont LoRA on a Budget\par}
-{\sffamily\large\color{accent}Adapting a classifier and a summarizer on one 16 GB GPU\par}
-{\sffamily Kunj Sevak \quad and \quad Jainish Patel\par}
-
-\topic{Abstract}
-We compared low-rank adaptation (LoRA) with full fine-tuning on a single NVIDIA Tesla T4 per run. LoRA reduced peak allocated training memory by 62\% on BANKING77 and 68\% on BillSum. The cost in quality depended on the task. RoBERTa lost 1.45 accuracy points on intent classification, while Qwen lost 0.58 ROUGE-L points on legislative summarization. Both 95\% intervals crossed our one-point tolerance. LoRA shortened training for RoBERTa but lengthened it for Qwen. Merging the adapters brought inference latency close to full fine-tuning on both probes.
-
-\topic{How much quality did we give up?}
-We chose a one-point margin before evaluation. For each task we subtracted the full fine-tuning score from the LoRA score. A lower confidence bound above $-1$ would support a loss smaller than one point. An upper bound below $-1$ would indicate a larger loss. An interval spanning the cutoff leaves the question open.
-
+\thispagestyle{empty}
+\vspace*{18pt}
 \begin{center}
-\begin{tikzpicture}[x=3.05cm,y=0.86cm,font=\sffamily\small]
-\draw[ink!35] (-2.5,0) -- (0.5,0);
-\foreach \x in {-2.5,-2,-1.5,-1,-0.5,0,0.5}{
-  \draw[ink!30] (\x,0) -- (\x,-0.09);
-  \node[below,font=\sffamily\footnotesize] at (\x,-0.04) {$\x$};
-}
-\draw[limit,dashed,line width=.9pt] (-1,0) -- (-1,2.33);
-\draw[ink!45,line width=.7pt] (0,0) -- (0,2.33);
-\node[above,text=limit,font=\sffamily\footnotesize] at (-1,2.34) {One-point limit};
-\node[above,text=ink,font=\sffamily\footnotesize] at (0,2.34) {Equal scores};
-\foreach \y/\leftci/\rightci/\mean/\labeltext in {1.75/-2.132/-0.790/-1.45/BANKING77,0.64/-1.57771/0.36279/-0.57747/BillSum}{
-  \node[anchor=east,text=ink,font=\sffamily\bfseries\small] at (-2.55,\y) {\labeltext};
-  \draw[accent,line width=1.6pt] (\leftci,\y) -- (\rightci,\y);
-  \draw[accent,line width=1pt] (\leftci,\y-0.12) -- (\leftci,\y+0.12);
-  \draw[accent,line width=1pt] (\rightci,\y-0.12) -- (\rightci,\y+0.12);
-  \fill[accent] (\mean,\y) circle (2.7pt);
-}
-\node[anchor=west,text=ink] at (.58,1.75) {$-1.45$};
-\node[anchor=west,text=ink] at (.58,.64) {$-0.58$};
-\end{tikzpicture}\par
+{\LARGE\bfseries LoRA on a Budget\par}
+\smallskip
+{\large A Controlled Study of Fine-Tuning on a Single 16 GB GPU\par}
+\medskip
+CMPE 252 -- Final Project Report\par
+\vspace{12pt}
+{\large Kunj Sevak\qquad\qquad Jainish Patel\par}
+\smallskip
+{\small Charles W. Davidson College of Engineering, San Jos\'e State University\par}
+\medskip
+December 16, 2026
 \end{center}
-\note{Figure 1. LoRA minus full fine-tuning, in accuracy points for BANKING77 and ROUGE-L points for BillSum. Dots show paired means and bars show 95\% bootstrap intervals.}
 
-The BANKING77 interval $[-2.13,-0.79]$ lies entirely below zero, so the evidence favors full fine-tuning. It still includes losses smaller than one point. The BillSum interval $[-1.58,+0.36]$ includes both a small gain and a loss exceeding one point. Neither task establishes that LoRA meets the margin.
+\begin{abstract}
+Low-rank adaptation (LoRA) reduces the number of weights updated during fine-tuning. How much does that save a team working with a single 16 GB GPU, and what does it cost in prediction quality? We compared seven configurations on an NVIDIA Tesla T4 using fixed data splits, two learning rates per configuration and three training seeds. On BANKING77, RoBERTa-base achieved 93.01\% accuracy with full fine-tuning and 91.56\% with rank-8 LoRA. On U.S. BillSum, Qwen2.5-0.5B achieved 37.69 and 37.11 ROUGE-L, respectively. Both paired 95\% intervals crossed our one-point tolerance for quality loss. LoRA reduced peak allocated training memory by 62\% for classification and 68\% for summarization. It shortened classifier training by 18.3\% but lengthened summarizer training by 17.3\%. Merging the adapters brought median inference latency within 4\% of full fine-tuning on both probes. Neither DoRA nor four-bit QLoRA improved the measured quality--cost trade-off on this decoder. In a blinded review of 30 bills, both reviewers flagged unsupported claims in over half of each method's summaries. The clearest benefits of LoRA were lower training memory and smaller task-specific files, especially when several tasks share a base model.
+\end{abstract}
 
-\topic{Experimental design}
-LoRA freezes the original weight matrix and learns a low-rank update [1]. We compared methods within each task, with fixed splits and the same evaluation examples. We chose learning rates on the tuning set at seed 42, retained that run and repeated each selected setup at seeds 43 and 44. The tables report means and sample standard deviations across the three seeds.
+\section{Introduction}
+Our fully fine-tuned banking classifier occupied 475.8 MiB on disk. Its low-rank alternative needed just 3.7 MiB for the learned changes. Yet deploying that adapter on a machine without the original encoder required 476.9 MiB in total. The size of the saving depends on whether the team already has a copy of the base model it can share.
 
-We drew 10,000 bootstrap samples with random seed 2026. In each sample, both methods used the same resampled training seeds and the same resampled test examples. The 2.5th and 97.5th percentiles of their differences give the interval. With only three seeds, estimates of training variability remain imprecise.
+Training raises a similar question. The GPU holds gradients, optimizer state and intermediate activations alongside the weights. Low-rank adaptation (LoRA)~\cite{s1} freezes most weights, reducing some of these costs. The forward pass still runs the underlying network, and gradients must travel through frozen layers to reach earlier adapters. A reduction in trainable parameters alone tells us little about elapsed time.
 
-\newpage
-\pageheading{BANKING77 intent classification}
-We fine-tuned RoBERTa-base [2] to assign banking queries to 77 intents [3]. We split the released training data by class using seed 2026 and removed seven training examples whose normalized text also appeared in the official test set. This left 7,995 training, 2,001 tuning and 3,080 test examples. We capped inputs at 128 tokens.
+We studied two workloads with different demands on the same class of GPU. A banking classifier maps a short request to one of 77 intents. A legislative summarizer reads a long excerpt and generates a response one token at a time. Even a small overhead on each forward pass can accumulate during generation. Both full models fit on the T4, so we could measure the price of choosing an adapter against a working full fine-tuning baseline on each task.
 
-\topic{Full fine-tuning, LoRA and a frozen encoder}
-Each run trained for five epochs with an effective batch of 32. We selected checkpoints by tuning accuracy. The selected learning rates were $3\times10^{-5}$ for full fine-tuning and $3\times10^{-4}$ for both alternatives. LoRA adapted the query and value projections at rank 8 with $\alpha=16$ and dropout 0.05. Both LoRA and head-only training updated the classification head.
+Our study pairs quality measurements with the resources a team would actually budget for training, saving and serving a model. The public project repository~\cite{s10} includes the code, split manifests and per-example results used throughout this report. Section~\ref{sec:repro} gives the exact revision and verification commands.
 
-\tabletitle{Test accuracy by seed and mean classification scores, in percent}
-{\small\sffamily
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\section{Problem statement and research questions}
+Our goal was to choose an adaptation method for a team with one 16 GB GPU per run, fixed training data and enough time to compare only two learning rates per method. We evaluated how much task quality each method preserved, which stages consumed the most time and memory, and what it would cost in disk space and latency to deploy the result.
+
+We chose a practical tolerance of one point on each task's primary metric. One percentage point of accuracy on 3,080 queries corresponds to approximately 31 classification decisions. One point of ROUGE-L measures a change in text overlap and has no direct conversion to a number of correct summaries. We ask four questions.
+
+\textbf{RQ1. Quality.} Can rank-8 LoRA keep the loss below one accuracy point for intent classification and one ROUGE-L point for bounded-input summarization?
+
+\textbf{RQ2. Resources.} How do the methods differ in training memory, time, throughput, task-specific storage, complete deployment size and prediction latency? How much does merging the adapter change inference?
+
+\textbf{RQ3. Decoder alternatives.} Does learning separate weight magnitudes with DoRA or quantizing the frozen model with QLoRA improve the trade-off on a half-billion-parameter decoder?
+
+\textbf{RQ4. Rank.} With the learning rate and update scale fixed, how much does changing rank affect the classifier at seed 42?
+
+We compare methods within each task. The encoder and decoder use different architectures, input lengths, generation rules and environments. Their results illustrate two deployment decisions. They cannot isolate a causal effect of model architecture.
+
+\section{Related work}
+\subsection{Which parameters should a model update?}
+RoBERTa~\cite{s2} provides a pretrained text encoder. For intent classification, a new head turns the representation of a query into scores over the possible intents. Training only that head tests how readily the existing representation separates the classes. Full fine-tuning lets every layer change. The difference between the two provides a baseline for judging an intermediate strategy.
+
+BitFit~\cite{bit} takes a different approach by updating bias terms within a pretrained model. It illustrates why the location of the learned parameters matters. A classifier head can only recombine the features it receives. Updating weights inside the encoder can change the features themselves.
+
+Hu et al.~\cite{s1} proposed learning low-rank updates to selected matrices. They reported competitive task quality with fewer trainable parameters and showed how to combine the update with the pretrained weights before deployment. Their results motivate two separate measurements here. We test the training cost of a small update and the inference cost of applying that update either separately or after merging.
+
+Rank also affects the scale of the update. Kalajdzievski~\cite{rslora} studies a scaling rule that uses the square root of rank. Our rank experiment keeps the conventional multiplier $\alpha/r$ fixed. This lets us vary the number of learned directions without simultaneously testing a different scaling rule. Neither BitFit nor rank-stabilized LoRA is an experimental condition here.
+
+\subsection{Weight decomposition and quantization}
+Liu et al.~\cite{s6} separated weight magnitude from direction in DoRA. This allows the length of a weight vector to change separately from a low-rank update to its direction. We test whether the added parameters and computation buy better generated summaries when the target modules and data stay the same.
+
+Dettmers et al.~\cite{s7} showed how to adapt much larger language models by keeping a quantized base and training adapters. A smaller model presents a different balance. Even substantial compression of its weights may have little effect on peak allocation when other tensors occupy much of the available space. Our design measures the peak directly and treats the contribution of individual tensor types as an open question.
+
+\subsection{What the benchmarks measure}
+Casanueva et al.~\cite{s3} described fine-grained banking intents. Similar requests can require different actions, such as estimating delivery time versus reporting a late card. Alongside overall accuracy we therefore examine the labels each method confuses.
+
+BillSum~\cite{s5} pairs legislation with human-written summaries. We use the base Qwen2.5 decoder~\cite{s4} to generate text from the beginning of each bill. ROUGE~\cite{s8} rewards overlap with the reference, including words and sequences present in both texts. A model can repeat the right words while adding an unsupported date. We use a blinded review to inspect that failure directly.
+
+Biderman et al.~\cite{s9} distinguish learning a new task from forgetting existing capabilities. Our evaluation measures only the first of these. Pairing the predictions on each task lets us examine which individual decisions changed, but we cannot infer whether one training method better preserved general language ability.
+
+\section{Solution and model design}
+We used separate training programs for classification and summarization. Both read fixed split manifests, store a configuration and seed with each run, select checkpoints on tuning data and save predictions by example ID. Matching those IDs lets us compare two methods on the same items after the GPU session ends.
+
+\subsection{Low-rank adaptation}
+For a frozen weight matrix $W_0\in\mathbb{R}^{d_{\rm out}\times d_{\rm in}}$, LoRA trains two factors $A$ and $B$. The first maps an input into $r$ coordinates. The second maps it back to the output dimension. With dropout disabled at inference, the transformation is
+\begin{equation}
+ h = W_0x + \frac{\alpha}{r}B(Ax),\qquad
+ A\in\mathbb{R}^{r\times d_{\rm in}},\quad B\in\mathbb{R}^{d_{\rm out}\times r}.
+\end{equation}
+The factors require $r(d_{\rm in}+d_{\rm out})$ weights. For a $768\times768$ projection at rank 8, this is 12,288 learned values alongside 589,824 frozen values. Where the base is floating point, we can form $W_{\rm merged}=W_0+(\alpha/r)BA$ once and use the original layer shape~\cite{s1}.
+
+\subsection{Trainable parameters}
+\textbf{RoBERTa.} Full fine-tuning updates all 124,704,845 parameters. The head-only baseline trains the 649,805 classification parameters and freezes the encoder. Our main LoRA configuration adds rank-8 factors to the query and value projections in all 12 blocks. The two projections per block add $24\times12{,}288=294{,}912$ weights. Including the head gives 944,717 trainable parameters.
+
+\textbf{Qwen.} Full fine-tuning updates all 494,032,768 parameters. Each adapter targets the query, key, value and output projections in attention, plus the gate, up and down projections in the feed-forward network. Across 24 blocks this gives 168 target matrices. The embeddings and output head stay frozen in adapter runs.
+
+\textbf{Variants.} Decoder LoRA trains 4,399,104 parameters. DoRA adds 304,128 magnitude parameters for a total of 4,703,232. QLoRA keeps the same rank-8 adapters as LoRA in FP32. It uses four-bit NF4 with double quantization for frozen base weights and FP16 for computation in quantized layers. All three use $\alpha=16$ and dropout 0.05.
+
+\subsection{Implementation and code reuse}
+The project code~\cite{s10} handles splits, training, evaluation and analysis. It uses PyTorch, Transformers, PEFT and bitsandbytes~\cite{s13,s14,s15,s16} for tensor operations, pretrained models, adapter layers and quantized loading.
+The model builders attach adapters to the chosen projections and check their trainable parameter counts against the totals above. The \artifact{docs/banking77-third-party-notices.md}{classification notices} and \artifact{docs/billsum-third-party-notices.md}{summarization notices} document the upstream licenses. We built the training and evaluation loops around these interfaces without copying an external training script.
+
+\section{List of experiments and selection protocol}
+We grouped the work into four experiments. The first two estimate performance across training seeds. The third varies one adapter setting. The fourth profiles saved models. Each main setup had the same number of learning-rate trials within its task.
+Table~\ref{tab:jobs} counts a training job once even when it also supplies a selected checkpoint.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Training jobs and selected test evaluations. E3 reuses the rank-8 checkpoint from E1. E4 profiles four classifier and five decoder configurations.}\label{tab:jobs}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+ID & Comparison & Search & Confirm & New ranks & Tests\\
+\midrule
+E1 & BANKING77, three methods & 6 & 6 & 0 & 9\\
+E2 & BillSum, four methods & 8 & 8 & 0 & 12\\
+E3 & BANKING77, ranks 4, 8 and 16 & 0 & 0 & 2 & 2 new\\
+E4 & Training and inference costs & 0 & 0 & 0 & Reuse\\
+\midrule
+& Total & 14 & 14 & 2 & 23\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Learning-rate search and confirmation}
+At seed 42 we tried two rates per setup. We retained the epoch with the highest tuning accuracy for E1 or tuning ROUGE-L for E2. Ties favored the earlier epoch and then the smaller rate. The seven winning runs became the first seed of the main comparisons. We used the chosen rate for seeds 43 and 44 and selected each run's checkpoint by its own tuning score.
+
+The sensitivity to the search range varied considerably (Table~\ref{tab:lr}). At the lower rate the classifier adapter lagged its selected result by 6.50 points, whereas changing the rate for the decoder adapter moved tuning ROUGE-L by just 0.27 points.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Best tuning scores by learning rate at seed 42. The classifier uses accuracy in percent and the summarizer uses ROUGE-L on a 0--100 scale.}\label{tab:lr}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Task & Method & Lower rate & Score & Higher rate & Score\\
+\midrule
+BANKING77 & Full tuning & $10^{-5}$ & 85.457 & $3\times10^{-5}$ & 91.854\\
+& LoRA & $10^{-4}$ & 83.958 & $3\times10^{-4}$ & 90.455\\
+& Head only & $10^{-4}$ & 6.797 & $3\times10^{-4}$ & 22.139\\
+\midrule
+BillSum & Full tuning & $10^{-5}$ & 36.641 & $3\times10^{-5}$ & 36.980\\
+& LoRA & $10^{-4}$ & 35.605 & $3\times10^{-4}$ & 35.873\\
+& DoRA & $10^{-4}$ & 35.866 & $3\times10^{-4}$ & 35.960\\
+& QLoRA & $10^{-4}$ & 35.253 & $3\times10^{-4}$ & 36.018\\
+\bottomrule\end{tabular}
+\end{table}
+
+Every setup chose the higher rate. This pattern is a reason to test a wider grid in a future experiment. The current grid identifies the better of two candidates, without locating an optimum.
+
+\subsection{What entered the test comparison}
+The seven search winners, fourteen confirmation runs and two extra ranks yielded 23 selected checkpoints. We evaluated each once on the fixed test split and saved its predictions. The other seven search runs had no test evaluation. This accounts for 30 core training jobs. Two supplementary head-only trials bring the total to 32, excluding pilots, retries and reproduction runs. The extractive baseline required no training.
+
+\section{Experimental setup and datasets}
+\subsection{Hardware and optimization}
+The proposal anticipated using Colab. We ran BANKING77 on Kaggle and BillSum on Vast.ai, with one 16 GB NVIDIA Tesla T4 per run. BillSum confirmation used two hosts. We compare durations within each task and treat decoder times as approximate.
+Table~\ref{tab:settings} gives the model and software revisions, batch sizes and training schedules.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Configuration of the two training programs. Batch size per forward pass multiplied by gradient accumulation gives the nominal batch per update.}\label{tab:settings}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Setting & BANKING77 & BillSum\\
+\midrule
+Base checkpoint & RoBERTa-base & Qwen2.5-0.5B\\
+Model revision & \texttt{e2da8e2} (resolved later) & \texttt{060db64}\\
+Transformers & 5.22.1 & 5.20.2\\
+PyTorch and PEFT & 2.11.0+cu130 and 0.21.2 & 2.11.0+cu130 and 0.21.2\\
+Input limit & 128 tokens & 1,024 prompt tokens\\
+Prediction & One of 77 classes & Up to 256 new tokens\\
+Batch $\times$ accumulation & $8\times4$ & $1\times16$\\
+Training schedule & 5 epochs, 1,245 groups & 3 epochs, 564 groups\\
+Main training seeds & 42, 43, 44 & 42, 43, 44\\
+\bottomrule\end{tabular}
+\end{table}
+
+We used AdamW, a linear schedule with 6\% warmup, FP16 mixed precision, a gradient norm limit of 1.0 and 0.01 weight decay excluding biases and normalization weights. We selected learning rates and checkpoints using tuning scores before evaluating the selected models on the test sets.
+
+\textbf{Classifier.} Each epoch contained 249 complete groups of 32 queries. The loader used 7,968 examples and skipped the last 27 positions of that epoch's shuffle. The order changed with seed and epoch and was shared by methods at a given seed. The scheduler used the resulting 1,245 groups.
+
+\textbf{Summarizer.} Each epoch covered all 3,000 bills in 187 groups of 16 and one final group of eight. Within each group we weighted loss by supervised target tokens. The trainer used gradient checkpointing and disabled the training cache. It kept trainable weights in FP32 and loaded the frozen LoRA and DoRA bases in FP16. BillSum used Python 3.13.16, bitsandbytes 0.50.2 and rouge-score 0.1.2.
+
+An initial classifier run exposed a conflict between torchao and PEFT. Removing the conflicting package allowed the short test to finish. On the decoder, four-bit loading changed a frozen bias's storage type on the first forward pass. The builder now casts that bias before the integrity check. The seven main setups passed their short compatibility checks.
+
+\subsection{Open datasets and split construction}
+Both datasets are publicly available under open terms. The project publishes manifests with row identifiers and checksums, allowing readers to reconstruct the subsets from the original releases~\cite{s11,s12}. We used seed 2026 for data selection, separately from the training seeds.
+Table~\ref{tab:splits} shows the number of examples available to each stage of the experiment.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Original training pools and final split sizes. Only the U.S. portion of BillSum was sampled. The two test sets come from the respective official test splits.}\label{tab:splits}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Dataset & Data license & Raw train & Train & Tune & Test\\
+\midrule
+BANKING77 & \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} & 10,003 & 7,995 & 2,001 & 3,080\\
+BillSum, U.S. & \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0} & 18,949 & 3,000 & 500 & 500\\
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{BANKING77.} PolyAI's dataset~\cite{s3,s11} pairs short customer requests with banking intents. We reserved a stratified tuning split from the released training set. Seven of the remaining 8,002 rows matched normalized text in the official test split. We removed them from training and retained all 40 test queries for each of the 77 classes. The model received tokenized queries capped at 128 tokens.
+
+\paragraph{BillSum.} We used the U.S. portion of FiscalNote's release~\cite{s5,s12} at revision \texttt{3d85104}. We shuffled the training pool, reserved 500 bills for tuning and took 3,000 for training. We selected 500 of the 3,269 official U.S. test bills and excluded California legislation. The split checks found no shared IDs or normalized text hashes across the selected splits. One text fingerprint repeated within training.
+
+\subsection{Prompt construction and truncation}
+The instruction and summary cue used ten of the 1,024 prompt tokens. We kept up to 1,014 tokens from the beginning of each bill. During training, the model learned to predict only the summary and its end token. The target budget was 256 tokens including that end token. At evaluation time the model saw only the prompt and generated greedily with one beam.
+Table~\ref{tab:lengths} counts sequences that exceeded each limit before truncation.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Examples above the input or target budget. Reference lengths include an end token. We retained the full test references for scoring, including all 185 above the target budget.}\label{tab:lengths}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Sequence & Train (3,000) & Tune (500) & Test (500)\\
+\midrule
+Bill over 1,014 tokens & 2,953 (98.43\%) & 488 (97.6\%) & 487 (97.4\%)\\
+Reference over 256 tokens & 1,099 (36.63\%) & 164 (32.8\%) & 185 (37.0\%)\\
+\bottomrule\end{tabular}
+\end{table}
+
+The median test bill contained 2,007 tokens, nearly twice the available bill budget. This creates a mismatch between what a model can read and what the reference can cover. We distinguish that mismatch from a model omitting a point that was visible in its input. Test lengths were reconstructed after evaluation from the checked source file and tokenizer.
+
+\subsection{Evaluation metrics}
+For BANKING77, we used scikit-learn~\cite{s18} to score predictions. Accuracy is the share of queries assigned their correct intent. We also compute F1 for each intent from its true positives, false positives and false negatives, then average over the 77 intents. Each class has the same weight in macro-F1. An error can reduce both the recall of the intended class and the precision of the predicted class.
+
+For BillSum we used stemmed ROUGE F1~\cite{s8,s17} on the full reference. ROUGE-1 counts unigram overlap, ROUGE-2 counts consecutive word pairs and ROUGE-L uses the longest common subsequence. We average the per-bill scores and multiply by 100. ROUGE-L was the primary outcome. The other two scores help explain which kinds of overlap changed.
+
+\subsection{Paired uncertainty and the one-point rule}
+We estimate the average change from full fine-tuning to rank-8 LoRA across the same training seeds and test examples. For a metric $M$ on test set $D$ and training seeds $S=\{42,43,44\}$, the reported difference is
+\begin{equation}
+  \widehat{\Delta}=\frac{1}{3}\sum_{s\in S}
+  \big[M(\mathrm{LoRA}_s,D)-M(\mathrm{Full}_s,D)\big].
+\end{equation}
+A negative value favors full fine-tuning. The mean and sample standard deviation in the score tables describe three trained models. The intervals answer a separate question about the uncertainty of the paired difference.
+
+For each of 10,000 bootstrap draws, we sampled three seeds with replacement and drew a new set of test indices with replacement, keeping the original test-set size. Both methods used the same sampled seeds and indices. We recomputed the metric for each selected pair and averaged the differences. The interval runs from the 2.5th to the 97.5th percentile. The random seed was 2026.
+
+We considered the loss within tolerance only if the lower endpoint exceeded $-1$ point. An upper endpoint below $-1$ would indicate that the loss exceeded tolerance. An interval touching or crossing $-1$ leaves the decision unresolved.
+
+We also inspect zero to see which method the interval favors. An interval below zero can still cross $-1$. We treat variant comparisons, individual intent differences and single-seed rank results as exploratory. Resampling provides no additional independent training runs and does not resolve the uncertainty of using only three seeds.
+
+\FloatBarrier
+\section{BANKING77 results}
+\subsection{E1. Intent classification}
+Table~\ref{tab:e1} compares the three methods on the 3,080 test queries.
+Full fine-tuning led on accuracy and macro-F1 at every seed. The accuracy differences between full fine-tuning and LoRA were 1.59, 1.23 and 1.53 points for seeds 42, 43 and 44, respectively. The similar movement in macro-F1 indicates that the result also holds when we average F1 over classes.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{BANKING77 test scores in percent. The three seed columns report accuracy. The final columns give means and sample standard deviations across seeds.}\label{tab:e1}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Method & Seed 42 & Seed 43 & Seed 44 & Accuracy $\pm$ SD & Macro-F1 $\pm$ SD\\
 \midrule
-Full fine-tuning & 93.182 & 92.955 & 92.890 & $93.01\pm0.15$ & $93.00\pm0.14$\\
+Full tuning & 93.182 & 92.955 & 92.890 & $93.01\pm0.15$ & $93.00\pm0.14$\\
 LoRA, rank 8 & 91.591 & 91.721 & 91.364 & $91.56\pm0.18$ & $91.56\pm0.18$\\
 Head only & 20.422 & 19.805 & 23.994 & $21.41\pm2.26$ & $16.53\pm1.63$\\
 \bottomrule
-\end{tabular*}\par}
+\end{tabular}
+\end{table}
 
-Across matched seed and query pairs, only full fine-tuning was correct on 2.94\%, while only LoRA was correct on 1.49\%. The difference accounts for the 1.45-point accuracy gap. The two methods agreed on 94.31\% of predictions. In the transfer timing class, LoRA's mean F1 was 80.8 versus 87.3 for full fine-tuning.
+The paired accuracy difference was $-1.45$ points, with a 95\% interval of $[-2.13,-0.79]$. Macro-F1 gave $-1.44$ points with $[-2.14,-0.79]$. Both intervals favor full fine-tuning. Neither rules out a loss smaller than one point.
 
-\topic{How much did rank matter?}
-We held the learning rate at $3\times10^{-4}$ and the ratio $\alpha/r$ at two. Rank 8 reused the seed-42 run above. Rank 16 classified 15 additional test queries correctly, a gain of 0.49 points over rank 8. Only one seed was available for this comparison.
+Of the 9,240 matched query and seed pairs, both models were correct on 8,322 and both were wrong on 508. Full fine-tuning alone was correct on 272 pairs and LoRA alone on 138. The net difference of 134 decisions explains the mean gap, since $100(272-138)/9{,}240=1.45$ after rounding. The models predicted the same label in 94.31\% of pairs, including 392 shared mistakes.
 
-\tabletitle{Rank sensitivity on BANKING77 at seed 42}
-{\small\sffamily
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\subsection{Which intents changed?}
+The overall gap hides differences in both directions. Figure~\ref{fig:intent-f1} places each intent on a pair of matched axes. For transfer timing, mean F1 fell from 87.27 to 80.77. For pending card payments it rose from 93.27 to 95.43. These shifts have different consequences for an application that routes customers to a specialist based on the predicted intent.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{intent-f1.pdf}
+\caption{Mean F1 over three seeds for all 77 intents. Circles below the diagonal favor full fine-tuning, triangles above it favor LoRA, and squares mark ties. The labels identify the three largest decreases and the largest increase with LoRA.}\label{fig:intent-f1}
+\end{figure}
+
+LoRA's mean F1 was lower on 53 intents, higher on 22 and tied on two at the recorded precision. Across seeds, it labeled a card arrival query as a delivery estimate 18 times, compared with 11 for full fine-tuning. It confused a declined transfer with a declined card payment 17 times, compared with 11. The same queries recur across seeds, so these counts describe repeated decisions.
+
+\subsection{E3. Sensitivity to adapter rank}
+We compared ranks 4, 8 and 16 at seed 42. We held the learning rate at $3\times10^{-4}$ and set $\alpha=2r$ to keep the update multiplier constant. All three configurations targeted the same projections and used the same data order. The rank-8 row reuses the E1 checkpoint.
+Table~\ref{tab:ranks} shows the effect on both quality and resources.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Rank comparison at seed 42. Parameters include the classification head. Peak refers to allocated training memory.}\label{tab:ranks}
+\begin{tabular}{@{}rrrrrr@{}}
 \toprule
-Rank & Accuracy (\%) & Macro-F1 (\%) & Trainable parameters & Peak MiB & Train s\\
+Rank & Accuracy (\%) & Macro-F1 (\%) & Trainable parameters & Peak (MiB) & Time (s)\\
 \midrule
 4 & 91.59 & 91.60 & 797,261 & 926.8 & 217.3\\
 8 & 91.59 & 91.60 & 944,717 & 929.4 & 209.9\\
 16 & 92.08 & 92.08 & 1,239,629 & 934.8 & 214.2\\
 \bottomrule
-\end{tabular*}\par}
-\note{Parameter counts include the classification head. Peak memory is allocated GPU memory.}
+\end{tabular}
+\end{table}
 
-\topic{Why the head-only baseline needs context}
-The head-only run was still improving at epoch five. In two supplementary seed-42 runs, increasing the learning rate to 0.001 and 0.003 raised test accuracy to 55.33\% and 72.37\%, respectively. These runs fell outside the original grid. The 21.41\% mean describes the original five-epoch protocol and understates what a better-tuned head could achieve.
+Ranks 4 and 8 each classified 2,821 of the 3,080 queries correctly. They predicted different labels on 57 queries. Rank 4 corrected 20 rank-8 mistakes, lost 20 queries that rank 8 answered correctly and gave a different wrong label on the remaining 17.
 
-\newpage
-\pageheading{BillSum legislative summarization}
-We used Qwen2.5-0.5B [4] with 3,000 training, 500 tuning and 500 test bills from the U.S. portion of BillSum [5]. No ID or text fingerprint crossed splits. The prompt allowed up to 1,024 tokens for an instruction, the start of the bill and a summary cue. Only target tokens contributed to training loss. We capped targets at 256 tokens including the end token.
+Rank 16 correctly answered 28 queries that rank 8 missed and missed 13 that rank 8 got right. The net gain was 15 correct decisions, or 0.49 percentage points. Peak allocation increased by 5.4 MiB and the task file grew from 3.7 to 4.8 MiB. This is a promising candidate for replication. It does not establish that increasing rank reliably improves accuracy.
 
-\topic{Comparing four adaptation methods}
-We trained for three epochs, accumulating gradients over 16 single-example microbatches. The selected learning rates were $3\times10^{-5}$ for full fine-tuning and $3\times10^{-4}$ for the three adapters. All 12 selected checkpoints came from epoch three. We used rank 8, $\alpha=16$ and dropout 0.05 on attention and feed-forward projections. DoRA separates weight magnitude and direction [6]. QLoRA trains adapters over a frozen 4-bit NF4 base [7].
+\subsection{Supplementary test of the frozen encoder}
+The frozen encoder with a trainable head averaged 21.41\% test accuracy under the planned grid. Its paired gap from full fine-tuning was $-71.60$ points with an interval of $[-74.06,-68.80]$. We tested whether the learning rate limited what this baseline could achieve.
+Table~\ref{tab:head} compares the original selection with two larger rates at the same seed.
 
-We generated up to 256 tokens greedily. We report mean stemmed ROUGE F1 [8] multiplied by 100. Lead-3, the first three visible sentences capped at 256 tokens, scored 11.22 ROUGE-L.
+\begin{table}[!htbp]
+\centering\small
+\caption{Head-only sensitivity at seed 42. The two supplementary experiments were conducted outside the original search.}\label{tab:head}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Status & Learning rate & Test accuracy (\%) & Test macro-F1 (\%)\\
+\midrule
+Original selection & 0.0003 & 20.422 & 15.890\\
+Supplementary & 0.0010 & 55.325 & 52.433\\
+Supplementary & 0.0030 & 72.370 & 71.786\\
+\bottomrule\end{tabular}
+\end{table}
 
-\tabletitle{Test ROUGE-L by seed and mean scores across seeds}
-{\small\sffamily
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+At 0.003 the head gained almost 52 accuracy points over its original seed-42 result. Treating the original score as the capacity of a frozen encoder would substantially understate its performance. These two additional tests remain separate from model selection and the three-seed estimates.
+
+\FloatBarrier
+\section{BillSum results}
+\subsection{E2. Legislative summarization}
+Full fine-tuning scored highest on all three mean ROUGE metrics. Every selected run reached its highest tuning ROUGE-L in epoch three. The test gap between full fine-tuning and LoRA increased from 0.11 points at seed 42 to 1.30 at seed 44.
+Table~\ref{tab:e2} reports all twelve selected test evaluations. Appendix~\ref{app:seeds} gives all three ROUGE metrics per seed. The strongest adapter on mean test ROUGE-L was standard LoRA, even though QLoRA had led the adapters in the seed-42 tuning search.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Test performance on 500 U.S. bills. Seed columns show ROUGE-L. The last two columns report three-seed means. All scores are on a 0--100 scale.}\label{tab:e2}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
 Method & Seed 42 & Seed 43 & Seed 44 & ROUGE-L $\pm$ SD & ROUGE-1 & ROUGE-2\\
 \midrule
-Full fine-tuning & 37.42 & 37.62 & 38.03 & $37.69\pm0.31$ & 51.40 & 30.83\\
+Full tuning & 37.42 & 37.62 & 38.03 & $37.69\pm0.31$ & 51.40 & 30.83\\
 LoRA & 37.31 & 37.30 & 36.73 & $37.11\pm0.33$ & 48.96 & 29.72\\
 DoRA & 36.99 & 37.16 & 36.57 & $36.91\pm0.30$ & 48.78 & 29.58\\
 QLoRA & 36.42 & 36.68 & 36.14 & $36.41\pm0.27$ & 48.36 & 28.95\\
 \bottomrule
-\end{tabular*}\par}
+\end{tabular}
+\end{table}
 
-The LoRA deficit grew from 0.11 ROUGE-L points at seed 42 to 1.30 at seed 44. The choice of metric also mattered. On ROUGE-1 the paired difference was $-2.44$ points, with an interval of $[-3.77,-1.23]$ entirely below the one-point threshold. We retained ROUGE-L as the primary measure.
+Lead-3 copied the first three visible sentences, capped at 256 tokens, and achieved 11.22 ROUGE-L, 15.99 ROUGE-1 and 9.20 ROUGE-2. Its simple punctuation rule can split abbreviations. Legislative headings and opening clauses often use space without describing later provisions.
 
-\topic{Factual support and omissions}
-The packet showed four shuffled seed-42 summaries for each of 30 randomly selected bills. A summary could overlap strongly with the source while adding a legal claim. For example, two summaries of the Federal Forage Fee Act cited amendments dated 1986 and 1988. Neither date appeared in the visible bill or the reference.
+Across 1,500 matched bill and seed pairs, full fine-tuning scored higher on ROUGE-L in 795 cases, LoRA scored higher in 693 and 12 tied. A mean advantage for full fine-tuning does not imply it writes the best summary for every bill.
+The size of the differences also matters. Table~\ref{tab:paired} estimates the average paired change using the same bills and seeds in each comparison.
 
-\tabletitle{Agreement between the submitted sheets for 120 summaries}
-{\small\sffamily
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\begin{table}[!htbp]
+\centering\small
+\caption{BillSum paired differences from unrounded scores. ROUGE-L is the primary metric. ROUGE-1 and ROUGE-2 are secondary metrics. Comparisons involving DoRA and QLoRA are exploratory.}\label{tab:paired}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Comparison & Metric & Mean change & 95\% interval\\
+\midrule
+LoRA minus full fine-tuning & ROUGE-L & $-0.58$ & $[-1.58,+0.36]$\\
+ & ROUGE-1 & $-2.44$ & $[-3.77,-1.23]$\\
+ & ROUGE-2 & $-1.11$ & $[-2.18,-0.11]$\\
+\midrule
+DoRA minus full fine-tuning & ROUGE-L & $-0.79$ & $[-1.75,+0.14]$\\
+QLoRA minus full fine-tuning & ROUGE-L & $-1.28$ & $[-2.22,-0.40]$\\
+DoRA minus LoRA & ROUGE-L & $-0.21$ & $[-0.52,+0.10]$\\
+QLoRA minus LoRA & ROUGE-L & $-0.70$ & $[-1.34,-0.08]$\\
+\bottomrule\end{tabular}
+\end{table}
+
+The primary interval includes a small LoRA advantage and losses above the tolerance. The ROUGE-1 interval falls entirely below $-1$, so a conclusion based on single-word overlap would be less favorable. The DoRA comparison with LoRA includes zero. QLoRA trailed LoRA across the reported interval.
+
+\subsection{Output lengths and the generation limit}
+The source cutoff affects what the model can read. The generation cap affects what it can write. The two limits can apply to the same example. Reaching the output cap alone does not prove a sentence was incomplete or establish how the score would change with more tokens.
+Table~\ref{tab:caps} shows that the LoRA outputs had a slightly shorter mean length than full fine-tuning despite reaching the cap more often. Mean length alone misses this concentration of outputs at the limit.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Generated lengths and frequency of reaching 256 tokens. Model lengths include any emitted end token. The deterministic Lead-3 baseline runs once per bill.}\label{tab:caps}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Mean tokens & At limit / total & Share\\
+\midrule
+Full tuning & 196.25 & 703 / 1,500 & 46.9\%\\
+LoRA & 193.87 & 829 / 1,500 & 55.3\%\\
+DoRA & 193.32 & 821 / 1,500 & 54.7\%\\
+QLoRA & 197.03 & 868 / 1,500 & 57.9\%\\
+Lead-3 & 42.48 & 8 / 500 & 1.6\%\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Exploratory analysis by reference length}
+A longer reference can contain more provisions than the model could see or fit in its answer. To investigate how this relates to the score gap, we joined the saved test predictions to the \artifact{results/billsum/week8/test_lengths.csv}{original sequence lengths} by bill identifier. We split the 500 bills at the target budget and averaged the per-bill scores over three seeds within each group. Reference length served only to group completed predictions. Neither model received the reference during generation.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Post hoc comparison by reference length, including the end token. Scores are mean test ROUGE-L. Cap rates are percentages of generations within each group.}
+\label{tab:long}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{ROUGE-L} & \multicolumn{2}{c}{At cap (\%)}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-7}
+Reference & Bills & Full tuning & LoRA & Difference & Full tuning & LoRA\\
+\midrule
+Up to 256 tokens & 315 & 38.58 & 38.30 & $-0.28$ & 40.4 & 49.3\\
+Over 256 tokens & 185 & 36.17 & 35.09 & $-1.08$ & 57.8 & 65.4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The average gap was nearly four times as large in the longer-reference group (Table~\ref{tab:long}). Both methods reached the generation limit more often on those bills. This association could reflect complexity, unavailable source text, the generation limit or a combination of the three. We did not vary the limit in these runs, so this descriptive comparison cannot identify its effect or replace the primary paired test.
+
+\subsection{Blinded review of generated summaries}
+We sampled 30 of the 500 test bills using seed 2026. For each bill, we retrieved four summaries from the saved seed-42 runs of Qwen2.5-0.5B (full fine-tuning, LoRA, DoRA and QLoRA). The reference summaries came from BillSum.
+
+The review packet showed the bill excerpt, its reference and the four outputs in random order under labels A--D. We flagged claims unsupported by the excerpt and omissions of key points visible in it. We scored readability from 1 to 5.
+
+We used AI tools for guidance on applying the rubric to examples. Each author assigned the final ratings to all 120 summaries separately, with method names hidden. Table~\ref{tab:ratings} shows both sets of ratings before the correction described below.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Original blinded ratings for 30 summaries per method and reviewer. The first two measures count yes responses. Higher readability means easier reading.}\label{tab:ratings}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Unsupported (\%)} & \multicolumn{2}{c}{Missing (\%)} & \multicolumn{2}{c}{Readability (1--5)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Method & Kunj & Jainish & Kunj & Jainish & Kunj & Jainish\\
+\midrule
+Full tuning & 70.0 & 63.3 & 86.7 & 50.0 & 3.80 & 3.33\\
+LoRA & 53.3 & 56.7 & 83.3 & 46.7 & 3.53 & 3.20\\
+DoRA & 56.7 & 56.7 & 83.3 & 53.3 & 3.57 & 3.23\\
+QLoRA & 60.0 & 60.0 & 90.0 & 53.3 & 3.70 & 3.30\\
+\bottomrule\end{tabular}
+\end{table}
+
+Both reviewers flagged more than half of each method's outputs for unsupported claims. Both gave full fine-tuning the highest mean readability and the highest unsupported-claim rate. A fluent summary can still add a provision that the excerpt does not support. With 30 bills, a single judgment moves a method's rate by 3.33 percentage points.
+
+\subsection{Agreement and consistency checks}
+We calculated exact agreement on each field and Cohen's $\kappa$ for binary decisions. Kappa adjusts observed agreement for agreement expected from the reviewers' individual yes rates. It does not establish that either reviewer is correct.
+Table~\ref{tab:agreement} gives the results for 120 paired judgments per field.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Agreement between the original rating sheets. Differences are counts of summaries with unequal ratings. We report exact agreement for the ordinal readability scale.}\label{tab:agreement}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
 Rating & Exact agreement & Differences & Cohen's $\kappa$\\
 \midrule
@@ -152,42 +482,84 @@ Unsupported claim & 82.5\% & 21 & 0.637\\
 Missing key point & 51.7\% & 58 & 0.022\\
 Readability (1--5) & 65.0\% & 42 & ---\\
 \bottomrule
-\end{tabular*}\par}
+\end{tabular}
+\end{table}
 
 The sheets differed on 121 fields across 88 summaries. Readability scores were within one point on 88.3\% of items. For full fine-tuning, one sheet marked 26 of 30 summaries as missing a key point and the other marked 15. The weak agreement makes a ranking based on omissions unreliable.
 
-\newpage
-\pageheading{Training and inference costs}
-The largest benefit of LoRA was lower training memory. On BANKING77, the mean peak allocation fell from 2,451 to 930 MiB. On BillSum, the highest peak across seeds fell from 10.28 to 3.24 GiB. The same change in method had opposite effects on training time across the two tasks.
+At seeds 42, 43 and 44, LoRA and DoRA produced identical strings for 166, 201 and 182 of the 500 test bills, respectively. In the review sample, 12 bills contained identical outputs from multiple methods. The reviewers gave the same marks to those copies in 23 of 24 reviewer--bill checks. The repeated outputs provide a consistency check because copies of the same text should receive the same ratings for a given bill.
 
-\tabletitle{Training resources on one Tesla T4 per run}
-{\small\sffamily
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+For \texttt{test-03194}, Kunj reported a data-entry error after unblinding. His rating for A (DoRA) should match C (LoRA). Changing the unsupported flag from yes to no and readability from 3 to 2 gives 83.3\% agreement on support ($\kappa=0.655$), 120 differing fields and 87.5\% agreement within one readability point. Kunj's DoRA unsupported rate becomes 53.3\% and mean readability 3.53. Omission judgments stay unchanged. The original sheets remain the primary record.
+The \href{\repo/pull/23}{correction record} preserves the distinction between a clerical change and a new review.
+
+\subsection{An example of unsupported detail}
+In \texttt{test-00001}, the visible portion of the Federal Forage Fee Act of 1993 lists laws governing grazing operations and begins a section on fees. It ends partway through a definition. LoRA appended amendments dated 1986 to the list of laws. DoRA dated them 1988. Neither date appeared in the excerpt or the supplied reference. A long list of correct titles can make the extra claim easy to overlook.
+
+The reference also describes a fee formula beyond the cutoff. Full fine-tuning supplied its own dates and animal counts. A reviewer who treats the reference as the complete answer may penalize the model for information it never received. The excerpt gives no basis for the proposed dates or animal counts. The distinction suggests a practical review rule. Write down the key points in the excerpt before reading the reference, then assess whether each prediction includes them.
+
+\FloatBarrier
+\section{E4. Training and deployment costs}
+\subsection{Memory, throughput and training time}
+A parameter count tells us how many weights can change. It does not measure peak GPU use. For that we recorded PyTorch's peak memory allocated to tensors and the peak memory its allocator reserved, including cached blocks. Table~\ref{tab:cost} keeps the original aggregation convention for each task.
+
+LoRA reduced training memory relative to full fine-tuning (FT). On BANKING77, mean peak allocation fell from 2,451 to 930 MiB. On BillSum, the highest peak across seeds fell from 10.28 to 3.24 GiB. Time is the mean $\pm$ sample SD across seeds. Throughput excludes tuning.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Training resources for the selected configurations across three seeds. The decoder throughput counts input and target tokens. The units and peak summaries differ between tasks.}\label{tab:cost}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Method & Trainable & Allocated & Reserved & Time per run & Throughput\\
 \midrule
-\multicolumn{6}{@{}l}{\textbf{BANKING77}\quad Mean peaks in MiB, seconds and examples per second}\\
+\multicolumn{6}{@{}l}{\textbf{BANKING77}\quad Mean peaks (MiB), time (s), examples/s}\\
 Full FT & 124,704,845 & 2,451 & 2,711 & $264.7\pm1.5$ & 150.5\\
 LoRA & 944,717 & 930 & 1,142 & $216.2\pm7.1$ & 184.4\\
 Head only & 649,805 & 637 & 804 & $78.6\pm0.4$ & 507.0\\
 \midrule
-\multicolumn{6}{@{}l}{\textbf{BillSum}\quad Maximum peaks in GiB, hours and input plus target tokens per second}\\
+\multicolumn{6}{@{}l}{\textbf{BillSum}\quad Maximum peaks (GiB), time (h), input and target tokens/s}\\
 Full FT & 494,032,768 & 10.28 & 11.76 & $1.69\pm0.02$ & 1,783\\
 LoRA & 4,399,104 & 3.24 & 9.42 & $1.99\pm0.22$ & 1,532\\
 DoRA & 4,703,232 & 3.25 & 9.49 & $3.46\pm0.33$ & 878\\
 QLoRA & 4,399,104 & 3.30 & 9.46 & $2.20\pm0.36$ & 1,393\\
 \bottomrule
-\end{tabular*}\par}
-\note{Trainable counts refer to parameters. BillSum supervised target rates were 273, 235, 134 and 213 tokens/s in row order. The allocator can reserve memory beyond active allocations.}
+\end{tabular}
+\end{table}
 
-\topic{What changes when LoRA is merged?}
-We profiled one input at a time with 20 warmups and 100 synchronized calls. The classification probe used 128 tokens at seed 42. The generation probe used a 512-token prompt and exactly 64 new tokens at seed 44. Each latency comparison uses the same input within a task.
+LoRA trained 0.76\% of the full parameter count on RoBERTa and 0.89\% on Qwen. The classifier needed 48.5 fewer seconds per run on average. The summarizer needed about 17.6 extra minutes. Both still execute the frozen layers. Optimizer savings can coexist with extra adapter computation. The timing records do not isolate the contribution of each operation.
+For the summarizer, counting only supervised target tokens yields 273, 235, 134 and 213 tokens per second for full fine-tuning, LoRA, DoRA and QLoRA, respectively. The order is the same under either throughput definition.
 
-\tabletitle{Inference latency and storage for a single deployed task}
-{\small\sffamily
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\subsection{Where the GPU budget went}
+The proposal estimated 40--50 GPU-hours. Table~\ref{tab:hours} sums the recorded training and tuning times for the core jobs using unrounded seconds. Displayed totals can differ slightly from sums of the rounded entries.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Recorded stage hours across the 30 core training jobs. Tuning includes evaluation after each epoch. Overlapping jobs on separate hosts each contribute their own duration.}\label{tab:hours}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Configuration & Median ms & P95 ms & Task checkpoint & Deployment\\
+Stage & Jobs & Training & Tuning & Total\\
+\midrule
+BANKING77, including extra ranks & 14 & 0.740 & 0.026 & 0.766\\
+BillSum learning-rate selection & 8 & 20.200 & 72.932 & 93.132\\
+BillSum confirmation & 8 & 17.972 & 52.599 & 70.571\\
+\midrule
+All core jobs & 30 & 38.913 & 125.556 & 164.468\\
+\bottomrule\end{tabular}
+\end{table}
+
+The 16 BillSum jobs accounted for 163.70 of the 164.47 recorded GPU-hours across both tasks. Training the decoder took 38.17 hours. Generating 500 tuning summaries after each of three epochs per run required 24,000 generations and 125.53 hours, or 76.3\% of the combined total.
+
+These sums exclude separate loading, checkpoint I/O outside the measured stages, failed attempts, short compatibility tests, final tests, profiling, reproduction runs and idle time. They cannot establish a rental charge or elapsed calendar time. For a similar study we would time a complete tuning pass before deciding how many configurations we can afford.
+
+\subsection{Inference latency and the effect of merging}
+We timed one example per call, with 20 untimed warmups followed by 100 CUDA-synchronized calls per configuration. The classifier used a fixed synthetic sequence of 128 tokens at seed 42. The decoder used a fixed 512-token prompt and generated exactly 64 tokens at seed 44. P95 describes the slow end of repeated calls on these fixed inputs.
+Table~\ref{tab:latency} gives the median and 95th percentile as well as the corresponding storage measurements.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Batch-one inference and storage. Deployment includes the base model. Merged adapters were timed in memory without writing a separate merged checkpoint.}\label{tab:latency}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Configuration & Median ms & P95 ms & Task file & Deployment\\
 \midrule
 \multicolumn{5}{@{}l}{\textbf{BANKING77}\quad Storage in MiB}\\
 Full FT & 10.78 & 11.69 & 475.8 & 475.8\\
@@ -202,41 +574,277 @@ LoRA, merged & 1,819.9 & 1,826.0 & --- & ---\\
 DoRA & 7,615.9 & 7,676.4 & 30.3 & 1,018.5\\
 QLoRA & 4,172.4 & 4,313.6 & 29.1 & 1,017.2\\
 \bottomrule
-\end{tabular*}\par}
-\note{Deployment includes the base weights. BillSum task files exclude the reload probe. Dashes mark in-memory merges for which we report latency only.}
+\end{tabular}
+\end{table}
 
-Merging preserved all 256 classification predictions in the check and the generated tokens on the BillSum probe. The merged median was within 0.4 ms of full fine-tuning on BANKING77. For BillSum, merging reduced median latency by 51.4\%. The 29.1 MB LoRA checkpoint still required a base model, bringing the complete BillSum deployment to 1,017.2 MB.
+Merging reduced median latency by 35.7\% for classification and 51.4\% for generation relative to unmerged LoRA. The merged medians were about 3.6\% above the full fine-tuning median on each probe. These measurements do not establish identical latency across inputs or batch sizes.
 
-\newpage
-\pageheading{Conclusions and reproducibility}
-\topic{When is LoRA worth using?}
-For a memory-constrained run, we would choose rank-8 LoRA on either task. Full fine-tuning gave the highest average task score in both experiments. For BillSum it also trained faster. On the seven measured BillSum axes, LoRA matched or improved on DoRA and QLoRA in quality, allocated and reserved memory, training time, median latency and both storage measures. Full fine-tuning and LoRA remained on the Pareto frontier.
+All 256 classifier predictions agreed before and after merging. The largest absolute FP32 logit difference was $1.05\times10^{-5}$ against a 0.001 tolerance. The decoder produced identical tokens on its probe. Its maximum final-position logit difference was 0.0352. The decoder had no separate recorded merge tolerance. A checkpoint reload test used a different comparison.
 
-\topic{Comparison with earlier work}
-Hu et al. [1] reported competitive quality and higher throughput with LoRA. We saw the throughput gain on the classifier, while Qwen processed fewer tokens per second. Liu et al. [6] reported gains from DoRA on other models and tasks. On BillSum, DoRA minus LoRA was $-0.21$ ROUGE-L points with a 95\% interval of $[-0.52,+0.10]$. Dettmers et al. [7] demonstrated the benefits of 4-bit training on large models. Here QLoRA used slightly more peak allocated memory than LoRA on the 0.5B decoder.
+\subsection{Incremental and complete storage}
+For the classifier, the 3.7 MiB task checkpoint contains 3.6 MiB of learned weights. The \artifact{results/profile/banking77_inference.csv}{inference profile} counts the latter alongside 473.3 MiB for the shared encoder. For $N$ tasks, a collection of adapters would therefore require approximately $473.3+3.6N$ MiB, compared with $475.8N$ MiB for full checkpoints. At $N=1$, the adapter deployment is slightly larger. At $N=10$, the estimates are 509.3 and 4,758 MiB, respectively. These projections use rounded sizes and assume one shared base on disk.
 
-Biderman et al. [9] examined the trade-off between learning new tasks and retaining earlier skills. Our test sets measure the two target tasks. Measuring retention would require separate evaluations of the base and adapted models on other tasks.
+The same distinction applies to GPU memory. During classifier inference, peak allocation was 492.6 MiB with full fine-tuning, 497.1 MiB with unmerged LoRA and 493.5 MiB after merging. The large training savings largely disappear once gradients and optimizer states are no longer needed.
 
-\topic{Limitations and next steps}
-The prompt budget shortened 2,953 of 3,000 training bills. Reference summaries can cover material outside the visible excerpt. LoRA reached the 256-token output limit on 55.3\% of test generations, compared with 46.9\% for full fine-tuning. A follow-up could vary input and output budgets separately. More seeds would clarify the rank comparison and the one-point decision. BillSum training spanned two T4 hosts and included a resumed run, so timing differences are approximate.
+For BillSum, 17.6 MB of adapter weights and an 11.4 MB tokenizer account for nearly all of the 29.1 MB LoRA task folder. Deployment counts one cached base snapshot of 999.6 MB, which already includes the tokenizer, plus the adapter weights and configuration. QLoRA quantizes the base when loading, so its on-disk total matches LoRA's. We excluded a 609,356-byte reload probe per task.
 
-\topic{Contributions and checks}
-Kunj Sevak led BANKING77 training, the rank sweep and classifier profiling, and contributed the review tools. Jainish Patel led BillSum preparation, training, evaluation, profiling and statistical analysis. Both contributed rating sheets and documentation. The \evidence{results/repro/banking77_repro_check.json}{seed-42 BANKING77 rerun} matched all five recorded tuning accuracies, peaking at 90.455\% in epoch five. This check used rank 8 and a learning rate of 0.0003.
+The difference between the full and adapter deployments also reflects the precision used to save the base model. A smaller task folder is useful when downloading a new task, while the complete model size matters when provisioning a machine for the first time.
 
-\href{\repo}{\texttt{github.com/devjp99/lora-on-a-budget}}\quad
-\evidence{docs/banking77.md}{BANKING77 steps}\quad
-\evidence{docs/billsum.md}{BillSum steps}\quad
-\evidence{results/billsum/review/summary.md}{Review scores}
+\FloatBarrier
+\section{Discussion}
+\subsection{How much quality does LoRA preserve?}
+The point estimates fall on opposite sides of the proposed tolerance. The classification loss was 1.45 percentage points and the summarization loss was 0.58 ROUGE-L points. Figure~\ref{fig:paired-intervals} shows why classifying the first as a failure and the second as a success would be premature.
 
-\topic{References}
-{\fontsize{9.4}{11.3}\selectfont\setlength{\parskip}{2pt}
-[1] E. J. Hu et al. \href{https://arxiv.org/abs/2106.09685}{LoRA: Low-Rank Adaptation of Large Language Models}. 2021.\par
-[2] Y. Liu et al. \href{https://arxiv.org/abs/1907.11692}{RoBERTa: A Robustly Optimized BERT Pretraining Approach}. 2019.\par
-[3] I. Casanueva et al. \href{https://aclanthology.org/2020.nlp4convai-1.5/}{Efficient Intent Detection with Dual Sentence Encoders}. 2020.\par
-[4] Qwen Team. \href{https://arxiv.org/abs/2412.15115}{Qwen2.5 Technical Report}. 2024.\par
-[5] A. Kornilova and V. Eidelman. \href{https://aclanthology.org/D19-5406/}{BillSum: A Corpus for Automatic Summarization of US Legislation}. 2019.\par
-[6] S.-Y. Liu et al. \href{https://arxiv.org/abs/2402.09353}{DoRA: Weight-Decomposed Low-Rank Adaptation}. 2024.\par
-[7] T. Dettmers et al. \href{https://arxiv.org/abs/2305.14314}{QLoRA: Efficient Finetuning of Quantized LLMs}. 2023.\par
-[8] C.-Y. Lin. \href{https://aclanthology.org/W04-1013/}{ROUGE: A Package for Automatic Evaluation of Summaries}. 2004.\par
-[9] D. Biderman et al. \href{https://arxiv.org/abs/2405.09673}{LoRA Learns Less and Forgets Less}. 2024.\par}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{paired-intervals.pdf}
+\caption{Mean LoRA score minus full fine-tuning score with paired 95\% bootstrap intervals. BANKING77 uses accuracy percentage points and BillSum uses ROUGE-L points. The dashed line marks the tolerance within each task.}\label{fig:paired-intervals}
+\end{figure}
+
+For BANKING77 the interval lies entirely below zero. There is evidence that the adapter lost accuracy, but the data leave the size of that loss uncertain relative to the chosen limit. For BillSum the interval crosses both zero and the limit. A small gain and a loss exceeding one point are both compatible with the measured variation. The two rows use different metrics and cannot be averaged into a single estimate.
+
+\subsection{Which configurations remain competitive?}
+We compared seven measures within each task. We preferred higher quality and lower allocated memory, reserved memory, training time, median latency, task checkpoint size and deployment size. One method dominates another when it matches or beats it on every measure and improves at least one. The set of methods that no other method dominates is the Pareto frontier. We use observed averages and peaks, without a significance test for dominance.
+
+\paragraph{Classification.} Figure~\ref{fig:classifier-cost} shows a large separation between the head-only baseline and the two methods that adapt the encoder.
+All three setups remain on the frontier whether LoRA inference is merged or unmerged. The head costs least to train but falls far behind in accuracy. Full fine-tuning gives the highest accuracy and lowest measured median latency. LoRA saves 62\% of allocated training memory and cuts the task checkpoint from 475.8 to 3.7 MiB. A single task still needs the base encoder. The storage advantage grows when several adapters share that encoder.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{classifier-cost.pdf}
+\caption{BANKING77 test accuracy against mean peak allocation and mean training time. Vertical bars show one sample standard deviation across seeds and can be smaller than the symbols. The head-only point uses the original learning-rate grid.}\label{fig:classifier-cost}
+\end{figure}
+
+\paragraph{Summarization.} Figure~\ref{fig:decoder-cost} shows the effect of adding a separate magnitude update or quantizing the underlying decoder.
+Full fine-tuning was faster to train and scored highest. LoRA used 3.24 GiB at its highest recorded allocation, versus 10.28 GiB for full fine-tuning. Both remain on the frontier. Under the unmerged comparison, LoRA dominated DoRA and QLoRA. Their peak allocations of 3.25 and 3.30 GiB were close to LoRA's, and both took longer to train.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1.0\linewidth]{decoder-cost.pdf}
+\caption{BillSum test ROUGE-L against maximum peak allocation, mean training time and median inference time for a 64-token response. Bars show one sample standard deviation over three seeds. Latency uses adapters in their unmerged form.}\label{fig:decoder-cost}
+\end{figure}
+
+The decoder comparison uses unmerged LoRA. Its small allocation advantage over DoRA, about 0.01 GiB, should not drive a hardware decision by itself. Latency and training time differed more.
+The four-bit base saved space in a part of the model, but that saving did not produce a lower measured training peak. The records cannot isolate how much of the peak came from activations, conversion buffers or other tensors.
+
+\FloatBarrier
+\subsection{Comparing the two workloads}
+Table~\ref{tab:ratios} expresses each resource measurement as a fraction of the full fine-tuning baseline on the same task. The adapter updated less than one percent of the parameters in each model. Yet its training time relative to full fine-tuning moved in opposite directions for the two tasks.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Rank-8 LoRA divided by full fine-tuning within each task. Values below one indicate a smaller resource requirement. Latency ratios use the same input and output lengths within a task.}
+\label{tab:ratios}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Measurement & BANKING77 & BillSum\\
+\midrule
+Trainable parameter fraction & 0.0076 & 0.0089\\
+Peak allocated memory & 0.38 & 0.32\\
+Training time & 0.82 & 1.17\\
+Task file size & 0.0078 & 0.0146\\
+Single-task deployment size & 1.002 & 0.512\\
+Median latency, unmerged & 1.61 & 2.13\\
+Median latency, merged & 1.04 & 1.04\\
+\bottomrule
+\end{tabular}
+\end{table}
+Our merge results support the mechanism described by Hu et al.~\cite{s1}. The classifier throughput gain did not carry over to generation. Liu et al.~\cite{s6} found gains from DoRA on other workloads, while our DoRA interval against LoRA includes zero. The large models in Dettmers et al.~\cite{s7} pose a different memory problem. Here even full fine-tuning fit on one T4.
+
+A service that switches tasks on every request might accept the 3.75-second unmerged decoder latency for flexibility. For one frequently used task, the team could merge the adapter once per release and test the result before deployment. The same probe took 1.82 seconds after merging.
+
+\section{Reproducibility and public source code}\label{sec:repro}
+Our public repository~\cite{s10} contains the configurations, manifests, training records, saved predictions, analysis code and reviewer sheets. We report the results at revision \revlink. Raw dataset downloads and trained weight files remain outside the repository.
+\begin{center}
+\url{https://github.com/devjp99/lora-on-a-budget}
+\end{center}
+
+\subsection{Training reruns}
+Both reruns used seed 42 and the tuning sets. The classifier matched all five original epoch accuracies. For the Week~8 reproduction check, we reran BillSum full fine-tuning on December~4, 2026, during Week~7. All three tuning prediction files matched the originals byte for byte. Neither rerun adds an independent seed or test score.
+Table~\ref{tab:reruns} reports tuning scores. The corresponding seed-42 test scores were 91.591\% accuracy and 37.42 ROUGE-L.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Tuning scores common to each original run and its reproduction. The decoder schedule ends after three epochs.}\label{tab:reruns}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Setup and metric & Epoch 1 & Epoch 2 & Epoch 3 & Epoch 4 & Epoch 5\\
+\midrule
+RoBERTa LoRA, accuracy (\%) & 80.760 & 87.106 & 89.205 & 89.955 & 90.455\\
+Qwen full tuning, ROUGE-L & 35.019 & 36.737 & 36.980 & --- & ---\\
+\bottomrule\end{tabular}
+\end{table}
+
+Matching classifier scores cannot establish byte identity of the weights. Both BillSum runs used revision \texttt{8e3ffdb}, identical source and manifest hashes, and 564 updates. The \artifact{results/billsum/week8/reproduction/reproduce-full-ft-s42.json}{rerun} took 6,148 seconds of training versus 6,044 originally, a 1.7\% increase. It started without a checkpoint. The records do not establish whether the working directory was a fresh clone.
+
+\subsection{Verification from saved outputs}
+Run the following commands in Bash on Linux or macOS with Git and Python 3.12 installed. The initial checkout and installation require network access. The verifier then reads local files.
+{\small
+\begin{verbatim}
+git clone https://github.com/devjp99/lora-on-a-budget.git
+cd lora-on-a-budget
+git checkout --detach 9c7e51189b99ee6e4ad400582ae2fa826898ecc6
+python3.12 -m venv .venv-review
+source .venv-review/bin/activate
+python -m pip install -r requirements-analysis.lock
+python -m pip check
+python scripts/verify_project.py
+\end{verbatim}
+}
+A passing check accounts for 30 core jobs, 23 selected tests and two supplementary tests. It checks the manifests, rebuilds learning-rate selections, recomputes classifier metrics, averages saved per-bill scores and checks profiles, reruns, bootstrap results and original review scores. It does not retrain a model or recompute ROUGE from source text. The correction analysis is separate.
+
+The \artifact{docs/reproduction.md}{verification guide} explains the saved-output checks. The \artifact{docs/banking77.md}{BANKING77 instructions} and \artifact{docs/billsum_week8.md}{BillSum reproduction record} describe the task-specific environments.
+
+\section{Limitations}
+\textbf{Scope and statistical power.} We used two models, two tasks, a single GPU type and three seeds for each main comparison. The two-rate grid constrained every method, especially the head-only baseline. The rank sweep and both inference profiles used a single seed per task. The BillSum subset excludes California bills. Shared benchmark text in pretraining and near-duplicates can escape the exact-match split checks.
+
+\textbf{Evidence available to the summarizer.} Most prompts omitted part of the bill. The full reference can describe material that was absent from the prompt. The human check covered only 30 bills from one seed. Limited agreement on missing points and the lack of a separate outside-excerpt field restrict how precisely we can attribute omissions.
+
+\textbf{Execution and measurement.} A seed-44 BillSum full fine-tuning attempt stopped before training because Git could not resolve the revision. Its retry completed 564 updates. Seed-43 LoRA resumed after host maintenance. Its training time carries forward, while its memory peak covers the reported attempt. The classifier comparison excludes an earlier profile that used different autocast caching conditions.
+
+Core records contain allocator peaks. They lack process and device samples, complete per-phase peaks, a uniform optimizer-state precision log and separate times for all warmup and final evaluation work. The classifier pilot checked finite gradients on its first iteration. It did not establish a nonzero gradient for every trainable tensor over the run or count successful scaled updates separately.
+
+\textbf{Environment.} We used task-specific environments. The original classifier runs recorded the model revision as \texttt{main}. The project later resolved and pinned it to \texttt{e2da8e2}. Direct package pins aid reproduction, but a full historical classifier environment was not archived.
+
+\textbf{Timing of the analysis.} The BANKING77 test records identify \href{\repo/commit/80db8aaf6372b73b8d730eeeaf301ab3587e5a0f}{commit \texttt{80db8aa}}, which already contained the bootstrap code. For BillSum, tuning scores determined the learning rates and checkpoints before testing. The team committed the \href{\repo/commit/69a39642ebd3b7a4da6b07f71526abf7b90aa8bf}{test results on December~5} and the \href{\repo/commit/d846cb16852a8f992281a67a7e91061f920718c9}{analysis script on December~15}. The public history cannot establish whether the team had finalized that script locally before testing, as the proposal specified.
+
+\section{Future work}
+Our first priority is to test whether the observed quality losses persist after widening the development search. We would repeat the rank-4 and rank-16 experiments at seeds 43 and 44, allocate a larger learning-rate range to the head-only method and reserve a fresh held-out sample for confirmation. Additional seeds would make the interval estimates less dependent on any one training run.
+
+For summarization, a two-by-two experiment could independently vary the amount of source text and the allowed response length. Holding the bills fixed across all four conditions would help distinguish missing evidence from an output budget that is too short. Reviewers could first list the key points visible in each excerpt, then flag facts supported only by the unseen remainder in a separate field. More reviewers and a larger sample would help quantify differences in judgment.
+
+Finally, we would record both process and device memory during loading, the first update, steady-state training and evaluation. A larger decoder and several batch sizes would test when four-bit base weights free enough memory to offset their measured latency. Pricing a full evaluation pass separately would also improve the next compute budget.
+
+\clearpage
+\section{Conclusions}
+Full fine-tuning achieved the highest average test quality on both tasks. The classifier lost 1.45 accuracy points with rank-8 LoRA, while the summarizer lost 0.58 ROUGE-L points. Both paired intervals crossed the one-point tolerance. Rank 16 recovered 15 classifier decisions at one seed, a result worth repeating before changing the default rank. On the half-billion-parameter decoder, standard LoRA scored higher and trained faster than either DoRA or QLoRA.
+
+The most dependable savings came from training memory and task-specific storage. LoRA cut peak allocation by 62\% and 68\% and produced task files roughly $129\times$ and $68\times$ smaller for classification and summarization, respectively. The time benefit depended on the workload. Training became faster for classification and slower for summarization. Merging recovered most of the inference cost of applying adapters separately.
+
+The largest use of GPU time was generating summaries for tuning. Those passes alone took 125.53 hours across the decoder runs. A project with a strict rental limit should time evaluation before finalizing the search grid, even when a short training test fits comfortably in memory.
+
+Both full models fit on the T4. We would choose full fine-tuning for a single task when quality has priority and the memory is available. We would choose LoRA when memory is tight or several tasks can share a base, then benchmark the merged model on the intended workload. For legislative summaries, the frequency of unsupported claims also makes checking the source essential regardless of the training method.
+
+\section{Contributions of group members}
+\textbf{Kunj Sevak.} Kunj led the BANKING77 experiments. He prepared the stratified splits and overlap checks, built the RoBERTa models and audited their trainable parameters. He ran the learning-rate search, confirmation runs, rank sweep, two supplementary head-only trials and reproduction check on Kaggle. He evaluated the classifier, profiled inference and analyzed per-intent errors and paired uncertainty. He also developed the blinded review packet, scoring tools and identical-output check.
+
+\textbf{Jainish Patel.} Jainish led the BillSum experiments. He constructed the U.S. subset, manifests and prompts and built the Qwen training workflow with checkpoint recovery and the DoRA and QLoRA configurations. He ran the learning-rate search, confirmation jobs and full fine-tuning reproduction on Vast.ai. He evaluated the generated summaries and Lead-3 baseline, analyzed paired differences and truncation, profiled latency and storage, and integrated the verification of both tasks.
+
+\textbf{Joint work.} Both authors developed the proposal and experiment protocol, reviewed 120 summaries each and contributed to this report. They checked the other task's settings and reported running the CPU verification in the \href{\repo/pull/22}{public cross-review discussion}.
+
+
+\clearpage
+\appendix
+\section{Per-seed results and resource measurements}\label{app:seeds}
+Tables~\ref{tab:bankseed} and~\ref{tab:billseed} give the individual runs behind the three-seed means. The \artifact{results/repro/core_runs.csv}{run inventory} records timing for the entire training schedule, even when an earlier epoch supplied the selected checkpoint. The two extra rank runs appear in Table~\ref{tab:ranks} and the supplementary head-only trials in Table~\ref{tab:head}.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4.6pt}
+\caption{BANKING77 results by training seed. Epoch is the selected checkpoint. Accuracy and macro-F1 are percentages. Memory is in MiB and time is in seconds.}
+\label{tab:bankseed}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& & &\multicolumn{2}{c}{Test scores}&\multicolumn{2}{c}{Memory peaks}&\multicolumn{2}{c}{Time}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Method & Seed & Epoch & Acc. & Macro-F1 & Alloc. & Reserved & Train & Tune\\
+\midrule
+Full tuning & 42 & 5 & 93.182 & 93.158 & 2,449.0 & 2,718.0 & 265.9 & 6.8\\
+ & 43 & 5 & 92.955 & 92.937 & 2,452.4 & 2,718.0 & 265.2 & 6.1\\
+ & 44 & 4 & 92.890 & 92.902 & 2,452.4 & 2,698.0 & 263.1 & 6.1\\
+\addlinespace[2pt]
+LoRA & 42 & 5 & 91.591 & 91.597 & 929.4 & 1,142.0 & 209.9 & 7.6\\
+ & 43 & 5 & 91.721 & 91.726 & 930.1 & 1,142.0 & 223.9 & 6.8\\
+ & 44 & 5 & 91.364 & 91.362 & 930.5 & 1,142.0 & 214.9 & 6.9\\
+\addlinespace[2pt]
+Head only & 42 & 5 & 20.422 & 15.890 & 637.4 & 804.0 & 78.9 & 6.7\\
+ & 43 & 5 & 19.805 & 15.320 & 637.4 & 804.0 & 78.8 & 5.8\\
+ & 44 & 5 & 23.994 & 18.383 & 637.4 & 804.0 & 78.2 & 6.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The seed-44 classifier with full fine-tuning reached its best tuning accuracy in epoch four. All other selected classifiers in E1 and all four summarization methods in E2 reached their selected checkpoints at the end of training.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4.4pt}
+\caption{BillSum results by training seed. R-1, R-2 and R-L are test ROUGE F1 scores. Length is the mean number of generated tokens. Memory is in GiB and time is in hours.}
+\label{tab:billseed}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& &\multicolumn{3}{c}{Test scores}& & \multicolumn{2}{c}{Memory peaks}&\multicolumn{2}{c}{Time}\\
+\cmidrule(lr){3-5}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+Method & Seed & R-1 & R-2 & R-L & Length & Alloc. & Reserved & Train & Tune\\
+\midrule
+Full tuning & 42 & 51.38 & 30.58 & 37.42 & 198.35 & 10.28 & 11.40 & 1.68 & 4.37\\
+ & 43 & 50.80 & 30.84 & 37.62 & 192.94 & 10.28 & 10.97 & 1.69 & 4.15\\
+ & 44 & 52.02 & 31.07 & 38.03 & 197.48 & 10.26 & 11.76 & 1.71 & 2.48\\
+\addlinespace[2pt]
+LoRA & 42 & 49.36 & 30.06 & 37.31 & 195.35 & 3.24 & 9.42 & 2.08 & 7.36\\
+ & 43 & 49.01 & 29.96 & 37.30 & 189.91 & 3.24 & 3.87 & 2.14 & 7.25\\
+ & 44 & 48.52 & 29.13 & 36.73 & 196.35 & 3.24 & 3.87 & 1.74 & 4.44\\
+\addlinespace[2pt]
+DoRA & 42 & 49.01 & 29.69 & 36.99 & 192.44 & 3.25 & 9.49 & 3.68 & 15.31\\
+ & 43 & 49.05 & 29.94 & 37.16 & 190.85 & 3.25 & 7.68 & 3.62 & 13.50\\
+ & 44 & 48.29 & 29.11 & 36.57 & 196.68 & 3.25 & 3.92 & 3.08 & 9.05\\
+\addlinespace[2pt]
+QLoRA & 42 & 48.53 & 28.95 & 36.42 & 200.41 & 3.30 & 9.46 & 2.62 & 9.46\\
+ & 43 & 48.47 & 29.37 & 36.68 & 189.63 & 3.30 & 7.66 & 1.99 & 6.17\\
+ & 44 & 48.08 & 28.54 & 36.14 & 201.06 & 3.30 & 3.93 & 2.00 & 5.56\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Timing varied appreciably between decoder runs. In particular, the seed-43 LoRA run resumed after a host interruption. Its recorded peak covers the reported attempt. The summary in Table~\ref{tab:cost} uses maximum decoder peaks and mean classifier peaks across the three seeds.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{5pt}
+\setlength{\parskip}{0pt}
+\raggedright
+\bibitem{s1} E. J. Hu et al. \href{https://arxiv.org/abs/2106.09685}{LoRA: Low-Rank Adaptation of Large Language Models}. International Conference on Learning Representations, 2022. arXiv:2106.09685.
+
+\bibitem{s10} K. Sevak and J. Patel. \emph{LoRA on a Budget}. CMPE 252 source code and experiment records, 2026. \href{\repo}{\texttt{https://github.com/devjp99/lora-on-a-budget}}. Report snapshot \revlink.
+
+\bibitem{s2} Y. Liu et al. \href{https://arxiv.org/abs/1907.11692}{RoBERTa: A Robustly Optimized BERT Pretraining Approach}. 2019. arXiv:1907.11692.
+
+\bibitem{bit} E. Ben Zaken, Y. Goldberg and S. Ravfogel. \href{https://aclanthology.org/2022.acl-short.1/}{BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models}. 60th Annual Meeting of the Association for Computational Linguistics, Short Papers, pp. 1--9, 2022.
+
+\bibitem{rslora} D. Kalajdzievski. \href{https://arxiv.org/abs/2312.03732}{A Rank Stabilization Scaling Factor for Fine-Tuning with LoRA}. 2023. arXiv:2312.03732.
+
+\bibitem{s6} S.-Y. Liu et al. \href{https://proceedings.mlr.press/v235/liu24bn.html}{DoRA: Weight-Decomposed Low-Rank Adaptation}. International Conference on Machine Learning, PMLR 235, 2024.
+
+\bibitem{s7} T. Dettmers, A. Pagnoni, A. Holtzman and L. Zettlemoyer. \href{https://arxiv.org/abs/2305.14314}{QLoRA: Efficient Finetuning of Quantized LLMs}. Advances in Neural Information Processing Systems 36, 2023.
+
+\bibitem{s3} I. Casanueva, T. Tem\v{c}inas, D. Gerz, M. Henderson and I. Vuli\'c. \href{https://aclanthology.org/2020.nlp4convai-1.5/}{Efficient Intent Detection with Dual Sentence Encoders}. Second Workshop on Natural Language Processing for Conversational AI, pp. 38--45, 2020.
+
+\bibitem{s5} A. Kornilova and V. Eidelman. \href{https://aclanthology.org/D19-5406/}{BillSum: A Corpus for Automatic Summarization of US Legislation}. Second Workshop on New Frontiers in Summarization, pp. 48--56, 2019.
+
+\bibitem{s4} Qwen Team. \href{https://arxiv.org/abs/2412.15115}{Qwen2.5 Technical Report}. 2024. arXiv:2412.15115.
+
+\bibitem{s8} C.-Y. Lin. \href{https://aclanthology.org/W04-1013/}{ROUGE: A Package for Automatic Evaluation of Summaries}. Text Summarization Branches Out, pp. 74--81, 2004.
+
+\bibitem{s9} D. Biderman et al. \href{https://arxiv.org/abs/2405.09673}{LoRA Learns Less and Forgets Less}. 2024. arXiv:2405.09673.
+
+\bibitem{s13} PyTorch contributors. Automatic differentiation and CUDA metrics. \gh{pytorch/pytorch}.
+
+\bibitem{s14} Hugging Face. Transformers, model and tokenizer interfaces. \gh{huggingface/transformers}. Model cards for \href{https://huggingface.co/FacebookAI/roberta-base}{RoBERTa-base} (MIT) and \href{https://huggingface.co/Qwen/Qwen2.5-0.5B}{Qwen2.5-0.5B} (Apache 2.0).
+
+\bibitem{s15} Hugging Face. PEFT, adapter construction, loading and merging. \gh{huggingface/peft}.
+
+\bibitem{s16} bitsandbytes contributors. Four-bit base-model loading. \gh{bitsandbytes-foundation/bitsandbytes}.
+
+\bibitem{s11} PolyAI. BANKING77, \href{https://github.com/PolyAI-LDN/task-specific-datasets/tree/master/banking_data}{banking data release}. \href{https://github.com/PolyAI-LDN/task-specific-datasets/blob/master/LICENSE}{CC BY 4.0}. \gh{PolyAI-LDN/task-specific-datasets}.
+
+\bibitem{s12} FiscalNote. BillSum, \href{https://huggingface.co/datasets/FiscalNote/billsum}{U.S. dataset release}, revision \texttt{3d85104}. CC0 1.0. \gh{FiscalNote/BillSum}.
+
+\bibitem{s18} scikit-learn developers. Metrics and data splits. \gh{scikit-learn/scikit-learn}.
+
+\bibitem{s17} Google Research. \href{https://pypi.org/project/rouge-score/}{ROUGE 0.1.2}. \href{https://github.com/google-research/google-research/tree/master/rouge}{\texttt{google-research/google-research/rouge}}.
+\end{thebibliography}
 \end{document}
